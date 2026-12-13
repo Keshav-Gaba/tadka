@@ -1,6 +1,6 @@
 import "server-only";
 import { chat, chatStream, OpenRouterError, type ChatResult } from "@/lib/ai/openrouter";
-import { MODELS, YOUTUBE_URL_PROVIDER } from "@/lib/ai/models";
+import { MODELS, YOUTUBE_URL_PROVIDER, extractModelFor } from "@/lib/ai/models";
 import { EXTRACT_PROMPT_VERSION, extractPrompt } from "@/lib/ai/prompts/extract";
 import { GATE_PROMPT_VERSION, GateResult, gateJsonSchema, gatePrompt } from "@/lib/ai/prompts/gate";
 import { checkGuards, dayKey, spendCaps } from "@/lib/limits/caps";
@@ -113,7 +113,7 @@ export async function runPipeline(rawUrl: string, emit: Emit): Promise<void> {
     ]);
     const guard = checkGuards({
       durationSec: meta.durationSec,
-      model: MODELS.extract,
+      model: extractModelFor(meta.durationSec),
       spentTodayUsd: Number(spentToday ?? 0),
       spentTotalUsd: Number(spentTotal ?? 0),
       caps: spendCaps(),
@@ -152,7 +152,7 @@ export async function runPipeline(rawUrl: string, emit: Emit): Promise<void> {
     // Stage 4: main extraction, streamed so the UI shows real progress.
     emit({ type: "stage", stage: "watch" });
     const prompt = extractPrompt({ title: meta.title, author: meta.author, description: meta.description, mode: "video" });
-    const { result, recipe } = await extractWithRetries(prompt, parsed.canonicalUrl, emit, log, addCost);
+    const { result, recipe } = await extractWithRetries(prompt, parsed.canonicalUrl, meta.durationSec, emit, log, addCost);
 
     // Stage 5: post-processing in code.
     emit({ type: "stage", stage: "check" });
@@ -222,11 +222,13 @@ async function cacheRefusal(id: string, reason: Refusal["reason"], title: string
 async function extractWithRetries(
   prompt: string,
   videoUrl: string,
+  durationSec: number | null,
   emit: Emit,
   log: CostLogEntry,
   addCost: (r: ChatResult) => void,
 ): Promise<{ result: ChatResult; recipe: ExtractedRecipe }> {
-  const plan = [MODELS.extract, MODELS.extract, ...MODELS.extractFallbacks];
+  const primary = extractModelFor(durationSec);
+  const plan = [primary, primary, ...MODELS.extractFallbacks.filter((m) => m !== primary)];
   let lastError = "";
   let repairNote = "";
   for (const model of plan) {

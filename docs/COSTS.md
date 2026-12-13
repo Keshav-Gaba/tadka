@@ -38,6 +38,15 @@ Gemini 3.1 Flash Lite at $0.25/M input and $1.50/M output, assuming about 300 vi
 
 Cache hit: $0, 23 ms locally. **Phase 2 spend: $0.074. Total so far: $0.380 of $20** (OpenRouter key usage).
 
+### D-17 routing (14 Dec): measured cost and clip sync by model (from stored fixtures, no new calls)
+
+| Model | Video | Cost | Clip sync within 3 s |
+|---|---|---|---|
+| 3.5-flash-lite | Short, 1:01 | $0.008 | 100% |
+| 3.5-flash-lite | 3:10 | $0.012 | 38% |
+| 3.5-flash-lite | 8:53 | $0.030 | 80% (v3), 25% (v2) |
+| 3.8-flash | 8:53 | about $0.065 | 88 to 100% |
+
 ## Summary (for the write-up)
 - Median cost per new recipe: $____ (Phase 0 indication with the default model: 60 s $0.008, 3 min $0.011, 9 min $0.025, 13 min $0.033)
 - p90: $____

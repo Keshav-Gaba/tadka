@@ -51,4 +51,7 @@ Context: architecture.md planned Upstash Redis for the cache, cost log and per-I
 ### D-16 Scope cuts for build budget (Keshav, 14 Dec 2026)
 → Decision: Instagram is caption-only; the S17 photo check moves to "next week"; the eval is 6 videos, not 10+; build phases 4 to 11 are merged into 4 Fit it + Ask, 5 Hard inputs, 6 Hardening + polish, 7 Eval, 8 Submission. → Why: limited credits and time; the panel judges reliability on an unseen video, not feature count. → Alternatives: full plan. → Reversible: yes.
 
-<!-- Next: D-17 onwards -->
+### D-17 Model routing by video length (Keshav, 14 Dec 2026)
+→ Decision: videos over 180 s use `google/gemini-3.8-flash`; 180 s or less use `gemini-3.5-flash-lite`. Fallbacks swap to the other model. → Why: the rule was "lite only if its clip sync is at least 80% within 3 s on Shorts". Measured (draft ground truth, `npm run eval:score`): lite on the 60 s poha Short 100% (both prompts); on the 8:53 video 25% (v2) and 80% (v3); on the 3:10 video 38%; 3.8-flash 88 to 100%. Only one Short was scored, so this is thin evidence, to re-check in the Phase 7 eval. Cost: lite $0.008 (Short) to $0.030 (8:53); 3.8-flash about 2.6x that. → Alternatives: 3.8-flash for everything. → Reversible: yes, `extractModelFor()` in `src/lib/ai/models.ts`.
+
+<!-- Next: D-18 onwards -->

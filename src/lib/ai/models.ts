@@ -5,9 +5,18 @@
  */
 export const MODELS = {
   extract: "google/gemini-3.5-flash-lite",
-  extractFallbacks: ["google/gemini-3.8-flash"],
+  extractFallbacks: ["google/gemini-3.8-flash", "google/gemini-3.5-flash-lite"],
   text: "google/gemini-3.5-flash-lite",
 } as const;
+
+/**
+ * D-17: route by length. Lite's clip sync is fine on Shorts (100% within 3 s on the 60 s poha Short)
+ * but weak on longer videos (25 to 38% on the 8:53 video); 3.8-flash held 88 to 100%.
+ */
+export const SHORT_VIDEO_MAX_SEC = 180;
+export function extractModelFor(durationSec: number | null): string {
+  return durationSec !== null && durationSec <= SHORT_VIDEO_MAX_SEC ? "google/gemini-3.5-flash-lite" : "google/gemini-3.8-flash";
+}
 
 export const YOUTUBE_URL_PROVIDER = "google-ai-studio";
 
