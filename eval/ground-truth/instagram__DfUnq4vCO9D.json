@@ -1,0 +1,174 @@
+{
+  "id": "instagram:DfUnq4vCO9D",
+  "url": "https://www.instagram.com/reel/DfUnq4vCO9D/",
+  "title": "Butter garlic soya skewers (feastlyfit)",
+  "duration_sec": null,
+  "language": "check",
+  "slot": 5,
+  "expected_outcome": "recipe_with_video",
+  "is_recipe": true,
+  "servings": "not stated",
+  "ingredients": [
+    {
+      "name": "soya chunks",
+      "amount": "80 g",
+      "where": "caption"
+    },
+    {
+      "name": "water",
+      "amount": "none given",
+      "where": "caption"
+    },
+    {
+      "name": "salt (boiling)",
+      "amount": "to taste",
+      "where": "caption"
+    },
+    {
+      "name": "sugar",
+      "amount": "a pinch",
+      "where": "caption"
+    },
+    {
+      "name": "ginger garlic paste",
+      "amount": "1/2 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "Greek yogurt or hung curd",
+      "amount": "3 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "fresh cream (marinade)",
+      "amount": "2 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "cheese cube, grated",
+      "amount": "1",
+      "where": "caption"
+    },
+    {
+      "name": "oregano",
+      "amount": "1 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "black pepper",
+      "amount": "1 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "red chilli powder",
+      "amount": "2 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "maida or corn flour",
+      "amount": "1/2 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "salt (marinade)",
+      "amount": "to taste",
+      "where": "caption"
+    },
+    {
+      "name": "butter",
+      "amount": "none given",
+      "where": "caption"
+    },
+    {
+      "name": "garlic cloves, minced",
+      "amount": "10-12",
+      "where": "caption"
+    },
+    {
+      "name": "chilli flakes",
+      "amount": "to taste",
+      "where": "caption"
+    },
+    {
+      "name": "maida (sauce)",
+      "amount": "1 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "water (sauce)",
+      "amount": "as required",
+      "where": "caption"
+    },
+    {
+      "name": "low-fat fresh cream (sauce)",
+      "amount": "3 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "salt (sauce)",
+      "amount": "to taste",
+      "where": "caption"
+    },
+    {
+      "name": "honey",
+      "amount": "to taste",
+      "where": "caption"
+    },
+    {
+      "name": "fresh coriander",
+      "amount": "none given",
+      "where": "caption"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "summary": "Boil soya chunks with salt, sugar, ginger garlic paste",
+      "start_sec": null
+    },
+    {
+      "n": 2,
+      "summary": "Drain and squeeze",
+      "start_sec": null
+    },
+    {
+      "n": 3,
+      "summary": "Mix the marinade",
+      "start_sec": null
+    },
+    {
+      "n": 4,
+      "summary": "Coat soya, marinate 15-20 min",
+      "start_sec": null
+    },
+    {
+      "n": 5,
+      "summary": "Skewer and air fry 180C 18 min",
+      "start_sec": null
+    },
+    {
+      "n": 6,
+      "summary": "Sauce: butter, garlic 2-3 min",
+      "start_sec": null
+    },
+    {
+      "n": 7,
+      "summary": "Add chilli flakes, maida, then water, cream, salt, honey, coriander",
+      "start_sec": null
+    },
+    {
+      "n": 8,
+      "summary": "Cook until thick",
+      "start_sec": null
+    },
+    {
+      "n": 9,
+      "summary": "Drizzle over skewers and serve",
+      "start_sec": null
+    }
+  ],
+  "notes": [
+    "The only reel whose embed exposed the mp4 in Phase 0: expected to get clips (control room answer 1)."
+  ],
+  "reviewed_by_human": false
+}

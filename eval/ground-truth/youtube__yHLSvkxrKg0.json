@@ -1,0 +1,224 @@
+{
+  "id": "youtube:yHLSvkxrKg0",
+  "url": "https://www.youtube.com/watch?v=yHLSvkxrKg0",
+  "title": "Dal tadka (Your Food Lab)",
+  "duration_sec": 293,
+  "language": "music + on-screen text (check)",
+  "slot": "extra (sample recipe candidate)",
+  "expected_outcome": "recipe",
+  "is_recipe": true,
+  "servings": "6 (description)",
+  "ingredients": [
+    {
+      "name": "tur dal",
+      "amount": "1 cup",
+      "where": "description"
+    },
+    {
+      "name": "chana dal",
+      "amount": "1/4 cup",
+      "where": "description"
+    },
+    {
+      "name": "masoor dal",
+      "amount": "1/4 cup",
+      "where": "description"
+    },
+    {
+      "name": "ghee (cooker)",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "cumin seeds (cooker)",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "ginger, julienne",
+      "amount": "1 inch",
+      "where": "description"
+    },
+    {
+      "name": "water",
+      "amount": "5 cups",
+      "where": "description"
+    },
+    {
+      "name": "turmeric (cooker)",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "salt",
+      "amount": "to taste",
+      "where": "description"
+    },
+    {
+      "name": "ghee",
+      "amount": "1 tbsp",
+      "where": "description"
+    },
+    {
+      "name": "cumin seeds",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "onion, chopped",
+      "amount": "2 medium",
+      "where": "description"
+    },
+    {
+      "name": "whole red chilli",
+      "amount": "2-3",
+      "where": "description"
+    },
+    {
+      "name": "garlic, chopped",
+      "amount": "2 tbsp",
+      "where": "description"
+    },
+    {
+      "name": "green chillies, chopped",
+      "amount": "3-4",
+      "where": "description"
+    },
+    {
+      "name": "ginger, chopped",
+      "amount": "1 inch",
+      "where": "description"
+    },
+    {
+      "name": "tomatoes, chopped",
+      "amount": "2 medium",
+      "where": "description"
+    },
+    {
+      "name": "turmeric powder",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "coriander powder",
+      "amount": "1 tbsp",
+      "where": "description"
+    },
+    {
+      "name": "red chilli powder",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "amchur powder",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "garam masala",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "kasuri methi",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "live charcoal + ghee",
+      "amount": "none given",
+      "where": "description"
+    },
+    {
+      "name": "lemon juice",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "coriander leaves",
+      "amount": "1 tbsp",
+      "where": "description"
+    },
+    {
+      "name": "ghee (final tadka)",
+      "amount": "1 tbsp",
+      "where": "description"
+    },
+    {
+      "name": "jeera (final tadka)",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "red chilli powder (final tadka)",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "asafoetida",
+      "amount": "1/2 tsp",
+      "where": "description"
+    },
+    {
+      "name": "whole red chilli (final tadka)",
+      "amount": "2-3",
+      "where": "description"
+    },
+    {
+      "name": "fried onions",
+      "amount": "3 tbsp",
+      "where": "description"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "summary": "Rinse and soak the dals 30 min",
+      "start_sec": null
+    },
+    {
+      "n": 2,
+      "summary": "Cooker: ghee, cumin, ginger; add dal, water, turmeric, salt",
+      "start_sec": null
+    },
+    {
+      "n": 3,
+      "summary": "Pressure cook 3-4 whistles; release naturally",
+      "start_sec": null
+    },
+    {
+      "n": 4,
+      "summary": "Wok: ghee, cumin, onions until translucent",
+      "start_sec": null
+    },
+    {
+      "n": 5,
+      "summary": "Add red chilli, garlic, green chilli, ginger",
+      "start_sec": null
+    },
+    {
+      "n": 6,
+      "summary": "Add tomatoes, salt and powdered spices; cook until mushy",
+      "start_sec": null
+    },
+    {
+      "n": 7,
+      "summary": "Add cooked dal, adjust water, boil 7-8 min",
+      "start_sec": null
+    },
+    {
+      "n": 8,
+      "summary": "Smoke with charcoal and ghee 3-4 min",
+      "start_sec": null
+    },
+    {
+      "n": 9,
+      "summary": "Lemon juice and coriander; pour the final tadka",
+      "start_sec": null
+    }
+  ],
+  "notes": [
+    "Not run in Phase 0. Pressure cooker + hot tadka: exercises the safety rules. Fill start_sec while watching."
+  ],
+  "reviewed_by_human": false
+}

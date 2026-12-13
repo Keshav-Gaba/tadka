@@ -1,0 +1,124 @@
+{
+  "id": "instagram:DS2ESuHDACk",
+  "url": "https://www.instagram.com/reel/DS2ESuHDACk/",
+  "title": "Rajma tofu tortilla (fit.khurana)",
+  "duration_sec": null,
+  "language": "check",
+  "slot": 5,
+  "expected_outcome": "caption_only_recipe",
+  "is_recipe": true,
+  "servings": "not stated",
+  "ingredients": [
+    {
+      "name": "boiled rajma",
+      "amount": "100 g",
+      "where": "caption"
+    },
+    {
+      "name": "tofu",
+      "amount": "70-80 g",
+      "where": "caption"
+    },
+    {
+      "name": "red chilli powder",
+      "amount": "1/2 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "black pepper",
+      "amount": "1/4 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "jeera powder",
+      "amount": "1/2 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "salt",
+      "amount": "to taste",
+      "where": "caption"
+    },
+    {
+      "name": "schezwan chutney",
+      "amount": "1 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "whole wheat tortilla or chapati",
+      "amount": "1",
+      "where": "caption"
+    },
+    {
+      "name": "oil",
+      "amount": "1 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "Greek yogurt",
+      "amount": "2-3 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "chilli sauce",
+      "amount": "1 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "tomato, finely chopped",
+      "amount": "2-3 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "fresh coriander",
+      "amount": "a handful",
+      "where": "caption"
+    },
+    {
+      "name": "lemon juice",
+      "amount": "1 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "ketchup (optional)",
+      "amount": "1/2 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "salt (salsa)",
+      "amount": "to taste",
+      "where": "caption"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "summary": "Mash rajma and tofu with spices and schezwan chutney",
+      "start_sec": null
+    },
+    {
+      "n": 2,
+      "summary": "Cook tortilla one side, flip, spread filling, oil, crisp both sides",
+      "start_sec": null
+    },
+    {
+      "n": 3,
+      "summary": "Mix yogurt and chilli sauce",
+      "start_sec": null
+    },
+    {
+      "n": 4,
+      "summary": "Mix the salsa",
+      "start_sec": null
+    },
+    {
+      "n": 5,
+      "summary": "Layer sauce and salsa, fold, cut, serve",
+      "start_sec": null
+    }
+  ],
+  "notes": [
+    "Rajma: kidney-bean safety rule should fire."
+  ],
+  "reviewed_by_human": false
+}

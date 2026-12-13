@@ -1,0 +1,90 @@
+{
+  "id": "youtube:6RWfDDn0VYo",
+  "url": "https://www.youtube.com/watch?v=6RWfDDn0VYo",
+  "title": "Crispy onion snacks (N'Oven)",
+  "duration_sec": 190,
+  "language": "en (music + on-screen text?)",
+  "slot": 1,
+  "expected_outcome": "recipe",
+  "is_recipe": true,
+  "servings": "not stated",
+  "ingredients": [
+    {
+      "name": "onion",
+      "amount": "2 big",
+      "where": "description"
+    },
+    {
+      "name": "green chilli",
+      "amount": "2",
+      "where": "description"
+    },
+    {
+      "name": "cumin",
+      "amount": "1/2 tsp",
+      "where": "description"
+    },
+    {
+      "name": "salt",
+      "amount": "to taste",
+      "where": "description"
+    },
+    {
+      "name": "chilli powder",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "coriander leaves",
+      "amount": "2 tbsp",
+      "where": "description"
+    },
+    {
+      "name": "mustard oil",
+      "amount": "2 tsp",
+      "where": "description"
+    },
+    {
+      "name": "rice flour",
+      "amount": "1/2 cup",
+      "where": "description"
+    },
+    {
+      "name": "water",
+      "amount": "2 tbsp",
+      "where": "description"
+    },
+    {
+      "name": "oil for frying",
+      "amount": "none given",
+      "where": "description"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "summary": "Mix sliced onion, chilli, cumin, salt, chilli powder, coriander, mustard oil",
+      "start_sec": 17
+    },
+    {
+      "n": 2,
+      "summary": "Add rice flour and water; mix",
+      "start_sec": 60
+    },
+    {
+      "n": 3,
+      "summary": "Shape",
+      "start_sec": 103
+    },
+    {
+      "n": 4,
+      "summary": "Fry in medium-hot oil",
+      "start_sec": 112
+    }
+  ],
+  "notes": [
+    "Description has the full ingredient list and process: the happy-path slot (1).",
+    "start_sec values are DRAFTS from model consensus (3.5-flash-lite / 3.8-flash, Phase 0). Correct them while watching."
+  ],
+  "reviewed_by_human": false
+}

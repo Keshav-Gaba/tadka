@@ -1,0 +1,180 @@
+{
+  "id": "youtube:D3JXEo8_LQQ",
+  "url": "https://www.youtube.com/watch?v=D3JXEo8_LQQ",
+  "title": "Instant rawa veg cutlet (Chef Ranveer Brar)",
+  "duration_sec": 764,
+  "language": "hi",
+  "slot": 2,
+  "expected_outcome": "recipe",
+  "is_recipe": true,
+  "servings": "2 (description)",
+  "ingredients": [
+    {
+      "name": "curd, beaten",
+      "amount": "1 cup",
+      "where": "description"
+    },
+    {
+      "name": "salt (curd mixture)",
+      "amount": "to taste",
+      "where": "description"
+    },
+    {
+      "name": "sugar",
+      "amount": "1/2 tsp",
+      "where": "description"
+    },
+    {
+      "name": "black pepper powder",
+      "amount": "1 1/2 tsp",
+      "where": "description"
+    },
+    {
+      "name": "cardamom powder",
+      "amount": "1/2 tsp",
+      "where": "description"
+    },
+    {
+      "name": "degi red chilli powder",
+      "amount": "1 tbsp",
+      "where": "description"
+    },
+    {
+      "name": "coriander powder",
+      "amount": "1/2 tbsp",
+      "where": "description"
+    },
+    {
+      "name": "asafoetida",
+      "amount": "a pinch",
+      "where": "description"
+    },
+    {
+      "name": "cumin powder",
+      "amount": "a pinch",
+      "where": "description"
+    },
+    {
+      "name": "ginger garlic paste",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "water",
+      "amount": "1 cup",
+      "where": "description"
+    },
+    {
+      "name": "semolina",
+      "amount": "2/3 cup",
+      "where": "description"
+    },
+    {
+      "name": "oil (tadka)",
+      "amount": "1 tbsp",
+      "where": "description"
+    },
+    {
+      "name": "cumin seeds",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "ginger, chopped",
+      "amount": "1/2 inch",
+      "where": "description"
+    },
+    {
+      "name": "carrot, chopped",
+      "amount": "1",
+      "where": "description"
+    },
+    {
+      "name": "french beans, chopped",
+      "amount": "5-10",
+      "where": "description"
+    },
+    {
+      "name": "green chilli, chopped",
+      "amount": "2-4",
+      "where": "description"
+    },
+    {
+      "name": "coriander leaves",
+      "amount": "2 tbsp",
+      "where": "description"
+    },
+    {
+      "name": "refined flour (slurry)",
+      "amount": "1/2 cup",
+      "where": "description"
+    },
+    {
+      "name": "water (slurry)",
+      "amount": "as required",
+      "where": "description"
+    },
+    {
+      "name": "salt (slurry)",
+      "amount": "to taste",
+      "where": "description"
+    },
+    {
+      "name": "pizza cheese blend",
+      "amount": "1/3 cup",
+      "where": "description"
+    },
+    {
+      "name": "white bread crumbs",
+      "amount": "1 1/2 cup",
+      "where": "description"
+    },
+    {
+      "name": "oil for shallow frying",
+      "amount": "none given",
+      "where": "description"
+    },
+    {
+      "name": "coriander sprig",
+      "amount": "none given",
+      "where": "description"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "summary": "Mix curd with salt, sugar and spices, ginger garlic paste and water",
+      "start_sec": 100
+    },
+    {
+      "n": 2,
+      "summary": "Add semolina, mix, keep aside",
+      "start_sec": 153
+    },
+    {
+      "n": 3,
+      "summary": "Tadka: oil, cumin, ginger, carrot, beans, chilli; saute 2-4 min",
+      "start_sec": 259
+    },
+    {
+      "n": 4,
+      "summary": "Add the curd-semolina mixture; cook until the water is absorbed",
+      "start_sec": 294
+    },
+    {
+      "n": 5,
+      "summary": "Cool, add coriander; portion, stuff with cheese and shape",
+      "start_sec": 452
+    },
+    {
+      "n": 6,
+      "summary": "Dip in slurry, coat in crumbs, shallow fry until golden on both sides",
+      "start_sec": 583
+    }
+  ],
+  "notes": [
+    "Hindi narration, long video (12:44): slot 2 / language test.",
+    "start_sec values are DRAFTS from model consensus (3.5-flash-lite / 3.8-flash, Phase 0). Correct them while watching."
+  ],
+  "reviewed_by_human": false
+}

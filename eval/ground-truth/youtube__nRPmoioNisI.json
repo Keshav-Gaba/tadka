@@ -1,0 +1,185 @@
+{
+  "id": "youtube:nRPmoioNisI",
+  "url": "https://www.youtube.com/watch?v=nRPmoioNisI",
+  "title": "Kadhai Paneer (Chef Ranveer Brar)",
+  "duration_sec": 533,
+  "language": "hi-en",
+  "slot": 2,
+  "expected_outcome": "recipe",
+  "is_recipe": true,
+  "servings": "4 (description)",
+  "ingredients": [
+    {
+      "name": "coriander seeds",
+      "amount": "1 1/2 tbsp",
+      "where": "description"
+    },
+    {
+      "name": "cumin seeds (for masala)",
+      "amount": "2 tsp",
+      "where": "description"
+    },
+    {
+      "name": "Kashmiri red chilli (whole)",
+      "amount": "4-5",
+      "where": "description"
+    },
+    {
+      "name": "peppercorns",
+      "amount": "1 1/2 tbsp",
+      "where": "description"
+    },
+    {
+      "name": "salt (for masala)",
+      "amount": "1 tbsp",
+      "where": "description"
+    },
+    {
+      "name": "oil",
+      "amount": "1 tbsp",
+      "where": "description"
+    },
+    {
+      "name": "cumin seeds",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "ginger, chopped",
+      "amount": "1 inch",
+      "where": "description"
+    },
+    {
+      "name": "onion, chopped",
+      "amount": "2 large",
+      "where": "description"
+    },
+    {
+      "name": "ginger garlic paste",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "turmeric powder",
+      "amount": "1/2 tsp",
+      "where": "description"
+    },
+    {
+      "name": "degi chilli powder",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "coriander powder",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "tomatoes, pureed",
+      "amount": "2 large",
+      "where": "description"
+    },
+    {
+      "name": "salt",
+      "amount": "to taste",
+      "where": "description"
+    },
+    {
+      "name": "ghee",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "oil (second pan)",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "onion, sliced",
+      "amount": "1 medium",
+      "where": "description"
+    },
+    {
+      "name": "capsicum, sliced",
+      "amount": "1/2",
+      "where": "description"
+    },
+    {
+      "name": "tomato, sliced",
+      "amount": "1",
+      "where": "description"
+    },
+    {
+      "name": "paneer, sliced",
+      "amount": "250 g",
+      "where": "description"
+    },
+    {
+      "name": "Kashmiri chilli powder",
+      "amount": "1 tsp",
+      "where": "description"
+    },
+    {
+      "name": "kadai masala (made above)",
+      "amount": "1 tbsp",
+      "where": "description"
+    },
+    {
+      "name": "cream (optional)",
+      "amount": "1 tbsp",
+      "where": "description"
+    },
+    {
+      "name": "coriander sprig",
+      "amount": "none given",
+      "where": "description"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "summary": "Dry roast coriander, cumin, Kashmiri chillies, peppercorns and salt until nutty",
+      "start_sec": 144
+    },
+    {
+      "n": 2,
+      "summary": "Cool and grind into kadai masala",
+      "start_sec": 204
+    },
+    {
+      "n": 3,
+      "summary": "Oil, cumin, ginger; saute onion and ginger garlic paste until raw smell goes",
+      "start_sec": 238
+    },
+    {
+      "n": 4,
+      "summary": "Add turmeric, degi chilli and coriander powder; saute",
+      "start_sec": 271
+    },
+    {
+      "n": 5,
+      "summary": "Add tomato puree, salt and water; cook the gravy",
+      "start_sec": 306
+    },
+    {
+      "n": 6,
+      "summary": "New pan: ghee/oil, saute sliced onion, capsicum, tomato and paneer",
+      "start_sec": 352
+    },
+    {
+      "n": 7,
+      "summary": "Add Kashmiri chilli powder and kadai masala; saute",
+      "start_sec": 417
+    },
+    {
+      "n": 8,
+      "summary": "Add the gravy, then cream; garnish with coriander",
+      "start_sec": 447
+    }
+  ],
+  "notes": [
+    "Description lists 'Salt to taste' twice and water without an amount.",
+    "start_sec values are DRAFTS from model consensus (3.5-flash-lite / 3.8-flash, Phase 0). Correct them while watching."
+  ],
+  "reviewed_by_human": false
+}

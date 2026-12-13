@@ -1,0 +1,158 @@
+{
+  "id": "instagram:Dc-gqR8B-G2",
+  "url": "https://www.instagram.com/reel/Dc-gqR8B-G2/",
+  "title": "Creamy mushroom with herb rice (culinarychaser)",
+  "duration_sec": null,
+  "language": "check",
+  "slot": 5,
+  "expected_outcome": "honest_message",
+  "is_recipe": true,
+  "servings": "not stated",
+  "ingredients": [
+    {
+      "name": "mushroom",
+      "amount": "200 g",
+      "where": "caption"
+    },
+    {
+      "name": "oil",
+      "amount": "1 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "butter",
+      "amount": "1 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "garlic, chopped",
+      "amount": "1 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "onion, chopped",
+      "amount": "1/4 cup",
+      "where": "caption"
+    },
+    {
+      "name": "capsicum, diced",
+      "amount": "1 small",
+      "where": "caption"
+    },
+    {
+      "name": "boiled sweet corn",
+      "amount": "1/4 cup",
+      "where": "caption"
+    },
+    {
+      "name": "oregano",
+      "amount": "1/2 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "chilli flakes",
+      "amount": "1/2 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "salt",
+      "amount": "to taste",
+      "where": "caption"
+    },
+    {
+      "name": "paneer (gravy)",
+      "amount": "100 g",
+      "where": "caption"
+    },
+    {
+      "name": "peri peri masala",
+      "amount": "1/2 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "Kashmiri mirch powder",
+      "amount": "1/2 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "chilled water",
+      "amount": "1/4 cup",
+      "where": "caption"
+    },
+    {
+      "name": "water to adjust",
+      "amount": "1/4 cup",
+      "where": "caption"
+    },
+    {
+      "name": "processed cheese",
+      "amount": "1 cube",
+      "where": "caption"
+    },
+    {
+      "name": "fresh coriander",
+      "amount": "none given",
+      "where": "caption"
+    },
+    {
+      "name": "oil (rice)",
+      "amount": "1/2 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "butter (rice)",
+      "amount": "1/2 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "garlic (rice)",
+      "amount": "1 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "oregano (rice)",
+      "amount": "1/2 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "chilli flakes (rice)",
+      "amount": "1/2 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "carrot, chopped",
+      "amount": "2 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "french beans, chopped",
+      "amount": "2 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "boiled rice",
+      "amount": "2 cups",
+      "where": "caption"
+    },
+    {
+      "name": "salt (rice)",
+      "amount": "to taste",
+      "where": "caption"
+    },
+    {
+      "name": "coriander (rice)",
+      "amount": "none given",
+      "where": "caption"
+    },
+    {
+      "name": "roasted sesame seeds",
+      "amount": "1 tbsp",
+      "where": "caption"
+    }
+  ],
+  "steps": [],
+  "notes": [
+    "Caption has ingredients but NO method, and no video exposed: per control room rule, expect the honest message (or a partial recipe with a clear note, if we decide so)."
+  ],
+  "reviewed_by_human": false
+}

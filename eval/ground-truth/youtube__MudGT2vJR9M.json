@@ -1,0 +1,90 @@
+{
+  "id": "youtube:MudGT2vJR9M",
+  "url": "https://www.youtube.com/shorts/MudGT2vJR9M",
+  "title": "Sweet banana poha (Maryzkitchen, Short)",
+  "duration_sec": 61,
+  "language": "hi-en (check)",
+  "slot": 4,
+  "expected_outcome": "recipe",
+  "is_recipe": true,
+  "servings": "not stated",
+  "ingredients": [
+    {
+      "name": "poha",
+      "amount": "none given: 'thoda sa'? (check)",
+      "where": "video"
+    },
+    {
+      "name": "water (to soak)",
+      "amount": "none given",
+      "where": "video"
+    },
+    {
+      "name": "grated coconut",
+      "amount": "none given (check)",
+      "where": "video"
+    },
+    {
+      "name": "jaggery or sugar",
+      "amount": "none given (check)",
+      "where": "video"
+    },
+    {
+      "name": "cardamom powder",
+      "amount": "none given (check)",
+      "where": "video"
+    },
+    {
+      "name": "ghee",
+      "amount": "none given (check)",
+      "where": "video"
+    },
+    {
+      "name": "cashews",
+      "amount": "none given (check)",
+      "where": "video"
+    },
+    {
+      "name": "raisins",
+      "amount": "none given (check)",
+      "where": "video"
+    },
+    {
+      "name": "banana",
+      "amount": "1 (check)",
+      "where": "video"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "summary": "Soak/rinse the poha",
+      "start_sec": 4
+    },
+    {
+      "n": 2,
+      "summary": "Mix coconut, sweetener and cardamom",
+      "start_sec": 18
+    },
+    {
+      "n": 3,
+      "summary": "Fry cashews and raisins in ghee",
+      "start_sec": 31
+    },
+    {
+      "n": 4,
+      "summary": "Combine with the poha",
+      "start_sec": 36
+    },
+    {
+      "n": 5,
+      "summary": "Add mashed banana and serve",
+      "start_sec": 47
+    }
+  ],
+  "notes": [
+    "Description has no recipe. All amounts come from the video; models disagree (3.8-flash guessed numbers tagged estimated, 3.5-flash-lite kept 'thoda sa' as vague). Good candidate for slot 4 (vague amounts): please note the creator's exact words.",
+    "start_sec values are DRAFTS from model consensus (3.5-flash-lite / 3.8-flash, Phase 0). Correct them while watching."
+  ],
+  "reviewed_by_human": false
+}

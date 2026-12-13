@@ -1,0 +1,194 @@
+{
+  "id": "instagram:DfUcs4ropLp",
+  "url": "https://www.instagram.com/reel/DfUcs4ropLp/",
+  "title": "Paneer makhani sliders (salonikukreja)",
+  "duration_sec": null,
+  "language": "check",
+  "slot": 5,
+  "expected_outcome": "caption_only_recipe",
+  "is_recipe": true,
+  "servings": "not stated",
+  "ingredients": [
+    {
+      "name": "ghee",
+      "amount": "1/2 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "ginger garlic paste",
+      "amount": "1 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "soaked cashews",
+      "amount": "1/4 cup",
+      "where": "caption"
+    },
+    {
+      "name": "soaked Kashmiri chillies",
+      "amount": "2",
+      "where": "caption"
+    },
+    {
+      "name": "Kashmiri chilli powder",
+      "amount": "1 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "green chilli",
+      "amount": "1",
+      "where": "caption"
+    },
+    {
+      "name": "onion, big chunks",
+      "amount": "1",
+      "where": "caption"
+    },
+    {
+      "name": "tomato puree",
+      "amount": "1/2 cup",
+      "where": "caption"
+    },
+    {
+      "name": "garam masala",
+      "amount": "1/2 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "vinegar",
+      "amount": "1/2 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "sugar",
+      "amount": "1/2 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "salt",
+      "amount": "to taste",
+      "where": "caption"
+    },
+    {
+      "name": "water",
+      "amount": "as required",
+      "where": "caption"
+    },
+    {
+      "name": "butter",
+      "amount": "1 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "fresh cream",
+      "amount": "2 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "kasuri methi",
+      "amount": "1/4 tsp",
+      "where": "caption"
+    },
+    {
+      "name": "paneer",
+      "amount": "200 g",
+      "where": "caption"
+    },
+    {
+      "name": "pav",
+      "amount": "6",
+      "where": "caption"
+    },
+    {
+      "name": "shredded cheese",
+      "amount": "1 cup",
+      "where": "caption"
+    },
+    {
+      "name": "onion, diced (kachumber)",
+      "amount": "2 small",
+      "where": "caption"
+    },
+    {
+      "name": "tomato, diced (kachumber)",
+      "amount": "2 small",
+      "where": "caption"
+    },
+    {
+      "name": "coriander",
+      "amount": "2 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "lime juice",
+      "amount": "1/2 tbsp",
+      "where": "caption"
+    },
+    {
+      "name": "green chilli (kachumber)",
+      "amount": "1 small",
+      "where": "caption"
+    },
+    {
+      "name": "melted butter",
+      "amount": "none given",
+      "where": "caption"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "summary": "Ghee, onion, ginger garlic paste, green chilli",
+      "start_sec": null
+    },
+    {
+      "n": 2,
+      "summary": "Add cashews, red chilli, dry spices",
+      "start_sec": null
+    },
+    {
+      "n": 3,
+      "summary": "Add tomato puree and salt",
+      "start_sec": null
+    },
+    {
+      "n": 4,
+      "summary": "Cook, cool, blend smooth",
+      "start_sec": null
+    },
+    {
+      "n": 5,
+      "summary": "Fry paneer golden",
+      "start_sec": null
+    },
+    {
+      "n": 6,
+      "summary": "Add gravy; finish with butter, cream, kasuri methi",
+      "start_sec": null
+    },
+    {
+      "n": 7,
+      "summary": "Toast pav on tawa with butter",
+      "start_sec": null
+    },
+    {
+      "n": 8,
+      "summary": "Fill with gravy, kachumber",
+      "start_sec": null
+    },
+    {
+      "n": 9,
+      "summary": "Top with cheese, close, melt under a lid",
+      "start_sec": null
+    },
+    {
+      "n": 10,
+      "summary": "Serve with kachumber",
+      "start_sec": null
+    }
+  ],
+  "notes": [
+    "Full method in caption; no video exposed."
+  ],
+  "reviewed_by_human": false
+}
