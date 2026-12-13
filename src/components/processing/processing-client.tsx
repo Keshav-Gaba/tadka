@@ -16,8 +16,7 @@ type Meta = Extract<PipelineEvent, { type: "meta" }>;
 
 const ICONS: Record<PipelineErrorCode, LucideIcon> = {
   invalid_url: Link2Off,
-  instagram_soon: Clock,
-  instagram_blocked: Lock,
+  instagram_unsupported: Link2Off,
   unavailable: Lock,
   live: Radio,
   not_recipe: Ban,

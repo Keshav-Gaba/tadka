@@ -4,7 +4,7 @@ The brief asks for at least 5 real videos, including hard ones. We use 8 to 10, 
 
 ## Slots (Keshav fills in the links)
 
-If Instagram failed the Phase 0 spike, keep slots 5 and 6 anyway. They show the honest "not supported yet" message, which is itself a tested outcome. Then add a second hard YouTube case in their place.
+Instagram is out of scope (D-18), so the former Instagram slots 5 and 6 are YouTube hard cases.
 
 | # | Slot | What it tests | Difficulty | Link | Notes |
 |---|---|---|---|---|---|
@@ -12,8 +12,8 @@ If Instagram failed the Phase 0 spike, keep slots 5 and 6 anyway. They show the 
 | 2 | YouTube, 8 to 15 min, English narration, amounts only spoken | Long video, timestamps, spoken amounts | Easy–Med | https://www.youtube.com/watch?v=nRPmoioNisI | Kadhai paneer, 8:53, English. Amounts are also in the description, so a stand-in until a spoken-only one is found |
 | 3 | YouTube Short, Hindi or Hinglish voiceover | Language handling, short clips | Medium | | Missing. D3JXEo8_LQQ (Hindi, long) covers language for now |
 | 4 | YouTube, very vague amounts ("andaaz se", "thoda sa") | No invented amounts; estimated tags and ranges | Hard | https://www.youtube.com/watch?v=MudGT2vJR9M | Candidate: poha Short, no amounts anywhere. Keshav to confirm or replace |
-| 5 | Instagram Reel, recipe in the caption | Instagram path, caption parsing | Medium | https://www.instagram.com/reel/DfUcs4ropLp/ ; https://www.instagram.com/reel/DS2ESuHDACk/ | Caption-only path (embed shows no video for these) |
-| 6 | Instagram Reel, music only, amounts in on-screen text | Frame reading | Hard | https://www.instagram.com/reel/DfUnq4vCO9D/ | Only reel whose embed exposes the mp4: video path. Dc-gqR8B-G2 and DaxguT_BY8s expect the honest message |
+| 5 | YouTube, recipe only in the description (silent or music-only video) | Description/caption text path | Medium | | Missing: Keshav to supply |
+| 6 | YouTube Short, amounts only as on-screen text | Frame reading | Hard | | Missing: Keshav to supply |
 | 7 | Video with 2 or 3 recipes ("3 chutneys") | Multi-recipe handling | Hard | | Missing |
 | 8 | Recipe not in the video ("full recipe on my blog / link in bio") | Completeness check | Hard | | Missing |
 | 9 | Not a recipe (food vlog, restaurant review, mukbang) | Refusal, and no spend on the expensive call | Hard | | Missing (jNQXAC9IVRw 'Me at the zoo' used as a smoke check only) |
@@ -86,8 +86,8 @@ What it tells us before Phase 2:
 | 2 | | | | | | | | | | | |
 | 3 | | | | | | | | | | | |
 | 4 | | | | | | | | | | | |
-| 5 | | | | | | | | | | | |
-| 6 | | | | | | | | | | | |
+| 5 | YouTube, recipe only in the description (silent or music-only video) | Description/caption text path | Medium | | Missing: Keshav to supply |
+| 6 | YouTube Short, amounts only as on-screen text | Frame reading | Hard | | Missing: Keshav to supply |
 | 7 | | | | | | | | | | | |
 | 8 | | | | | | | | | | | |
 | 9 | | | | | | | | | | | |

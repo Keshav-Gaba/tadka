@@ -5,18 +5,13 @@
 export const PIPELINE_ERRORS = {
   invalid_url: {
     title: "That link doesn't look right.",
-    body: "Paste a YouTube video or Short, or an Instagram Reel link.",
+    body: "Paste a YouTube video or Short link.",
     actions: ["try_another"],
   },
-  instagram_soon: {
-    title: "Instagram Reels are coming in the next build.",
-    body: "YouTube links work today, including Shorts.",
-    actions: ["try_youtube", "sample"],
-  },
-  instagram_blocked: {
-    title: "Instagram didn't let us read this Reel.",
-    body: "YouTube links work best.",
-    actions: ["try_youtube", "sample"],
+  instagram_unsupported: {
+    title: "We only support YouTube links for now.",
+    body: "YouTube videos and Shorts work. Try one, or open a sample recipe.",
+    actions: ["sample"],
   },
   unavailable: {
     title: "This video is private or no longer available.",

@@ -58,7 +58,7 @@ export async function cachedRecipe(id: string): Promise<Recipe | Refusal | null>
 export async function runPipeline(rawUrl: string, emit: Emit): Promise<void> {
   const parsed = parseVideoUrl(rawUrl);
   if (!parsed.ok) return emit({ type: "error", code: "invalid_url" });
-  if (parsed.platform === "instagram") return emit({ type: "error", code: "instagram_soon" });
+  if (parsed.platform === "instagram") return emit({ type: "error", code: "instagram_unsupported" });
 
   const id = `${parsed.platform}:${parsed.videoId}`;
 

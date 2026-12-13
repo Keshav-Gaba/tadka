@@ -54,8 +54,7 @@ export default function HomePage() {
       </section>
 
       <footer className="mt-auto pt-12 text-caption text-muted-foreground">
-        Works with YouTube videos and Shorts. Instagram Reels are coming next. Times assume a home
-        gas stove.
+        YouTube links only (videos and Shorts). Times assume a home gas stove.
       </footer>
     </main>
   );

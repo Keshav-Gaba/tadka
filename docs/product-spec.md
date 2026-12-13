@@ -39,7 +39,7 @@ The journey runs in 8 stages: discover, capture, retrieve, plan and shop, set up
 
 ## 4. MVP scope: four pillars on three screens
 
-**Input is a link and nothing else** (Keshav's call, 13 Dec 2026). No file upload, no pasted text. **YouTube (long videos and Shorts) is the guaranteed path.** Instagram Reels are supported only if the Phase 0 spike shows the server can read them reliably. If it can't, v1 is YouTube-first, and an Instagram link gets an honest message ("We can't read Instagram Reels yet. YouTube links work best."). We then explain the platform block in the write-up as a deliberate scope call.
+**Input is a link and nothing else** (Keshav's call, 13 Dec 2026). No file upload, no pasted text. **YouTube (long videos and Shorts) is the only supported source** (D-18). An Instagram link gets an honest message ("We only support YouTube links for now.") with a sample-recipe action.
 
 | Pillar | Feature | What the cook gets | Pains |
 |---|---|---|---|
@@ -61,7 +61,7 @@ S17 ships only if text checkpoints prove accurate on the test set (Phase 9 gate)
 
 ### Screens and flow
 
-1. **Home.** One input and nothing else to choose: "Paste a YouTube or Instagram Reel link". The platform is detected automatically. Below it, 2 or 3 sample recipes (cached, free) so a first-time visitor and the panel can try it instantly.
+1. **Home.** One input and nothing else to choose: "Paste a YouTube link". The platform is detected automatically. Below it, 2 or 3 sample recipes (cached, free) so a first-time visitor and the panel can try it instantly.
 2. **Processing.** Honest, staged progress ("Reading the description", "Watching the video", "Writing checkpoints") instead of a bare spinner. Typically 10 to 40 seconds. Cache hits are instant.
 3. **Recipe (Trust it + Fit it).** Title, source creator with a link, total time as an honest range, difficulty, servings control, and ingredients with amounts in katori and spoons (estimated ones tagged, swaps inline). A completeness note if anything is missing. Primary action: "Start prep".
 4. **Prep (S9).** A tickable checklist grouped by "chop", "measure" and "keep ready". Primary action: "Start cooking".
@@ -101,7 +101,7 @@ Progress is saved locally, so a refresh or a phone call doesn't lose your place.
 | Nutrition and health layer | Relevant to Circle Health, but estimates built on vague amounts are unreliable; needs the trust layer first | Next week, once amount confidence is measured |
 | Live camera copilot | Streaming video for a whole cook blows the budget and needs low latency | Out until on-device models can do it |
 | Creator tool, human experts | Needs creator adoption first; a person per question is too slow | Out |
-| File upload, pasted recipe text | Keshav's call: the product is "paste a link, cook". Extra inputs add UI and edge cases without helping the core pains | Later, as the Instagram fallback if Reels stay blocked |
+| File upload, pasted recipe text | Keshav's call: the product is "paste a link, cook". Extra inputs add UI and edge cases without helping the core pains | Later, if another source becomes readable |
 | TikTok and others | Not in the brief; TikTok is banned in India. The architecture adds them as another source adapter | Later |
 | Native app | A mobile-first web app with wake lock is enough. PWA share target is the next step | Next week (PWA) |
 

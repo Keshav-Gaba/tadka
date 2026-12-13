@@ -12,9 +12,9 @@ type Valid = Extract<ParsedUrl, { ok: true }>;
 const noopSubscribe = () => () => {};
 
 const MESSAGES: Record<Extract<ParsedUrl, { ok: false }>["reason"], string> = {
-  empty: "Paste a YouTube or Instagram Reel link to start.",
-  not_a_url: "That doesn't look like a link. Paste a YouTube or Instagram Reel link.",
-  unsupported_site: "We can read YouTube and Instagram Reel links for now.",
+  empty: "Paste a YouTube link to start.",
+  not_a_url: "That doesn't look like a link. Paste a YouTube link.",
+  unsupported_site: "We only support YouTube links for now.",
   no_video_id: "This link doesn't point to a single video. Open the video and copy its link.",
 };
 
@@ -83,7 +83,7 @@ export function LinkInput({
       className="w-full"
     >
       <label htmlFor={inputId} className="sr-only">
-        YouTube or Instagram Reel link
+        YouTube link
       </label>
       <div className="flex flex-col gap-3 sm:flex-row">
         <div
@@ -108,7 +108,7 @@ export function LinkInput({
             autoCorrect="off"
             spellCheck={false}
             enterKeyHint="go"
-            placeholder="YouTube or Instagram Reel link"
+            placeholder="Paste a YouTube link"
             value={value}
             onChange={(e) => {
               setValue(e.target.value);

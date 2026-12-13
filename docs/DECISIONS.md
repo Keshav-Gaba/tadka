@@ -54,4 +54,10 @@ Context: architecture.md planned Upstash Redis for the cache, cost log and per-I
 ### D-17 Model routing by video length (Keshav, 14 Dec 2026)
 → Decision: videos over 180 s use `google/gemini-3.8-flash`; 180 s or less use `gemini-3.5-flash-lite`. Fallbacks swap to the other model. → Why: the rule was "lite only if its clip sync is at least 80% within 3 s on Shorts". Measured (draft ground truth, `npm run eval:score`): lite on the 60 s poha Short 100% (both prompts); on the 8:53 video 25% (v2) and 80% (v3); on the 3:10 video 38%; 3.8-flash 88 to 100%. Only one Short was scored, so this is thin evidence, to re-check in the Phase 7 eval. Cost: lite $0.008 (Short) to $0.030 (8:53); 3.8-flash about 2.6x that. → Alternatives: 3.8-flash for everything. → Reversible: yes, `extractModelFor()` in `src/lib/ai/models.ts`.
 
-<!-- Next: D-18 onwards -->
+### D-18 YouTube only (Keshav, 14 Dec 2026)
+Context: Spike 2 read video from 1 of 5 reels on a server; the rest were caption-only. → Decision: drop Instagram. An Instagram link shows "We only support YouTube links for now." with a sample-recipe action; spike route removed; copy says YouTube only. → Why: caption-only recipes lose clips and checkpoints, which are the core of the product; a half-product on one platform is worse than an honest message. → Alternatives: caption-only Instagram (D-16), pasted text. → Reversible: yes, the URL parser still recognises Instagram links.
+
+### D-19 Photo check folded into Ask (14 Dec 2026)
+→ Decision: instead of a separate `/api/photo-check`, AskSheet has a camera button; the photo goes to `/api/ask` with the question. The model compares it with this step's checkpoint and answers "Looks on track", "Not there yet" or "Can't tell from this photo", plus one line. Client resizes to max 1024 px JPEG; photos are not stored. Never says meat, egg or pressure-cooker food is done or safe; points to the safety line. → Why: one route, one sheet, no new surface; the checkpoint is already in context. → Alternatives: separate route (architecture.md section 6), next-week. → Reversible: yes.
+
+<!-- Next: D-20 onwards -->

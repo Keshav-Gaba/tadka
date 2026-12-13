@@ -99,25 +99,19 @@ Tasks: servings scaling with unit tests (vague amounts don't scale; ranges do); 
 
 Acceptance: scaling 2 to 5 servings is correct on a fixture; every estimated amount is tagged; chips give sensible answers on 3 fixtures; cost per question measured.
 
-## Phase 5: Hard inputs
+## Phase 5: Hard inputs + hardening + polish
 
-Tasks: Instagram caption-only (shortcode parsing tests; no video clips, StepClip shows "Open the original"); refusals (not a recipe, too long); multi-recipe (pick the first, list the rest); private or deleted video. Each shows its designed state.
+Tasks: Instagram links get the designed "YouTube only" message (D-18); refusals (not a recipe, too long); multi-recipe (pick the first, list the rest); private or deleted video. Each shows its designed state. Hardening and polish: model fallback, retry and timeouts, `/api/health`, designed error states, 404, metadata and OG image, favicon, privacy note; design QA against design-system section 6 (light and dark); microcopy pass; samples on Home.
 
-Acceptance: every hard case gives a recipe, a partial with notes, or an honest refusal; never a hang or a raw error.
+Acceptance: every hard case gives a recipe, a partial with notes, or an honest refusal; never a hang or a raw error. simulated failures show designed states; Keshav signs off the look on his phone.
 
-## Phase 6: Hardening + polish
-
-Tasks: model fallback, retry and timeouts, `/api/health`, designed error states, 404, metadata and OG image, favicon, privacy note; design QA against design-system section 6 (light and dark); microcopy pass; samples on Home.
-
-Acceptance: simulated failures show designed states; Keshav signs off the look on his phone.
-
-## Phase 7: Eval (6 videos)
+## Phase 6: Eval (6 videos)
 
 Tasks: run 6 test videos through `npm run eval`, score against ground truth, fill the results table in `docs/test-set.md`, update `docs/COSTS.md` with real cost and latency.
 
 Acceptance: results table complete, honest failures included.
 
-## Phase 8: Submission
+## Phase 7: Submission
 
 Tasks: `docs/WRITEUP.md`, final `BUILD_LOG.md` pass, README with Mermaid diagram, secret scan of history, AI session logs in `ai-logs/`, rehearsal list. The photo check (S17) is described as "next week".
 
