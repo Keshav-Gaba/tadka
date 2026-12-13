@@ -9,6 +9,20 @@ import { z } from "zod";
 export const Provenance = z.enum(["stated_text", "spoken", "on_screen", "estimated", "vague"]);
 export type Provenance = z.infer<typeof Provenance>;
 
+/**
+ * Timestamps come from the model as "M:SS" strings, never bare numbers.
+ * Spike 1 finding: flash-lite models wrote 8:08 as the number 808 when asked for seconds.
+ */
+export const Timestamp = z
+  .string()
+  .regex(/^\d{1,3}:[0-5]\d$/)
+  .describe('Position in the video as "M:SS", e.g. "0:07", "4:32", "12:05"');
+
+export function timestampToSec(ts: string): number {
+  const [m, s] = ts.split(":").map(Number);
+  return m * 60 + s;
+}
+
 const MinMax = z.object({ minMinutes: z.number().nonnegative(), maxMinutes: z.number().nonnegative() });
 
 export const Ingredient = z.object({
@@ -19,7 +33,7 @@ export const Ingredient = z.object({
   unit: z.string().nullable().describe('"tsp", "tbsp", "cup", "g", "ml", "piece", or null'),
   rawText: z.string().nullable().optional().describe('Creator\'s own words for the amount: "a little", "thoda sa"'),
   provenance: Provenance,
-  evidenceSec: z.number().nullable().optional().describe("Second in the video where the amount is said or shown"),
+  evidenceAt: Timestamp.nullable().optional().describe("Where in the video the amount is said or shown"),
   prepNote: z.string().nullable().optional(),
   group: z.string().nullable().optional(),
   swap: z
@@ -34,7 +48,7 @@ export const Step = z.object({
   title: z.string().describe('2 to 5 words: "Brown the onions"'),
   text: z.string().describe("Imperative, at most 2 sentences"),
   ingredientIds: z.array(z.string()),
-  clip: z.object({ startSec: z.number().nonnegative(), endSec: z.number().nonnegative() }).nullable(),
+  clip: z.object({ start: Timestamp, end: Timestamp }).nullable(),
   heat: z.enum(["low", "medium", "high", "off"]).nullable().optional(),
   timerSec: z.number().nullable().optional(),
   timerProvenance: Provenance.nullable().optional(),
@@ -43,7 +57,7 @@ export const Step = z.object({
     cueShort: z.string().describe("6 to 10 words"),
     senses: z.array(z.enum(["look", "smell", "sound", "feel", "taste"])),
     timeRange: MinMax.nullable().optional().describe("On a home gas stove, medium heat"),
-    lookAtSec: z.number().nullable().optional().describe('The "Show me" moment in the video'),
+    lookAt: Timestamp.nullable().optional().describe('The "Show me" moment in the video'),
     whistles: z.number().nullable().optional(),
   }),
   fixes: z.array(z.object({ symptom: z.string(), fix: z.string() })).describe("2 or 3 likely failures at THIS step"),

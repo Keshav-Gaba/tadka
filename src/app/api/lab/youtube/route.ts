@@ -3,7 +3,7 @@ import path from "node:path";
 import { chat, OpenRouterError } from "@/lib/ai/openrouter";
 import { MODELS, YOUTUBE_URL_PROVIDER } from "@/lib/ai/models";
 import { EXTRACT_PROMPT_VERSION, extractPrompt } from "@/lib/ai/prompts/extract";
-import { ExtractedRecipe, extractedRecipeJsonSchema } from "@/lib/recipe/schema";
+import { ExtractedRecipe, extractedRecipeJsonSchema, timestampToSec } from "@/lib/recipe/schema";
 import { parseVideoUrl } from "@/lib/sources/parse-url";
 
 /**
@@ -79,7 +79,7 @@ export async function POST(req: Request) {
     };
     const dir = path.join(process.cwd(), "fixtures", "spike1");
     await mkdir(dir, { recursive: true });
-    const file = path.join(dir, `${parsed.videoId}--${model.replace(/[/:]/g, "_")}.json`);
+    const file = path.join(dir, `${parsed.videoId}--${model.replace(/[/:]/g, "_")}--${EXTRACT_PROMPT_VERSION}.json`);
     await writeFile(file, JSON.stringify(fixture, null, 2));
 
     const r = validation?.success ? validation.data : null;
@@ -99,7 +99,7 @@ export async function POST(req: Request) {
         ingredients: r.ingredients.length,
         steps: r.steps.length,
         estimatedOrVague: r.ingredients.filter((i) => ["estimated", "vague"].includes(i.provenance)).length,
-        clips: r.steps.map((s) => s.clip && `${s.clip.startSec}-${s.clip.endSec}`).join(", "),
+        clipsSec: r.steps.map((s) => s.clip && `${timestampToSec(s.clip.start)}-${timestampToSec(s.clip.end)}`).join(", "),
       },
     });
   } catch (err) {

@@ -1,0 +1,411 @@
+{
+  "spike": 1,
+  "promptVersion": "v0-spike",
+  "started": "2026-12-13T18:43:18.395Z",
+  "request": {
+    "url": "https://www.youtube.com/watch?v=MudGT2vJR9M",
+    "videoId": "MudGT2vJR9M",
+    "model": "google/gemini-3.8-flash"
+  },
+  "oembed": {
+    "title": "🥰Moms quick recipe of poha #sweetbananapoha #shorts #trending #viral #ytshorts #shortsfeed",
+    "author_name": "Maryzkitchen",
+    "author_url": "https://www.youtube.com/@Maryzkitchen",
+    "type": "video",
+    "height": 113,
+    "width": 200,
+    "version": "1.0",
+    "provider_name": "YouTube",
+    "provider_url": "https://www.youtube.com/",
+    "thumbnail_height": 360,
+    "thumbnail_width": 480,
+    "thumbnail_url": "https://i.ytimg.com/vi/MudGT2vJR9M/hqdefault.jpg",
+    "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/MudGT2vJR9M?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"🥰Moms quick recipe of poha #sweetbananapoha #shorts #trending #viral #ytshorts #shortsfeed\"></iframe>"
+  },
+  "result": {
+    "model": "google/gemini-3.8-flash",
+    "provider": "Google AI Studio",
+    "usage": {
+      "tokensIn": 6019,
+      "tokensOut": 3861,
+      "costUsd": 0.018993,
+      "raw": {
+        "prompt_tokens": 6019,
+        "completion_tokens": 3861,
+        "total_tokens": 9880,
+        "cost": 0.018993,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 5464
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.018993,
+          "upstream_inference_prompt_cost": 0.00451425,
+          "upstream_inference_completions_cost": 0.01447875
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 950,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    "latencyMs": 4220
+  },
+  "valid": true,
+  "validationIssues": null,
+  "parseError": null,
+  "recipe": {
+    "isRecipe": true,
+    "refusalReason": null,
+    "otherRecipesInVideo": null,
+    "title": "Sweet Banana Poha",
+    "nativeTitle": "मीठा केला पोहा",
+    "cuisine": "Indian",
+    "difficulty": "easy",
+    "servings": {
+      "value": 2,
+      "provenance": "estimated"
+    },
+    "totalTime": {
+      "minMinutes": 10,
+      "maxMinutes": 15,
+      "provenance": "estimated"
+    },
+    "languageDetected": "hi",
+    "sourcesUsed": [
+      "video_audio",
+      "video_frames"
+    ],
+    "ingredients": [
+      {
+        "id": "i1",
+        "name": "poha (flattened rice / aval)",
+        "qty": 1,
+        "qtyMax": null,
+        "unit": "cup",
+        "rawText": null,
+        "provenance": "estimated",
+        "evidenceSec": 4,
+        "prepNote": "rinsed and drained",
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i2",
+        "name": "water",
+        "qty": null,
+        "qtyMax": null,
+        "unit": null,
+        "rawText": "enough water",
+        "provenance": "on_screen",
+        "evidenceSec": 7,
+        "prepNote": "for rinsing and sprinkling",
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i3",
+        "name": "fresh grated coconut",
+        "qty": 0.25,
+        "qtyMax": null,
+        "unit": "cup",
+        "rawText": null,
+        "provenance": "estimated",
+        "evidenceSec": 22,
+        "prepNote": null,
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i4",
+        "name": "palm jaggery (or sugar)",
+        "qty": 0.25,
+        "qtyMax": null,
+        "unit": "cup",
+        "rawText": null,
+        "provenance": "estimated",
+        "evidenceSec": 24,
+        "prepNote": "powdered or grated",
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i5",
+        "name": "elaichi (cardamom) powder",
+        "qty": 0.25,
+        "qtyMax": null,
+        "unit": "tsp",
+        "rawText": null,
+        "provenance": "estimated",
+        "evidenceSec": 26,
+        "prepNote": null,
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i6",
+        "name": "ghee",
+        "qty": 1,
+        "qtyMax": null,
+        "unit": "tbsp",
+        "rawText": null,
+        "provenance": "estimated",
+        "evidenceSec": 32,
+        "prepNote": null,
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i7",
+        "name": "cashews (kaju)",
+        "qty": 1,
+        "qtyMax": null,
+        "unit": "tbsp",
+        "rawText": null,
+        "provenance": "estimated",
+        "evidenceSec": 33,
+        "prepNote": "halved",
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i8",
+        "name": "raisins (kishmish)",
+        "qty": 1,
+        "qtyMax": null,
+        "unit": "tbsp",
+        "rawText": null,
+        "provenance": "estimated",
+        "evidenceSec": 33,
+        "prepNote": null,
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i9",
+        "name": "ripe banana",
+        "qty": 1,
+        "qtyMax": null,
+        "unit": "piece",
+        "rawText": null,
+        "provenance": "estimated",
+        "evidenceSec": 48,
+        "prepNote": "peeled and mashed",
+        "group": null,
+        "swap": null
+      }
+    ],
+    "prep": [
+      {
+        "id": "p1",
+        "text": "Place poha in a strainer, rinse thoroughly under running water, drain, sprinkle lightly with water, and let rest covered for 3 to 4 minutes.",
+        "ingredientIds": [
+          "i1",
+          "i2"
+        ],
+        "kind": "soak"
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Soften the poha",
+        "text": "Rinse the poha in a strainer under running water and drain well. Sprinkle a splash of water, cover, and let rest for 3 to 4 minutes until softened.",
+        "ingredientIds": [
+          "i1",
+          "i2"
+        ],
+        "clip": {
+          "startSec": 3,
+          "endSec": 14
+        },
+        "heat": null,
+        "timerSec": 240,
+        "timerProvenance": "on_screen",
+        "checkpoint": {
+          "cue": "Poha grains are plump, separate, and soft when pressed between fingers without being mushy.",
+          "cueShort": "Poha is soft, moist, and separate",
+          "senses": [
+            "look",
+            "feel"
+          ],
+          "timeRange": {
+            "minMinutes": 3,
+            "maxMinutes": 4
+          },
+          "lookAtSec": 13,
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Poha feels dry or hard in the center",
+            "fix": "Sprinkle 1 to 2 tablespoons of water, mix gently, and cover for another 2 minutes."
+          },
+          {
+            "symptom": "Poha turned soggy and paste-like",
+            "fix": "Spread the poha out on a wide plate to let excess surface moisture air dry."
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Mix coconut and sweetener",
+        "text": "Transfer the softened poha to a mixing bowl. Add the grated coconut, palm jaggery, and cardamom powder, then mix thoroughly by hand.",
+        "ingredientIds": [
+          "i1",
+          "i3",
+          "i4",
+          "i5"
+        ],
+        "clip": {
+          "startSec": 18,
+          "endSec": 31
+        },
+        "heat": null,
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "The jaggery and coconut are evenly distributed throughout the poha, tinting it a light uniform beige.",
+          "cueShort": "Evenly mixed light brown fragrant poha",
+          "senses": [
+            "look",
+            "smell"
+          ],
+          "timeRange": {
+            "minMinutes": 1,
+            "maxMinutes": 2
+          },
+          "lookAtSec": 30,
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Jaggery has hard lumps that will not blend",
+            "fix": "Rub the jaggery between your fingertips or crush it finely before mixing."
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Fry cashews and raisins",
+        "text": "Heat ghee in a small tadka pan over medium-low heat. Fry the cashews and raisins until the nuts turn golden and raisins puff up.",
+        "ingredientIds": [
+          "i6",
+          "i7",
+          "i8"
+        ],
+        "clip": {
+          "startSec": 31,
+          "endSec": 36
+        },
+        "heat": "medium",
+        "timerSec": 60,
+        "timerProvenance": "estimated",
+        "checkpoint": {
+          "cue": "Cashews are lightly golden brown, raisins are plump and spherical, and the ghee smells aromatic.",
+          "cueShort": "Golden cashews and puffed plump raisins",
+          "senses": [
+            "look",
+            "smell"
+          ],
+          "timeRange": {
+            "minMinutes": 1,
+            "maxMinutes": 2
+          },
+          "lookAtSec": 35,
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Raisins or cashews darken too quickly",
+            "fix": "Immediately take the pan off the heat and transfer contents to the poha bowl to stop cooking."
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "title": "Combine and rest",
+        "text": "Pour the fried nuts, raisins, and warm ghee over the poha mixture. Mix well and let sit covered for a few minutes so the flavors meld.",
+        "ingredientIds": [
+          "i6",
+          "i7",
+          "i8"
+        ],
+        "clip": {
+          "startSec": 36,
+          "endSec": 41
+        },
+        "heat": null,
+        "timerSec": 180,
+        "timerProvenance": "estimated",
+        "checkpoint": {
+          "cue": "Poha is glossy from the ghee and infused with the fragrance of fried nuts and cardamom.",
+          "cueShort": "Glossy, aromatic sweet poha mixture",
+          "senses": [
+            "look",
+            "smell",
+            "taste"
+          ],
+          "timeRange": {
+            "minMinutes": 2,
+            "maxMinutes": 3
+          },
+          "lookAtSec": 40,
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Mixture feels too dry",
+            "fix": "Add an extra half teaspoon of warm melted ghee or a spoonful of milk."
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "title": "Mash banana and serve",
+        "text": "Add peeled ripe banana to the mixture and mash it thoroughly with the poha. Shape into small rustic patties or balls to serve.",
+        "ingredientIds": [
+          "i9"
+        ],
+        "clip": {
+          "startSec": 47,
+          "endSec": 60
+        },
+        "heat": null,
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Banana is fully mashed and binds the poha into soft, cohesive portions that hold their shape.",
+          "cueShort": "Cohesive, soft banana-bound poha patties",
+          "senses": [
+            "look",
+            "feel",
+            "taste"
+          ],
+          "timeRange": {
+            "minMinutes": 1,
+            "maxMinutes": 2
+          },
+          "lookAtSec": 58,
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Mixture is too soft and sticky to shape",
+            "fix": "Allow it to rest for 3 minutes for poha to absorb moisture, or fold in a tablespoon of unsoaked thin poha."
+          }
+        ]
+      }
+    ],
+    "completeness": [
+      {
+        "kind": "missing_amount",
+        "text": "Exact ingredient amounts for poha, coconut, palm jaggery, ghee, nuts, and banana were not stated in the audio or video text and have been estimated based on visual bowl sizes."
+      }
+    ]
+  }
+}
