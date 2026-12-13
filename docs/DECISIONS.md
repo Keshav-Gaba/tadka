@@ -48,4 +48,7 @@ Context: architecture.md planned Upstash Redis for the cache, cost log and per-I
 ### D-15 Stream the main call to show real progress (14 Dec 2026)
 → Decision: the extraction call streams; the Processing screen moves to "Writing down ingredients" and "Writing steps and checkpoints" when those JSON keys actually arrive. → Why: product-spec asks for honest staged progress, and a timer-based fake would lie. → Reversible: yes.
 
-<!-- Next: D-16 onwards -->
+### D-16 Scope cuts for build budget (Keshav, 14 Dec 2026)
+→ Decision: Instagram is caption-only; the S17 photo check moves to "next week"; the eval is 6 videos, not 10+; build phases 4 to 11 are merged into 4 Fit it + Ask, 5 Hard inputs, 6 Hardening + polish, 7 Eval, 8 Submission. → Why: limited credits and time; the panel judges reliability on an unseen video, not feature count. → Alternatives: full plan. → Reversible: yes.
+
+<!-- Next: D-17 onwards -->

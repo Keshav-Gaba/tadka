@@ -26,6 +26,15 @@ If a doc and your instinct disagree, the doc wins. If two docs disagree, `produc
 - **Look at what you build.** For any UI work, run the app and take Playwright screenshots at 390x844 (phone) and 1280x800 (desktop). Check them against `docs/design-system.md` before you call a phase done. Save the final screenshots of each phase to `docs/screenshots/phase-N/`.
 - **Keep it simple.** Prefer fewer moving parts. No new service, database or library without a line in `docs/DECISIONS.md` saying why.
 
+## Lean mode
+
+- Never read docs/research/. Open only the doc sections a prompt names; use grep.
+- Build UI against fixtures/. Call OpenRouter only when testing the pipeline.
+- Screenshots only at phase end: phone, light mode, key screens.
+- Run only tests related to a change; full suite once at phase end.
+- After 3 failed attempts at one problem, stop and report.
+- STATUS REPORT: 25 lines max. Demo-grade: no scale work; keep errors graceful and UI polished.
+
 ## Logging (required for the submission)
 
 - `docs/BUILD_LOG.md`: append an entry at the end of every working session. Include the date, the phase, what got done, the rough time spent, and any moment where AI saved a lot of time or led you astray. Write those moments down when they happen, with specifics. The write-up needs at least one good story.

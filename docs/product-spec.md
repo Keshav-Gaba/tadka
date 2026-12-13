@@ -55,7 +55,7 @@ The journey runs in 8 stages: discover, capture, retrieve, plan and shop, set up
 | | S14 Timers | One tap to start the time a step needs. Several can run at once, and they persist across steps | P5 |
 | **Fix it** | S19 "Not looking right?" | The 2 or 3 likely failures at this step and how to fix each, written ahead of time (no extra AI call) | P10, P6 |
 | | S20 Ask about this step | An assistant that knows the recipe and the current step, with one-tap chips: "too salty", "too thick", "don't have this", "is this done?" | P10, P7 |
-| | S17 Check my pan (**optional beta, build last**) | Snap the pan; AI compares it with the checkpoint. Labelled beta. Never says "safe to eat" | P6, P10 |
+| | S17 Check my pan (**out of scope for now, moved to next week, D-16**) | Snap the pan; AI compares it with the checkpoint. Labelled beta. Never says "safe to eat" | P6, P10 |
 
 S17 ships only if text checkpoints prove accurate on the test set (Phase 9 gate). Ask is the first thing to throttle if the budget runs short. Fixes are never throttled.
 

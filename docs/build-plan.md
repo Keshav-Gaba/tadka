@@ -93,73 +93,32 @@ Acceptance
 - [ ] Two timers run at once and survive a refresh
 - [ ] Smoke test passes; screenshots of every Cook state (normal, timer running, fixes open, safety line, last step)
 
-## Phase 4: Fit it (≈2 h)
+## Phase 4: Fit it + Ask
 
-Tasks
-1. Servings scaling with unit tests (vague amounts don't scale; ranges do).
-2. Indian units (`architecture.md` section 8) with friendly fractions, and the original unit in muted text.
-3. Swaps shown inline; the estimated-tag tooltip; the "Times are for a home gas stove" note.
-4. Completeness check messages, fully designed.
+Tasks: servings scaling with unit tests (vague amounts don't scale; ranges do); Indian units with friendly fractions; swaps inline; estimated-tag tooltip; completeness messages; `AskSheet` with 4 chips and a text box (streamed, at most 60 words, same language as the user, no food-safety guarantees); log cost per question.
 
-Acceptance
-- [ ] Scaling 2 → 5 servings is correct on a fixture, checked by test
-- [ ] Every estimated or vague amount shows the tag (the eval script confirms 0 untagged invented amounts on fixtures)
+Acceptance: scaling 2 to 5 servings is correct on a fixture; every estimated amount is tagged; chips give sensible answers on 3 fixtures; cost per question measured.
 
-## Phase 5: Instagram and hard inputs (≈3 to 4 h)
+## Phase 5: Hard inputs
 
-Tasks
-1. Instagram per the Phase 0 decision. Either the adapter (video or caption-only) or the designed "not supported yet" message. Shortcode parsing tests either way.
-2. Hard cases: music-only with text overlays, Hindi or Hinglish narration, several recipes in one video (pick the first, list the rest), recipe not in the video, long video guard, private or deleted video.
-3. Each case shows its designed error or partial state.
+Tasks: Instagram caption-only (shortcode parsing tests; no video clips, StepClip shows "Open the original"); refusals (not a recipe, too long); multi-recipe (pick the first, list the rest); private or deleted video. Each shows its designed state.
 
-Acceptance
-- [ ] Every hard-case slot in the test set produces the designed outcome (a recipe, a partial with notes, or an honest refusal), never a hang or a raw error
+Acceptance: every hard case gives a recipe, a partial with notes, or an honest refusal; never a hang or a raw error.
 
-## Phase 6: Fix it, Ask (≈2 h)
+## Phase 6: Hardening + polish
 
-Tasks
-1. `AskSheet` with the 4 chips and a text box; streamed, short answers grounded in the recipe and the current step; replies in the user's language (Hindi and Hinglish in, same language out).
-2. Prompt rules: at most 60 words, practical, no food-safety guarantees, says when it doesn't know. Ask is rate-limited and throttled first near the cap.
-3. Log cost per question.
+Tasks: model fallback, retry and timeouts, `/api/health`, designed error states, 404, metadata and OG image, favicon, privacy note; design QA against design-system section 6 (light and dark); microcopy pass; samples on Home.
 
-Acceptance
-- [ ] The chips give sensible answers on 3 fixture recipes; "too salty" on a dal gives a real fix
-- [ ] Cost per question measured (target < $0.002)
+Acceptance: simulated failures show designed states; Keshav signs off the look on his phone.
 
-## Phase 7: Robustness (≈2 h)
+## Phase 7: Eval (6 videos)
 
-Tasks: model fallback list, retry with backoff, timeouts, `/api/health`, every error state designed, a 404 page, metadata and OG image for share links, a favicon, and a basic privacy note in the footer.
+Tasks: run 6 test videos through `npm run eval`, score against ground truth, fill the results table in `docs/test-set.md`, update `docs/COSTS.md` with real cost and latency.
 
-Acceptance
-- [ ] Simulated failures (bad key, model 500, timeout, cap hit) each show the designed state
+Acceptance: results table complete, honest failures included.
 
-## Phase 8: Polish pass (≈3 h)
+## Phase 8: Submission
 
-Tasks: a full design QA against `design-system.md` section 6 on every screen, light and dark; Lighthouse (accessibility ≥ 95, performance ≥ 85 on mobile); microcopy pass; empty and loading states; the 2 or 3 sample recipes on Home pre-cached from the test set; final screenshots.
+Tasks: `docs/WRITEUP.md`, final `BUILD_LOG.md` pass, README with Mermaid diagram, secret scan of history, AI session logs in `ai-logs/`, rehearsal list. The photo check (S17) is described as "next week".
 
-Acceptance
-- [ ] The design-system checklist is ticked on every screen, with screenshots saved
-- [ ] Keshav signs off on the look from his phone
-
-## Phase 9: Evaluation (≈2 h)
-
-Tasks: run every test video through the live pipeline (`npm run eval`), score it against ground truth, fill the results table in `docs/test-set.md`, and update `docs/COSTS.md` with the real median and p90 cost and latency. Run 10 more random recipe videos to rehearse "the panel's own video".
-
-Acceptance
-- [ ] Results table complete, honest failures included
-- [ ] **Gate for S17:** checkpoint accuracy ≥ 80% → Phase 10 may proceed; otherwise skip it and say why in the write-up
-
-## Phase 10 (optional): Check my pan, beta (≈2 h)
-
-Only if the Phase 9 gate passes and there's time. `PhotoCheckSheet` + `/api/photo-check`; three verdicts; Beta label; never "safe to eat"; tested on 5 photos at different stages.
-
-## Phase 11: Submission (≈2 h)
-
-Tasks
-1. `docs/WRITEUP.md` (one page; outline in `docs/submission.md`), `docs/BUILD_LOG.md` final pass, and the README (what it is, live link, how to run, architecture diagram in Mermaid, test results summary).
-2. Secret scan of the full history; repo visibility set as Keshav decides.
-3. Gather the AI session logs into `ai-logs/` and scan them for keys.
-4. Rehearsal list for the 45-minute call (in `docs/submission.md`).
-
-Acceptance
-- [ ] The brief's submission checklist in `docs/brief.md` is fully ticked
+Acceptance: the checklist in `docs/brief.md` is fully ticked.
