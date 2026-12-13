@@ -116,8 +116,6 @@ export function ProcessingClient() {
           return { label: "Try again", onClick: () => setAttempt((n) => n + 1) };
         case "sample":
           return { label: "See a sample recipe", href: "/#samples" };
-        case "try_youtube":
-          return { label: "Try a YouTube link", href: "/" };
         case "try_shorter":
           return { label: "Try a shorter video", href: "/" };
         default:
