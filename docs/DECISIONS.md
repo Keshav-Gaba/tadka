@@ -1,0 +1,32 @@
+# Decisions log
+
+One entry per real decision. D-01 to D-08 were made during product discovery, before the build. Add new ones from D-09 onwards. Format: **context → decision → why → alternatives → reversible?**
+
+### D-01 Target users: New household cook + Inspired home cook (India-first)
+Context: 6 personas from desk research and interviews; Weekday Family Cook chosen, then split into 4 sub-personas. → Decision: build for the New household cook and the Inspired home cook. → Why: both depend on video recipes (one to learn, one to explore) and share the same worst moment, at the stove. → Alternatives: Survival Cook (students and bachelors; close to the New household cook, to merge if interviews confirm), Reel Hoarder (a behaviour, not a person). → Reversible: yes.
+
+### D-02 Build for the stove, not for extraction
+Context: video-to-recipe extraction is commoditised (ReciMe, Honeydew, Pestle, Snagbite), and step-to-video sync exists (Sous, Cheftory). → Decision: the product is a guided cook mode on the source video; extraction is the foundation, not the pitch. → Why: the top pains P6 (no checkpoints, 19/20) and P10 (no one to ask, 18/20) are unsolved by anyone we found. → Alternatives: a better extractor; a recipe library. → Reversible: no; this is the bet.
+
+### D-03 Scope: 4 pillars (Trust it, Fit it, Cook it, Fix it) on 3 screens
+Context: 23 ideas scored on impact 30%, reach 10%, differentiation 20%, feasibility 25%, cost 15%; cut line 75/100. → Decision: S1, S2, S3 (completeness only), S4, S5, S7, S9, S11, S14, S15 (with S16 safety inside), S19, S20; S17 photo check optional and last. → Why: the top 4 scorers are things no competitor offers; S1 is in because everything depends on it; timers ride along at near-zero cost. → Reversible: yes.
+
+### D-04 Only an "estimated" tag, no per-amount source badges
+Context: we can know whether each amount was said, shown, written or guessed. → Decision: store provenance for every amount, but show only an "estimated" tag on guessed or vague ones. → Why: badges on every amount add noise for a beginner; the tag keeps us honest exactly where it matters. → Reversible: yes.
+
+### D-05 Pre-written fixes carry the load; live Ask covers the long tail
+→ Decision: generate 2 or 3 likely fixes per step in the one extraction call; Ask is the only live call while cooking. → Why: fixes cost nothing extra at the stove and work on a weak connection; without Ask, a free tool (YouTube Ask, which speaks Hindi) beats us on P10. If budget runs short, Ask is throttled first. → Reversible: yes.
+
+### D-06 Voice control and read-aloud wait for next week
+→ Why: partial iPhone Safari support, loud kitchens, hard Hinglish recognition, and 3 competitors already have it; the looping clip and big targets remove most of the need. → Next: Chrome on Android first.
+
+### D-07 Safety lines come from fixed rules, never the model
+→ Why: a wrong confident line about chicken or a pressure cooker breaks trust at the worst moment. The photo check never says "safe to eat". → Reversible: no.
+
+### D-08 Read the video once, even when the text has the recipe
+Context: the original plan was "cheapest sources first; frames only if needed". → Decision: text (description or caption) is read first and wins on amounts, a cheap text gate refuses non-recipes before any video spend, and every accepted recipe gets exactly one video call. → Why: the core features (step clips, checkpoints from what the video shows, "Show me") need timestamps and visual cues that only the video holds. YouTube transcripts are often blocked from cloud servers, and Gemini hears the audio from the URL anyway. → Cost check: measured in Phase 0 and Phase 9 (target median < $0.02). → Reversible: yes; a text-only path exists for caption-only Instagram.
+
+### D-09 Link-only input; YouTube is the guaranteed path (Keshav, 13 Dec 2026)
+→ Decision: the only input is a YouTube or Instagram Reel link: no file upload, no pasted text. If the server can't read Instagram reliably (Phase 0 spike), v1 is YouTube-first, and Instagram links get an honest message. → Why: the product is "paste a link, cook"; extra inputs add UI and edge cases without helping the core pains, and YouTube is readable directly by the model. → Alternatives: upload or paste fallbacks; a paid scraper API for Instagram. → Reversible: yes; both alternatives go in "another week".
+
+<!-- Next: D-10 onwards, technical decisions from the build -->

@@ -1,0 +1,24 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pdf
+# deps and build
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+# platform
+.vercel
+# tests
+test-results/
+playwright-report/
+# os and editors
+.DS_Store
+*.log
+.idea/
+.vscode/
+# local Claude settings (shared settings in .claude/settings.json are committed)
+.claude/settings.local.json
