@@ -29,4 +29,7 @@ Context: the original plan was "cheapest sources first; frames only if needed". 
 ### D-09 Link-only input; YouTube is the guaranteed path (Keshav, 13 Dec 2026)
 → Decision: the only input is a YouTube or Instagram Reel link: no file upload, no pasted text. If the server can't read Instagram reliably (Phase 0 spike), v1 is YouTube-first, and Instagram links get an honest message. → Why: the product is "paste a link, cook"; extra inputs add UI and edge cases without helping the core pains, and YouTube is readable directly by the model. → Alternatives: upload or paste fallbacks; a paid scraper API for Instagram. → Reversible: yes; both alternatives go in "another week".
 
-<!-- Next: D-10 onwards, technical decisions from the build -->
+### D-10 Keep the screen on with Wake Lock, falling back to a tiny looping video (13 Dec 2026)
+Context: Spike 3 on Keshav's iPhone (Chrome for iOS 159, iOS 26.5): `navigator.wakeLock` exists but `request("screen")` throws NotAllowedError, so the screen dimmed mid-cook. The NoSleep.js library uses Wake Lock whenever the API exists and never falls back when it is refused. → Decision: our own `useKeepAwake` hook tries Wake Lock, then plays a 1 px looping video (media file from `nosleep.js`, MIT, the only part we import), and retries on every `click`/`touchend` (on touch screens `pointerdown` is not a user gesture). → Why: the screen staying on is a core promise of Cook mode (P3). → Alternatives: NoSleep.js as-is (fails in this exact case); a "keep screen on" instruction to the user (poor). → Reversible: yes. Open question: an unmuted silent video can pause the cook's music app; `?nosleep=muted` on /lab/clip tests whether a muted one also works.
+
+<!-- Next: D-11 onwards -->

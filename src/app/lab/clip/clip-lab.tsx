@@ -5,13 +5,12 @@ import { useSearchParams } from "next/navigation";
 import { RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { loadYouTubeApi, type YTPlayer } from "@/lib/youtube/iframe-api";
+import { useKeepAwake } from "@/lib/hooks/use-keep-awake";
 
 // Default: Your Food Lab, "Dal Tadka Recipe | Restaurant Style Double Dal Tadka".
 const DEFAULT = { v: "yHLSvkxrKg0", start: 60, end: 72 };
 
 const noopSubscribe = () => () => {};
-
-type WakeState = "unsupported" | "requesting" | "on" | "released" | `error: ${string}`;
 
 export function ClipLab() {
   const params = useSearchParams();
@@ -25,21 +24,32 @@ export function ClipLab() {
   const [loops, setLoops] = useState(0);
   const [muted, setMuted] = useState(true);
   const [now, setNow] = useState(0);
-  const [wake, setWake] = useState<WakeState>("requesting");
+  const [recoveries, setRecoveries] = useState(0);
   const ua = useSyncExternalStore(noopSubscribe, () => navigator.userAgent, () => "");
-  const wakeSupported = useSyncExternalStore(noopSubscribe, () => "wakeLock" in navigator, () => true);
+  const keepAwake = useKeepAwake(true, { videoMuted: params.get("nosleep") === "muted" });
+  const mutedRef = useRef(true);
+  const lastLoopRef = useRef(0);
 
-  const restart = useCallback(() => {
+  /** Reload the range from scratch. Seeking a stream iOS tore down while locked just hangs. */
+  const reload = useCallback(() => {
     const p = playerRef.current;
     if (!p) return;
-    p.seekTo(start, true);
-    p.playVideo();
-  }, [start]);
+    p.loadVideoById({ videoId, startSeconds: start, endSeconds: end });
+    if (mutedRef.current) p.mute();
+  }, [videoId, start, end]);
+
+  const countLoop = () => {
+    const now = Date.now();
+    if (now - lastLoopRef.current > 1000) setLoops((n) => n + 1);
+    lastLoopRef.current = now;
+  };
 
   // Player + loop
   useEffect(() => {
     let cancelled = false;
     let poll: ReturnType<typeof setInterval> | undefined;
+    const stateRef = { current: -1 };
+    const stateSince = { current: Date.now() };
     loadYouTubeApi()
       .then((YT) => {
         if (cancelled || !hostRef.current) return;
@@ -68,8 +78,10 @@ export function ClipLab() {
             onStateChange: (e) => {
               const names: Record<number, string> = { [-1]: "unstarted", 0: "ended", 1: "playing", 2: "paused", 3: "buffering", 5: "cued" };
               setState(names[e.data] ?? String(e.data));
+              stateRef.current = e.data;
+              stateSince.current = Date.now();
               if (e.data === 0) {
-                setLoops((n) => n + 1);
+                countLoop();
                 e.target.seekTo(start, true);
                 e.target.playVideo();
               }
@@ -84,8 +96,19 @@ export function ClipLab() {
           const t = p.getCurrentTime();
           setNow(t);
           if (t >= end) {
-            setLoops((n) => n + 1);
+            countLoop();
             p.seekTo(start, true);
+          }
+          // Watchdog: stuck buffering for 3 s while visible -> reload the range.
+          if (
+            document.visibilityState === "visible" &&
+            stateRef.current === 3 &&
+            Date.now() - stateSince.current > 3000
+          ) {
+            stateSince.current = Date.now();
+            setRecoveries((n) => n + 1);
+            p.loadVideoById({ videoId, startSeconds: start, endSeconds: end });
+            if (mutedRef.current) p.mute();
           }
         }, 250);
       })
@@ -98,35 +121,16 @@ export function ClipLab() {
     };
   }, [videoId, start, end]);
 
-  // Wake lock, re-acquired when the tab becomes visible again.
+  // Coming back from lock screen or another app: reload the range.
   useEffect(() => {
-    if (!("wakeLock" in navigator)) return;
-    let sentinel: WakeLockSentinel | null = null;
-    const acquire = async () => {
-      try {
-        sentinel = await navigator.wakeLock.request("screen");
-        setWake("on");
-        sentinel.addEventListener("release", () => setWake("released"));
-      } catch (err) {
-        setWake(`error: ${(err as Error).name}`);
-      }
+    const onVisible = () => {
+      if (document.visibilityState !== "visible") return;
+      setRecoveries((n) => n + 1);
+      reload();
     };
-    const onVis = () => {
-      if (document.visibilityState === "visible") void acquire();
-    };
-    // Some browsers only grant the lock after a user gesture: retry on the first tap.
-    const onFirstTap = () => {
-      if (!sentinel || sentinel.released) void acquire();
-    };
-    void acquire();
-    document.addEventListener("visibilitychange", onVis);
-    document.addEventListener("pointerdown", onFirstTap, { once: true });
-    return () => {
-      document.removeEventListener("visibilitychange", onVis);
-      document.removeEventListener("pointerdown", onFirstTap);
-      void sentinel?.release();
-    };
-  }, []);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [reload]);
 
   return (
     <div className="mt-4 flex flex-col gap-4">
@@ -135,7 +139,7 @@ export function ClipLab() {
       </div>
 
       <div className="flex gap-3">
-        <Button variant="secondary" onClick={restart}>
+        <Button variant="secondary" onClick={reload}>
           <RotateCcw aria-hidden /> Replay
         </Button>
         <Button
@@ -145,6 +149,7 @@ export function ClipLab() {
             if (!p) return;
             if (muted) p.unMute();
             else p.mute();
+            mutedRef.current = !muted;
             setMuted(!muted);
           }}
         >
@@ -162,16 +167,23 @@ export function ClipLab() {
         <dd className="tabular-nums">{now.toFixed(1)}s</dd>
         <dt className="text-muted-foreground">Loops</dt>
         <dd className="tabular-nums" data-testid="loops">{loops}</dd>
-        <dt className="text-muted-foreground">Wake lock</dt>
-        <dd data-testid="wake">{wakeSupported ? wake : "unsupported"}</dd>
+        <dt className="text-muted-foreground">Recoveries</dt>
+        <dd className="tabular-nums">{recoveries}</dd>
+        <dt className="text-muted-foreground">Screen on</dt>
+        <dd data-testid="wake">
+          {keepAwake.method}
+          {keepAwake.detail && <span className="block text-caption text-muted-foreground">{keepAwake.detail}</span>}
+        </dd>
         <dt className="text-muted-foreground">Browser</dt>
         <dd className="break-all text-caption text-muted-foreground">{ua}</dd>
       </dl>
 
       <p className="text-small text-muted-foreground">
-        What to check: the clip plays inline (not full screen) and muted, it jumps back to the start
-        every 12 seconds, the loop count goes up, wake lock says &ldquo;on&rdquo;, and the screen
-        doesn&apos;t dim after a couple of minutes. Try another range with ?v=ID&amp;start=10&amp;end=20.
+        What to check: tap Replay once (counts as a gesture). &ldquo;Screen on&rdquo; should say
+        wake-lock or video, and the screen should not dim for 2 minutes. Then lock the phone, unlock
+        it: the clip should restart by itself within a few seconds. Variant: add ?nosleep=muted to
+        test a muted fallback (it won&apos;t pause your music app). Try another range with
+        ?v=ID&amp;start=10&amp;end=20.
       </p>
     </div>
   );
