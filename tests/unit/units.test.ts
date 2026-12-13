@@ -33,4 +33,18 @@ describe("units", () => {
     expect(idFromSlug("ig-DfUnq4vCO9D")).toBe("instagram:DfUnq4vCO9D");
     expect(idFromSlug("../etc")).toBeNull();
   });
+  it("scales 2 to 5 servings (x2.5)", () => {
+    expect(displayAmount(ing(200, "g"), 2.5)).toEqual({ primary: "500 g", original: null });
+    expect(displayAmount(ing(1, "tsp"), 2.5)).toEqual({ primary: "2½ tsp", original: null });
+    expect(displayAmount(ing(1, "tbsp"), 2.5)).toEqual({ primary: "2½ tbsp", original: null });
+    expect(displayAmount(ing(2, "cup"), 2.5)).toEqual({ primary: "7½ katori", original: "5 cups" });
+    expect(displayAmount(ing(2, null), 2.5)).toEqual({ primary: "5", original: null });
+  });
+  it("scales both ends of a range", () => {
+    expect(displayAmount(ing(1, "tsp", "vague", 2), 2.5)).toEqual({ primary: "about 2½ to 5 tsp", original: null });
+  });
+  it("does not scale a vague amount without a number", () => {
+    expect(displayAmount(ing(null, null, "vague"), 2.5)).toEqual({ primary: null, original: null });
+    expect(displayAmount(ing(null, null, "vague"), 0.5)).toEqual({ primary: null, original: null });
+  });
 });
