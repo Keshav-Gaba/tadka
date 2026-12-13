@@ -1,5 +1,6 @@
 import { ChefHat, ListChecks, PlayCircle } from "lucide-react";
 import { HomeClient } from "@/components/home/home-client";
+import { SampleCards } from "@/components/home/sample-cards";
 import { APP_NAME, APP_PROMISE } from "@/lib/config";
 
 const HOW = [
@@ -26,6 +27,15 @@ export default function HomePage() {
         <HomeClient />
       </section>
 
+      <section id="samples" aria-labelledby="samples-heading" className="mt-10 scroll-mt-6">
+        <h2 id="samples-heading" className="text-small font-semibold uppercase tracking-wide text-muted-foreground">
+          Try one
+        </h2>
+        <div className="mt-3">
+          <SampleCards />
+        </div>
+      </section>
+
       <section aria-labelledby="how-heading" className="mt-10">
         <h2 id="how-heading" className="text-small font-semibold uppercase tracking-wide text-muted-foreground">
           What you get
@@ -44,8 +54,8 @@ export default function HomePage() {
       </section>
 
       <footer className="mt-auto pt-12 text-caption text-muted-foreground">
-        Works with YouTube videos and Shorts. Instagram Reels support is being tested. Times assume
-        a home gas stove.
+        Works with YouTube videos and Shorts. Instagram Reels are coming next. Times assume a home
+        gas stove.
       </footer>
     </main>
   );

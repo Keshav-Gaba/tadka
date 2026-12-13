@@ -1,0 +1,184 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Ban, Clock, CloudOff, Link2Off, Lock, Radio, Wallet } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { ErrorState, type ErrorAction } from "@/components/error-state";
+import { ProcessingSteps } from "./processing-steps";
+import { PIPELINE_ERRORS, type PipelineErrorCode, type PipelineEvent, type StageId } from "@/lib/pipeline/errors";
+import { recipeSlug } from "@/lib/recipe/slug";
+import { fmtClock } from "@/lib/recipe/format";
+
+type Meta = Extract<PipelineEvent, { type: "meta" }>;
+
+const ICONS: Record<PipelineErrorCode, LucideIcon> = {
+  invalid_url: Link2Off,
+  instagram_soon: Clock,
+  instagram_blocked: Lock,
+  unavailable: Lock,
+  live: Radio,
+  not_recipe: Ban,
+  too_long: Clock,
+  budget: Wallet,
+  model_failed: CloudOff,
+};
+
+export function ProcessingClient() {
+  const params = useSearchParams();
+  const router = useRouter();
+  const url = params.get("url") ?? "";
+  const [stage, setStage] = useState<StageId | null>(null);
+  const [meta, setMeta] = useState<Meta | null>(null);
+  const [error, setError] = useState<PipelineErrorCode | null>(null);
+  const [startedAt, setStartedAt] = useState<number | null>(null);
+  const [now, setNow] = useState<number>(0);
+  const [attempt, setAttempt] = useState(0);
+  const started = useRef<string | null>(null);
+
+  const run = useCallback(
+    async (signal: AbortSignal) => {
+      setStage("find");
+      setError(null);
+      setStartedAt(Date.now());
+      try {
+        const res = await fetch("/api/recipes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url }),
+          signal,
+        });
+        if (!res.body) throw new Error("no body");
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buf = "";
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buf += decoder.decode(value, { stream: true });
+          let nl: number;
+          while ((nl = buf.indexOf("\n")) >= 0) {
+            const line = buf.slice(0, nl).trim();
+            buf = buf.slice(nl + 1);
+            if (!line) continue;
+            const e = JSON.parse(line) as PipelineEvent;
+            if (e.type === "stage") setStage(e.stage);
+            else if (e.type === "meta") setMeta(e);
+            else if (e.type === "done") {
+              router.replace(`/r/${recipeSlug(e.id)}`);
+              return;
+            } else if (e.type === "error") {
+              setError(e.code);
+              return;
+            }
+          }
+        }
+        setError("model_failed");
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") setError("model_failed");
+      }
+    },
+    [url, router],
+  );
+
+  useEffect(() => {
+    // Strict Mode runs effects twice in dev; one link, one request.
+    const key = `${url}#${attempt}`;
+    if (started.current === key) return;
+    started.current = key;
+    const ctrl = new AbortController();
+    void run(ctrl.signal);
+  }, [url, attempt, run]);
+
+  useEffect(() => {
+    if (!startedAt || error) return;
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [startedAt, error]);
+
+  if (!url) {
+    return (
+      <ErrorState
+        icon={Link2Off}
+        title="No link to read."
+        body="Paste a YouTube video or Short to get started."
+        primary={{ label: "Paste a link", href: "/" }}
+      />
+    );
+  }
+
+  if (error) {
+    const copy = PIPELINE_ERRORS[error];
+    const toAction = (a: (typeof copy.actions)[number]): ErrorAction => {
+      switch (a) {
+        case "retry":
+          return { label: "Try again", onClick: () => setAttempt((n) => n + 1) };
+        case "sample":
+          return { label: "See a sample recipe", href: "/#samples" };
+        case "try_youtube":
+          return { label: "Try a YouTube link", href: "/" };
+        case "try_shorter":
+          return { label: "Try a shorter video", href: "/" };
+        default:
+          return { label: "Try another link", href: "/" };
+      }
+    };
+    const [p, s] = copy.actions;
+    return (
+      <div className="flex flex-col gap-6">
+        {meta && <VideoCard meta={meta} />}
+        <ErrorState
+          icon={ICONS[error]}
+          tone={error === "model_failed" ? "danger" : "neutral"}
+          title={copy.title}
+          body={copy.body}
+          primary={toAction(p)}
+          secondary={s ? toAction(s) : undefined}
+        />
+      </div>
+    );
+  }
+
+  const elapsed = startedAt && now ? Math.max(0, Math.floor((now - startedAt) / 1000)) : 0;
+  return (
+    <div className="flex flex-col gap-6" aria-live="polite">
+      {meta ? <VideoCard meta={meta} /> : <div className="aspect-video w-full animate-pulse rounded-card bg-surface-muted motion-reduce:animate-none" />}
+      <div>
+        <h1 className="font-display text-title font-semibold text-foreground">Making your recipe</h1>
+        <p className="mt-1 text-small text-muted-foreground">
+          {elapsed >= 45
+            ? "Long videos take a little longer. Still working."
+            : "Usually 10 to 40 seconds. You only wait the first time; after that it opens instantly."}
+        </p>
+      </div>
+      <ProcessingSteps current={stage} />
+      <div className="flex items-center justify-between text-small text-muted-foreground">
+        <span className="tabular-nums">{elapsed >= 10 ? `${elapsed} s` : ""}</span>
+        <Link href="/" className="inline-flex min-h-12 items-center px-2 font-medium underline-offset-4 hover:text-foreground hover:underline">
+          Cancel
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function VideoCard({ meta }: { meta: Meta }) {
+  return (
+    <div className="flex items-center gap-3 rounded-card border border-border bg-surface p-3">
+      {meta.thumbnailUrl && (
+        <div className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-chip bg-surface-muted">
+          <Image src={meta.thumbnailUrl} alt="" fill sizes="112px" className="object-cover" />
+        </div>
+      )}
+      <div className="min-w-0">
+        <p className="line-clamp-2 text-small font-semibold text-foreground">{meta.title ?? "Your video"}</p>
+        <p className="truncate text-caption text-muted-foreground">
+          {meta.author}
+          {meta.durationSec ? ` · ${fmtClock(meta.durationSec)}` : ""}
+        </p>
+      </div>
+    </div>
+  );
+}
