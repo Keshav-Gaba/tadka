@@ -26,7 +26,12 @@ export function ClipLab() {
   const [now, setNow] = useState(0);
   const [recoveries, setRecoveries] = useState(0);
   const ua = useSyncExternalStore(noopSubscribe, () => navigator.userAgent, () => "");
-  const keepAwake = useKeepAwake(true, { videoMuted: params.get("nosleep") === "muted" });
+  const nosleep = params.get("nosleep");
+  const keepAwake = useKeepAwake(true, {
+    videoMuted: nosleep === "muted",
+    strategy:
+      nosleep === "lock-only" || nosleep === "video-only" || nosleep === "both" ? nosleep : "auto",
+  });
   const mutedRef = useRef(true);
   const lastLoopRef = useRef(0);
 
@@ -169,21 +174,33 @@ export function ClipLab() {
         <dd className="tabular-nums" data-testid="loops">{loops}</dd>
         <dt className="text-muted-foreground">Recoveries</dt>
         <dd className="tabular-nums">{recoveries}</dd>
-        <dt className="text-muted-foreground">Screen on</dt>
+        <dt className="text-muted-foreground">Keep awake</dt>
         <dd data-testid="wake">
-          {keepAwake.method}
-          {keepAwake.detail && <span className="block text-caption text-muted-foreground">{keepAwake.detail}</span>}
+          strategy {keepAwake.strategy}
+          {nosleep === "muted" && " (muted video)"}
         </dd>
+        <dt className="text-muted-foreground">Wake lock</dt>
+        <dd data-testid="lock">
+          {keepAwake.lockHeld ? "held" : "not held"}
+          {keepAwake.lockReleasedAt && ` · released at ${keepAwake.lockReleasedAt}`}
+        </dd>
+        <dt className="text-muted-foreground">Video trick</dt>
+        <dd data-testid="video">{keepAwake.videoPlaying ? "playing" : "not playing"}</dd>
+        {keepAwake.detail && (
+          <>
+            <dt className="text-muted-foreground">Note</dt>
+            <dd className="text-caption">{keepAwake.detail}</dd>
+          </>
+        )}
         <dt className="text-muted-foreground">Browser</dt>
         <dd className="break-all text-caption text-muted-foreground">{ua}</dd>
       </dl>
 
       <p className="text-small text-muted-foreground">
-        What to check: tap Replay once (counts as a gesture). &ldquo;Screen on&rdquo; should say
-        wake-lock or video, and the screen should not dim for 2 minutes. Then lock the phone, unlock
-        it: the clip should restart by itself within a few seconds. Variant: add ?nosleep=muted to
-        test a muted fallback (it won&apos;t pause your music app). Try another range with
-        ?v=ID&amp;start=10&amp;end=20.
+        What to check: tap Replay once (a tap is needed to start). The screen should not dim for 2
+        minutes. If it dims, note the Wake lock and Video trick rows. After unlocking, the clip
+        restarts from its first second by itself. Variants: ?nosleep=lock-only, ?nosleep=video-only,
+        ?nosleep=muted. Another range: ?v=ID&amp;start=10&amp;end=20.
       </p>
     </div>
   );
