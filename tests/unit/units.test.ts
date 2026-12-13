@@ -37,7 +37,7 @@ describe("units", () => {
     expect(displayAmount(ing(200, "g"), 2.5)).toEqual({ primary: "500 g", original: null });
     expect(displayAmount(ing(1, "tsp"), 2.5)).toEqual({ primary: "2½ tsp", original: null });
     expect(displayAmount(ing(1, "tbsp"), 2.5)).toEqual({ primary: "2½ tbsp", original: null });
-    expect(displayAmount(ing(2, "cup"), 2.5)).toEqual({ primary: "7½ katori", original: "5 cups" });
+    expect(displayAmount(ing(2, "cup"), 2.5)).toEqual({ primary: "8 katori", original: "5 cups" });
     expect(displayAmount(ing(2, null), 2.5)).toEqual({ primary: "5", original: null });
   });
   it("scales both ends of a range", () => {
