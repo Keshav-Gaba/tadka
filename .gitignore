@@ -22,3 +22,9 @@ playwright-report/
 .vscode/
 # local Claude settings (shared settings in .claude/settings.json are committed)
 .claude/settings.local.json
+# next / ts
+*.tsbuildinfo
+next-env.d.ts
+*.pem
+# spike scratch (yt-dlp downloads etc.)
+.scratch/
