@@ -1,0 +1,807 @@
+{
+  "id": "youtube:yHLSvkxrKg0",
+  "schemaVersion": 1,
+  "source": {
+    "platform": "youtube",
+    "videoId": "yHLSvkxrKg0",
+    "url": "https://www.youtube.com/watch?v=yHLSvkxrKg0",
+    "title": "Dal Tadka Recipe | Restaurant Style Double Dal Tadka | Chef Sanjyot Keer",
+    "author": "Your Food Lab",
+    "authorUrl": "https://www.youtube.com/channel/UCe2JAC5FUfbxLCfAvBWmNJA",
+    "durationSec": 293,
+    "thumbnailUrl": "https://i.ytimg.com/vi/yHLSvkxrKg0/maxresdefault.jpg",
+    "vertical": false,
+    "hasVideo": true
+  },
+  "isRecipe": true,
+  "otherRecipesInVideo": [],
+  "title": "Dal Tadka",
+  "nativeTitle": "दाल तड़का",
+  "cuisine": "North Indian",
+  "difficulty": "medium",
+  "servings": {
+    "value": 6,
+    "provenance": "stated_text"
+  },
+  "totalTime": {
+    "minMinutes": 60,
+    "maxMinutes": 60,
+    "provenance": "stated_text"
+  },
+  "languageDetected": "hi-en",
+  "sourcesUsed": [
+    "description",
+    "video_audio",
+    "video_frames"
+  ],
+  "ingredients": [
+    {
+      "id": "i1",
+      "name": "tur dal (split pigeon pea)",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "cup",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 14,
+      "prepNote": "rinsed and soaked",
+      "group": "Dal",
+      "swap": null
+    },
+    {
+      "id": "i2",
+      "name": "chana dal (split chickpea)",
+      "qty": 0.25,
+      "qtyMax": null,
+      "unit": "cup",
+      "rawText": "1/4th cup",
+      "provenance": "stated_text",
+      "evidenceSec": 16,
+      "prepNote": "rinsed and soaked",
+      "group": "Dal",
+      "swap": null
+    },
+    {
+      "id": "i3",
+      "name": "masoor dal (red lentil)",
+      "qty": 0.25,
+      "qtyMax": null,
+      "unit": "cup",
+      "rawText": "1/4th cup",
+      "provenance": "stated_text",
+      "evidenceSec": 18,
+      "prepNote": "rinsed and soaked",
+      "group": "Dal",
+      "swap": null
+    },
+    {
+      "id": "i4",
+      "name": "ghee",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 45,
+      "prepNote": null,
+      "group": "Dal",
+      "swap": null
+    },
+    {
+      "id": "i5",
+      "name": "jeera (cumin seeds)",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 47,
+      "prepNote": null,
+      "group": "Dal",
+      "swap": null
+    },
+    {
+      "id": "i6",
+      "name": "ginger",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "piece",
+      "rawText": "1-inch",
+      "provenance": "stated_text",
+      "evidenceSec": 48,
+      "prepNote": "julienned",
+      "group": "Dal",
+      "swap": null
+    },
+    {
+      "id": "i7",
+      "name": "water",
+      "qty": 5,
+      "qtyMax": null,
+      "unit": "cup",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 61,
+      "prepNote": null,
+      "group": "Dal",
+      "swap": null
+    },
+    {
+      "id": "i8",
+      "name": "turmeric powder",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 66,
+      "prepNote": null,
+      "group": "Dal",
+      "swap": null
+    },
+    {
+      "id": "i9",
+      "name": "salt",
+      "qty": null,
+      "qtyMax": null,
+      "unit": null,
+      "rawText": "to taste",
+      "provenance": "vague",
+      "evidenceSec": 68,
+      "prepNote": null,
+      "group": "Dal",
+      "swap": null
+    },
+    {
+      "id": "i10",
+      "name": "ghee",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tbsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 107,
+      "prepNote": null,
+      "group": "Masala",
+      "swap": null
+    },
+    {
+      "id": "i11",
+      "name": "jeera (cumin seeds)",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 109,
+      "prepNote": null,
+      "group": "Masala",
+      "swap": null
+    },
+    {
+      "id": "i12",
+      "name": "onion",
+      "qty": 2,
+      "qtyMax": null,
+      "unit": "piece",
+      "rawText": "2 medium size",
+      "provenance": "stated_text",
+      "evidenceSec": 115,
+      "prepNote": "chopped",
+      "group": "Masala",
+      "swap": null
+    },
+    {
+      "id": "i13",
+      "name": "whole red chilli",
+      "qty": 2,
+      "qtyMax": 3,
+      "unit": "piece",
+      "rawText": "2-3 nos.",
+      "provenance": "stated_text",
+      "evidenceSec": 123,
+      "prepNote": null,
+      "group": "Masala",
+      "swap": null
+    },
+    {
+      "id": "i14",
+      "name": "garlic",
+      "qty": 2,
+      "qtyMax": null,
+      "unit": "tbsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 124,
+      "prepNote": "chopped",
+      "group": "Masala",
+      "swap": null
+    },
+    {
+      "id": "i15",
+      "name": "green chillies",
+      "qty": 3,
+      "qtyMax": 4,
+      "unit": "piece",
+      "rawText": "3-4 nos.",
+      "provenance": "stated_text",
+      "evidenceSec": 125,
+      "prepNote": "chopped",
+      "group": "Masala",
+      "swap": null
+    },
+    {
+      "id": "i16",
+      "name": "ginger",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "piece",
+      "rawText": "1 inch",
+      "provenance": "stated_text",
+      "evidenceSec": 126,
+      "prepNote": "chopped",
+      "group": "Masala",
+      "swap": null
+    },
+    {
+      "id": "i17",
+      "name": "tomatoes",
+      "qty": 2,
+      "qtyMax": null,
+      "unit": "piece",
+      "rawText": "2 medium",
+      "provenance": "stated_text",
+      "evidenceSec": 132,
+      "prepNote": "chopped",
+      "group": "Masala",
+      "swap": null
+    },
+    {
+      "id": "i18",
+      "name": "salt",
+      "qty": null,
+      "qtyMax": null,
+      "unit": null,
+      "rawText": "to taste",
+      "provenance": "vague",
+      "evidenceSec": 134,
+      "prepNote": null,
+      "group": "Masala",
+      "swap": null
+    },
+    {
+      "id": "i19",
+      "name": "turmeric powder",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 135,
+      "prepNote": null,
+      "group": "Masala",
+      "swap": null
+    },
+    {
+      "id": "i20",
+      "name": "coriander powder",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tbsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 136,
+      "prepNote": null,
+      "group": "Masala",
+      "swap": null
+    },
+    {
+      "id": "i21",
+      "name": "red chilli powder",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 137,
+      "prepNote": null,
+      "group": "Masala",
+      "swap": null
+    },
+    {
+      "id": "i22",
+      "name": "amchur powder",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 138,
+      "prepNote": null,
+      "group": "Masala",
+      "swap": null
+    },
+    {
+      "id": "i23",
+      "name": "garam masala",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 140,
+      "prepNote": null,
+      "group": "Masala",
+      "swap": null
+    },
+    {
+      "id": "i24",
+      "name": "kasuri methi (dried fenugreek leaves)",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 141,
+      "prepNote": null,
+      "group": "Masala",
+      "swap": null
+    },
+    {
+      "id": "i25",
+      "name": "live charcoal",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "piece",
+      "rawText": "Live charcoal",
+      "provenance": "stated_text",
+      "evidenceSec": 171,
+      "prepNote": "live",
+      "group": "Smokey Flavor",
+      "swap": null
+    },
+    {
+      "id": "i26",
+      "name": "ghee",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": "few drops",
+      "provenance": "vague",
+      "evidenceSec": 173,
+      "prepNote": null,
+      "group": "Smokey Flavor",
+      "swap": null
+    },
+    {
+      "id": "i27",
+      "name": "lemon juice",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 188,
+      "prepNote": null,
+      "group": "Finish",
+      "swap": null
+    },
+    {
+      "id": "i28",
+      "name": "fresh coriander leaves",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tbsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 191,
+      "prepNote": "chopped",
+      "group": "Finish",
+      "swap": null
+    },
+    {
+      "id": "i29",
+      "name": "ghee",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tbsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 211,
+      "prepNote": null,
+      "group": "Tadka",
+      "swap": null
+    },
+    {
+      "id": "i30",
+      "name": "jeera (cumin seeds)",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 214,
+      "prepNote": null,
+      "group": "Tadka",
+      "swap": null
+    },
+    {
+      "id": "i31",
+      "name": "red chilli powder",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 215,
+      "prepNote": null,
+      "group": "Tadka",
+      "swap": null
+    },
+    {
+      "id": "i32",
+      "name": "hing (asafoetida)",
+      "qty": 0.5,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": "1/2 tsp",
+      "provenance": "stated_text",
+      "evidenceSec": 216,
+      "prepNote": null,
+      "group": "Tadka",
+      "swap": null
+    },
+    {
+      "id": "i33",
+      "name": "whole red chilli",
+      "qty": 2,
+      "qtyMax": 3,
+      "unit": "piece",
+      "rawText": "2-3 no.",
+      "provenance": "stated_text",
+      "evidenceSec": 218,
+      "prepNote": null,
+      "group": "Tadka",
+      "swap": null
+    },
+    {
+      "id": "i34",
+      "name": "fried onions",
+      "qty": 3,
+      "qtyMax": null,
+      "unit": "tbsp",
+      "rawText": null,
+      "provenance": "stated_text",
+      "evidenceSec": 222,
+      "prepNote": null,
+      "group": "Tadka",
+      "swap": null
+    }
+  ],
+  "prep": [
+    {
+      "id": "p1",
+      "text": "Rinse all dals and soak in water for 30 minutes",
+      "ingredientIds": [
+        "i1",
+        "i2",
+        "i3",
+        "i7"
+      ],
+      "kind": "soak"
+    },
+    {
+      "id": "p2",
+      "text": "Chop onions, garlic, green chillies, ginger, and tomatoes",
+      "ingredientIds": [
+        "i12",
+        "i14",
+        "i15",
+        "i16",
+        "i17"
+      ],
+      "kind": "chop"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "Pressure cook dals",
+      "text": "Heat ghee in a cooker, add cumin seeds and ginger, then drain and add the soaked dal with water, turmeric and salt. Pressure cook on medium flame for 3 to 4 whistles.",
+      "ingredientIds": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6",
+        "i7",
+        "i8",
+        "i9"
+      ],
+      "clip": {
+        "startSec": 43,
+        "endSec": 86
+      },
+      "heat": "medium",
+      "timerSec": null,
+      "timerProvenance": null,
+      "checkpoint": {
+        "cue": "Pressure cooker has completed 3 to 4 whistles and pressure has naturally released.",
+        "cueShort": "Cooked for 3 to 4 whistles.",
+        "senses": [
+          "sound"
+        ],
+        "timeRange": {
+          "minMinutes": 15,
+          "maxMinutes": 20
+        },
+        "lookAtSec": 95,
+        "whistles": 4
+      },
+      "fixes": [
+        {
+          "symptom": "Dal is undercooked and hard:",
+          "fix": "Add half cup water and pressure cook for 2 more whistles."
+        },
+        {
+          "symptom": "Dal sticks to the bottom:",
+          "fix": "Ensure enough water is added and heat is not too high."
+        }
+      ],
+      "safety": [
+        "pressure_cooker"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Sauté onions and spices",
+      "text": "Heat ghee in a wok, add cumin seeds and chopped onions, and cook until translucent. Add whole red chilli, garlic, green chillies and ginger, and sauté.",
+      "ingredientIds": [
+        "i10",
+        "i11",
+        "i12",
+        "i13",
+        "i14",
+        "i15",
+        "i16"
+      ],
+      "clip": {
+        "startSec": 104,
+        "endSec": 133
+      },
+      "heat": "medium",
+      "timerSec": null,
+      "timerProvenance": null,
+      "checkpoint": {
+        "cue": "Onions are translucent and aromatics are fragrant.",
+        "cueShort": "Translucent onions and aromatic spices.",
+        "senses": [
+          "look",
+          "smell"
+        ],
+        "timeRange": {
+          "minMinutes": 5,
+          "maxMinutes": 7
+        },
+        "lookAtSec": 128,
+        "whistles": null
+      },
+      "fixes": [
+        {
+          "symptom": "Onions burning too fast:",
+          "fix": "Lower the heat and add 1 tbsp water."
+        }
+      ],
+      "safety": []
+    },
+    {
+      "n": 3,
+      "title": "Cook tomato masala",
+      "text": "Add chopped tomatoes, salt, and all powdered spices. Cook until tomatoes are mushy.",
+      "ingredientIds": [
+        "i17",
+        "i18",
+        "i19",
+        "i20",
+        "i21",
+        "i22",
+        "i23",
+        "i24"
+      ],
+      "clip": {
+        "startSec": 130,
+        "endSec": 151
+      },
+      "heat": "medium",
+      "timerSec": null,
+      "timerProvenance": null,
+      "checkpoint": {
+        "cue": "Tomatoes are completely mushy and oil separates from the edges of the masala.",
+        "cueShort": "Mushy tomatoes with oil separating.",
+        "senses": [
+          "look"
+        ],
+        "timeRange": {
+          "minMinutes": 4,
+          "maxMinutes": 6
+        },
+        "lookAtSec": 147,
+        "whistles": null
+      },
+      "fixes": [
+        {
+          "symptom": "Masala sticking to the pan:",
+          "fix": "Splash 2 tbsp water and scrape the bottom."
+        }
+      ],
+      "safety": []
+    },
+    {
+      "n": 4,
+      "title": "Combine dal and boil",
+      "text": "Add the cooked dal to the masala and mix well. Add water to adjust consistency and boil for 7-8 minutes.",
+      "ingredientIds": [
+        "i7"
+      ],
+      "clip": {
+        "startSec": 148,
+        "endSec": 172
+      },
+      "heat": "medium",
+      "timerSec": 450,
+      "timerProvenance": "stated_text",
+      "checkpoint": {
+        "cue": "Dal is simmering evenly with a uniform consistency.",
+        "cueShort": "Simmering dal with uniform consistency.",
+        "senses": [
+          "look",
+          "sound"
+        ],
+        "timeRange": {
+          "minMinutes": 7,
+          "maxMinutes": 8
+        },
+        "lookAtSec": 168,
+        "whistles": null
+      },
+      "fixes": [
+        {
+          "symptom": "Dal is too thick:",
+          "fix": "Add warm water gradually until desired consistency is reached."
+        }
+      ],
+      "safety": []
+    },
+    {
+      "n": 5,
+      "title": "Smoke the dal",
+      "text": "Place a small bowl with live charcoal on the dal, pour a few drops of ghee over it, cover with a lid, and smoke for 3-4 minutes.",
+      "ingredientIds": [
+        "i25",
+        "i26"
+      ],
+      "clip": {
+        "startSec": 169,
+        "endSec": 188
+      },
+      "heat": "off",
+      "timerSec": 210,
+      "timerProvenance": "stated_text",
+      "checkpoint": {
+        "cue": "Smoke fills the covered pan imparting a charcoal aroma.",
+        "cueShort": "Smoke infusing aroma under cover.",
+        "senses": [
+          "smell"
+        ],
+        "timeRange": {
+          "minMinutes": 3,
+          "maxMinutes": 4
+        },
+        "lookAtSec": 184,
+        "whistles": null
+      },
+      "fixes": [
+        {
+          "symptom": "Smoke escaping:",
+          "fix": "Ensure the lid is tightly sealed over the pan."
+        }
+      ],
+      "safety": []
+    },
+    {
+      "n": 6,
+      "title": "Finish with lemon and coriander",
+      "text": "Remove the charcoal, add lemon juice and freshly chopped coriander leaves, and stir once.",
+      "ingredientIds": [
+        "i27",
+        "i28"
+      ],
+      "clip": {
+        "startSec": 185,
+        "endSec": 199
+      },
+      "heat": "off",
+      "timerSec": null,
+      "timerProvenance": null,
+      "checkpoint": {
+        "cue": "Fresh coriander is evenly distributed and fragrant.",
+        "cueShort": "Fresh herbs mixed in.",
+        "senses": [
+          "look",
+          "smell"
+        ],
+        "timeRange": {
+          "minMinutes": 1,
+          "maxMinutes": 2
+        },
+        "lookAtSec": 195,
+        "whistles": null
+      },
+      "fixes": [
+        {
+          "symptom": "Dal is too tangy:",
+          "fix": "Add a pinch of sugar to balance the acidity."
+        }
+      ],
+      "safety": []
+    },
+    {
+      "n": 7,
+      "title": "Prepare final tadka",
+      "text": "Heat ghee in a pan, add jeera, red chilli powder, asafoetida, whole red chilli, and fried onions. Mix and pour over the hot dal before serving.",
+      "ingredientIds": [
+        "i29",
+        "i30",
+        "i31",
+        "i32",
+        "i33",
+        "i34"
+      ],
+      "clip": {
+        "startSec": 208,
+        "endSec": 226
+      },
+      "heat": "medium",
+      "timerSec": null,
+      "timerProvenance": null,
+      "checkpoint": {
+        "cue": "Spices crackle in hot ghee and release a rich aroma.",
+        "cueShort": "Fragrant crackling spices in ghee.",
+        "senses": [
+          "smell",
+          "sound"
+        ],
+        "timeRange": {
+          "minMinutes": 1,
+          "maxMinutes": 2
+        },
+        "lookAtSec": 223,
+        "whistles": null
+      },
+      "fixes": [
+        {
+          "symptom": "Spices burning:",
+          "fix": "Remove pan from heat immediately before adding to dal."
+        }
+      ],
+      "safety": []
+    }
+  ],
+  "completeness": [
+    {
+      "kind": "missing_amount",
+      "text": "The video didn't give 3 amounts. We've marked our estimates."
+    }
+  ],
+  "meta": {
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "v3",
+    "costUsd": 0.02389711,
+    "tokensIn": 29047,
+    "tokensOut": 6250,
+    "latencyMs": 18871,
+    "createdAt": "2026-12-13T19:48:40.836Z",
+    "pipelinePath": "youtube_video"
+  }
+}

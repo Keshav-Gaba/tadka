@@ -93,5 +93,7 @@ describe("safety rules", () => {
     expect(safetyRulesFor("Whisk 2 eggs into the batter")).toEqual([]);
     expect(safetyRulesFor("Make a runny half fry egg")).toEqual(["egg"]);
     expect(safetyRulesFor("Chop the onions")).toEqual([]);
+    expect(safetyRulesFor("Fry the snacks until golden. oil for frying")).toEqual(["hot_oil"]);
+    expect(safetyRulesFor("Fry jeera in 1 tsp oil")).toEqual([]);
   });
 });

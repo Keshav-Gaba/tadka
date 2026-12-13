@@ -26,7 +26,9 @@ const RULES: Array<{ id: SafetyRuleId; test: (s: string) => boolean }> = [
   { id: "pressure_cooker", test: (s) => /\b(pressure[- ]?cook\w*|cooker|whistles?|seeti|seetis)\b/.test(s) },
   {
     id: "hot_oil",
-    test: (s) => /\b(deep[- ]?fr\w*|talna|tal lo|hot oil|smoking oil)\b/.test(s),
+    test: (s) =>
+      /\b(deep[- ]?fr\w*|talna|tal lo|hot oil|smoking oil|oil for (deep )?frying)\b/.test(s) ||
+      (/\bfr(y|ies|ying)\b/.test(s) && /\b(heated|hot) oil\b|\boil (is )?hot\b/.test(s)),
   },
   { id: "kidney_beans", test: (s) => /\b(rajma|kidney beans?)\b/.test(s) },
 ];

@@ -1,0 +1,684 @@
+{
+  "meta": {
+    "videoId": "6RWfDDn0VYo",
+    "title": "New Easy Snacks Recipe | Onion Snacks Recipe | Perfect Crispy Evening Snacks | N'Oven",
+    "author": "N'Oven - Cake & Cookies",
+    "authorUrl": "https://www.youtube.com/channel/UCe__OqFcmlBHtqZ0DUSIyjw",
+    "description": "#SnacksRecipe #OnionSnacks #EveningSnacks\n\nNew Easy Snacks Recipe | Onion Snacks Recipe | Perfect Crispy Evening Snacks | N'Oven\n\nINGREDIENTS & PROCESS:\n2 Big Onion\n2 Green Chilli \n½ Tspn Cumin\nSalt As Per Taste \n1 Tspn Chilli Powde\n2 Tbsp Coriander Leaves \n2 Tspn Mastard Oil\nMix Well\n½ Cup Rice Flour\n2 Tbsp Water \nMix Well\nMake Shape\nFry In Medium Heated Oil\n\nVisit My Official Website:\nhttps://www.novenfoods.com\n\nSubscribe My YouTube channel for Recipe Videos:\nhttps://www.youtube.com/NOvenCakeCookies\n\nLike My FB Page for update info:\nhttps://www.facebook.com/NOvenCakeCookies/\n\nFollow Us on Twitter:\nhttps://twitter.com/nahidaoven\n\nWe Are on Pinterest also:\nhttps://www.pinterest.com/nahidaoven/\n\n© N'Oven®",
+    "durationSec": 190,
+    "thumbnailUrl": "https://i.ytimg.com/vi/6RWfDDn0VYo/maxresdefault.jpg",
+    "vertical": false,
+    "embeddable": true,
+    "isLive": false,
+    "via": "data_api"
+  },
+  "raw": {
+    "isRecipe": true,
+    "refusalReason": null,
+    "otherRecipesInVideo": [],
+    "title": "Onion Snacks",
+    "nativeTitle": null,
+    "cuisine": "Indian",
+    "difficulty": "easy",
+    "servings": {
+      "value": 4,
+      "provenance": "estimated"
+    },
+    "totalTime": {
+      "minMinutes": 20,
+      "maxMinutes": 30,
+      "provenance": "estimated"
+    },
+    "languageDetected": "en",
+    "sourcesUsed": [
+      "description",
+      "video_frames",
+      "video_audio"
+    ],
+    "ingredients": [
+      {
+        "id": "i1",
+        "name": "big onion",
+        "qty": 2,
+        "qtyMax": null,
+        "unit": null,
+        "rawText": "2 Big Onion",
+        "provenance": "stated_text",
+        "evidenceAt": "0:17",
+        "prepNote": "sliced",
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i2",
+        "name": "green chilli",
+        "qty": 2,
+        "qtyMax": null,
+        "unit": null,
+        "rawText": "2 Green Chilli",
+        "provenance": "stated_text",
+        "evidenceAt": "0:24",
+        "prepNote": "chopped",
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i3",
+        "name": "jeera (cumin seeds)",
+        "qty": 0.5,
+        "qtyMax": null,
+        "unit": "tsp",
+        "rawText": "½ Tspn Cumin",
+        "provenance": "stated_text",
+        "evidenceAt": "0:28",
+        "prepNote": null,
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i4",
+        "name": "salt",
+        "qty": null,
+        "qtyMax": null,
+        "unit": null,
+        "rawText": "As Per Taste",
+        "provenance": "stated_text",
+        "evidenceAt": "0:30",
+        "prepNote": null,
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i5",
+        "name": "chilli powder",
+        "qty": 1,
+        "qtyMax": null,
+        "unit": "tsp",
+        "rawText": "1 Tspn Chilli Powde",
+        "provenance": "stated_text",
+        "evidenceAt": "0:33",
+        "prepNote": null,
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i6",
+        "name": "coriander leaves",
+        "qty": 2,
+        "qtyMax": null,
+        "unit": "tbsp",
+        "rawText": "2 Tbsp Coriander Leaves",
+        "provenance": "stated_text",
+        "evidenceAt": "0:36",
+        "prepNote": "chopped",
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i7",
+        "name": "mustard oil",
+        "qty": 2,
+        "qtyMax": null,
+        "unit": "tsp",
+        "rawText": "2 Tspn Mastard Oil",
+        "provenance": "stated_text",
+        "evidenceAt": "0:40",
+        "prepNote": null,
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i8",
+        "name": "rice flour",
+        "qty": 0.5,
+        "qtyMax": null,
+        "unit": "cup",
+        "rawText": "½ Cup Rice Flour",
+        "provenance": "stated_text",
+        "evidenceAt": "1:01",
+        "prepNote": null,
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i9",
+        "name": "water",
+        "qty": 2,
+        "qtyMax": null,
+        "unit": "tbsp",
+        "rawText": "2 Tbsp Water",
+        "provenance": "stated_text",
+        "evidenceAt": "1:20",
+        "prepNote": null,
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i10",
+        "name": "oil for frying",
+        "qty": null,
+        "qtyMax": null,
+        "unit": null,
+        "rawText": "Medium Heated Oil",
+        "provenance": "stated_text",
+        "evidenceAt": "1:52",
+        "prepNote": null,
+        "group": null,
+        "swap": null
+      }
+    ],
+    "prep": [
+      {
+        "id": "p1",
+        "text": "Slice the onions",
+        "ingredientIds": [
+          "i1"
+        ],
+        "kind": "chop"
+      },
+      {
+        "id": "p2",
+        "text": "Chop the green chillies and coriander leaves",
+        "ingredientIds": [
+          "i2",
+          "i6"
+        ],
+        "kind": "chop"
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Mix onion and spices",
+        "text": "Combine sliced onions, chopped green chillies, cumin seeds, salt, chilli powder, coriander leaves, and mustard oil in a bowl, then mix well.",
+        "ingredientIds": [
+          "i1",
+          "i2",
+          "i3",
+          "i4",
+          "i5",
+          "i6",
+          "i7"
+        ],
+        "clip": {
+          "start": "0:17",
+          "end": "1:00"
+        },
+        "heat": "off",
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Onions are thoroughly coated with spices and slightly softened.",
+          "cueShort": "Spices evenly coated on softened onions",
+          "senses": [
+            "look",
+            "feel"
+          ],
+          "timeRange": null,
+          "lookAt": "0:59",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Mixture is too dry and won't clump together",
+            "fix": "Add a few drops of mustard oil and massage the onions."
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Add flour and water",
+        "text": "Add rice flour and water to the onion mixture, and mix well to form a binding dough consistency.",
+        "ingredientIds": [
+          "i8",
+          "i9"
+        ],
+        "clip": {
+          "start": "1:01",
+          "end": "1:42"
+        },
+        "heat": "off",
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "The mixture holds its shape when pressed together.",
+          "cueShort": "Mixture holds shape when pressed",
+          "senses": [
+            "look",
+            "feel"
+          ],
+          "timeRange": null,
+          "lookAt": "1:41",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Mixture is too crumbly",
+            "fix": "Add 1 tsp of water at a time until it binds."
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Shape the snacks",
+        "text": "Take portions of the mixture and shape them into small flat patties or discs.",
+        "ingredientIds": [],
+        "clip": {
+          "start": "1:43",
+          "end": "1:51"
+        },
+        "heat": "off",
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Compact, uniform flat patties that do not fall apart.",
+          "cueShort": "Compact flat patties formed",
+          "senses": [
+            "look"
+          ],
+          "timeRange": null,
+          "lookAt": "1:50",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Patties break apart while shaping",
+            "fix": "Squeeze more firmly in your palm before flattening."
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "title": "Fry the snacks",
+        "text": "Place the shaped snacks into medium-heated oil and fry until golden and crispy.",
+        "ingredientIds": [
+          "i10"
+        ],
+        "clip": {
+          "start": "1:52",
+          "end": "2:52"
+        },
+        "heat": "medium",
+        "timerSec": 300,
+        "timerProvenance": "estimated",
+        "checkpoint": {
+          "cue": "Snacks are deep golden brown and crispy on both sides.",
+          "cueShort": "Deep golden brown and crispy",
+          "senses": [
+            "look",
+            "sound"
+          ],
+          "timeRange": {
+            "minMinutes": 4,
+            "maxMinutes": 6
+          },
+          "lookAt": "2:36",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Snacks turn dark too quickly",
+            "fix": "Lower the heat to prevent burning before the inside cooks."
+          },
+          {
+            "symptom": "Snacks break apart in oil",
+            "fix": "Ensure oil is at medium heat and do not flip too early."
+          }
+        ]
+      }
+    ],
+    "completeness": []
+  },
+  "processed": {
+    "ok": true,
+    "recipe": {
+      "id": "youtube:6RWfDDn0VYo",
+      "schemaVersion": 1,
+      "source": {
+        "platform": "youtube",
+        "videoId": "6RWfDDn0VYo",
+        "url": "https://www.youtube.com/watch?v=6RWfDDn0VYo",
+        "title": "New Easy Snacks Recipe | Onion Snacks Recipe | Perfect Crispy Evening Snacks | N'Oven",
+        "author": "N'Oven - Cake & Cookies",
+        "authorUrl": "https://www.youtube.com/channel/UCe__OqFcmlBHtqZ0DUSIyjw",
+        "durationSec": 190,
+        "thumbnailUrl": "https://i.ytimg.com/vi/6RWfDDn0VYo/maxresdefault.jpg",
+        "vertical": false,
+        "hasVideo": true
+      },
+      "isRecipe": true,
+      "otherRecipesInVideo": [],
+      "title": "Onion Snacks",
+      "nativeTitle": null,
+      "cuisine": "Indian",
+      "difficulty": "easy",
+      "servings": {
+        "value": 4,
+        "provenance": "estimated"
+      },
+      "totalTime": {
+        "minMinutes": 20,
+        "maxMinutes": 30,
+        "provenance": "estimated"
+      },
+      "languageDetected": "en",
+      "sourcesUsed": [
+        "description",
+        "video_frames",
+        "video_audio"
+      ],
+      "ingredients": [
+        {
+          "id": "i1",
+          "name": "big onion",
+          "qty": 2,
+          "qtyMax": null,
+          "unit": null,
+          "rawText": "2 Big Onion",
+          "provenance": "stated_text",
+          "evidenceSec": 17,
+          "prepNote": "sliced",
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i2",
+          "name": "green chilli",
+          "qty": 2,
+          "qtyMax": null,
+          "unit": null,
+          "rawText": "2 Green Chilli",
+          "provenance": "stated_text",
+          "evidenceSec": 24,
+          "prepNote": "chopped",
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i3",
+          "name": "jeera (cumin seeds)",
+          "qty": 0.5,
+          "qtyMax": null,
+          "unit": "tsp",
+          "rawText": "½ Tspn Cumin",
+          "provenance": "stated_text",
+          "evidenceSec": 28,
+          "prepNote": null,
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i4",
+          "name": "salt",
+          "qty": null,
+          "qtyMax": null,
+          "unit": null,
+          "rawText": "As Per Taste",
+          "provenance": "vague",
+          "evidenceSec": 30,
+          "prepNote": null,
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i5",
+          "name": "chilli powder",
+          "qty": 1,
+          "qtyMax": null,
+          "unit": "tsp",
+          "rawText": "1 Tspn Chilli Powde",
+          "provenance": "stated_text",
+          "evidenceSec": 33,
+          "prepNote": null,
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i6",
+          "name": "coriander leaves",
+          "qty": 2,
+          "qtyMax": null,
+          "unit": "tbsp",
+          "rawText": "2 Tbsp Coriander Leaves",
+          "provenance": "stated_text",
+          "evidenceSec": 36,
+          "prepNote": "chopped",
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i7",
+          "name": "mustard oil",
+          "qty": 2,
+          "qtyMax": null,
+          "unit": "tsp",
+          "rawText": "2 Tspn Mastard Oil",
+          "provenance": "stated_text",
+          "evidenceSec": 40,
+          "prepNote": null,
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i8",
+          "name": "rice flour",
+          "qty": 0.5,
+          "qtyMax": null,
+          "unit": "cup",
+          "rawText": "½ Cup Rice Flour",
+          "provenance": "stated_text",
+          "evidenceSec": 61,
+          "prepNote": null,
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i9",
+          "name": "water",
+          "qty": 2,
+          "qtyMax": null,
+          "unit": "tbsp",
+          "rawText": "2 Tbsp Water",
+          "provenance": "stated_text",
+          "evidenceSec": 80,
+          "prepNote": null,
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i10",
+          "name": "oil for frying",
+          "qty": null,
+          "qtyMax": null,
+          "unit": null,
+          "rawText": "Medium Heated Oil",
+          "provenance": "vague",
+          "evidenceSec": 112,
+          "prepNote": null,
+          "group": null,
+          "swap": null
+        }
+      ],
+      "prep": [
+        {
+          "id": "p1",
+          "text": "Slice the onions",
+          "ingredientIds": [
+            "i1"
+          ],
+          "kind": "chop"
+        },
+        {
+          "id": "p2",
+          "text": "Chop the green chillies and coriander leaves",
+          "ingredientIds": [
+            "i2",
+            "i6"
+          ],
+          "kind": "chop"
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "title": "Mix onion and spices",
+          "text": "Combine sliced onions, chopped green chillies, cumin seeds, salt, chilli powder, coriander leaves, and mustard oil in a bowl, then mix well.",
+          "ingredientIds": [
+            "i1",
+            "i2",
+            "i3",
+            "i4",
+            "i5",
+            "i6",
+            "i7"
+          ],
+          "clip": {
+            "startSec": 15,
+            "endSec": 62
+          },
+          "heat": "off",
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "Onions are thoroughly coated with spices and slightly softened.",
+            "cueShort": "Spices evenly coated on softened onions",
+            "senses": [
+              "look",
+              "feel"
+            ],
+            "timeRange": null,
+            "lookAtSec": 59,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Mixture is too dry and won't clump together",
+              "fix": "Add a few drops of mustard oil and massage the onions."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 2,
+          "title": "Add flour and water",
+          "text": "Add rice flour and water to the onion mixture, and mix well to form a binding dough consistency.",
+          "ingredientIds": [
+            "i8",
+            "i9"
+          ],
+          "clip": {
+            "startSec": 59,
+            "endSec": 104
+          },
+          "heat": "off",
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "The mixture holds its shape when pressed together.",
+            "cueShort": "Mixture holds shape when pressed",
+            "senses": [
+              "look",
+              "feel"
+            ],
+            "timeRange": null,
+            "lookAtSec": 101,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Mixture is too crumbly",
+              "fix": "Add 1 tsp of water at a time until it binds."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 3,
+          "title": "Shape the snacks",
+          "text": "Take portions of the mixture and shape them into small flat patties or discs.",
+          "ingredientIds": [],
+          "clip": {
+            "startSec": 101,
+            "endSec": 113
+          },
+          "heat": "off",
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "Compact, uniform flat patties that do not fall apart.",
+            "cueShort": "Compact flat patties formed",
+            "senses": [
+              "look"
+            ],
+            "timeRange": null,
+            "lookAtSec": 110,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Patties break apart while shaping",
+              "fix": "Squeeze more firmly in your palm before flattening."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 4,
+          "title": "Fry the snacks",
+          "text": "Place the shaped snacks into medium-heated oil and fry until golden and crispy.",
+          "ingredientIds": [
+            "i10"
+          ],
+          "clip": {
+            "startSec": 110,
+            "endSec": 174
+          },
+          "heat": "medium",
+          "timerSec": 300,
+          "timerProvenance": "estimated",
+          "checkpoint": {
+            "cue": "Snacks are deep golden brown and crispy on both sides.",
+            "cueShort": "Deep golden brown and crispy",
+            "senses": [
+              "look",
+              "sound"
+            ],
+            "timeRange": {
+              "minMinutes": 4,
+              "maxMinutes": 6
+            },
+            "lookAtSec": 156,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Snacks turn dark too quickly",
+              "fix": "Lower the heat to prevent burning before the inside cooks."
+            },
+            {
+              "symptom": "Snacks break apart in oil",
+              "fix": "Ensure oil is at medium heat and do not flip too early."
+            }
+          ],
+          "safety": []
+        }
+      ],
+      "completeness": [
+        {
+          "kind": "missing_amount",
+          "text": "The video didn't give 2 amounts. We've marked our estimates."
+        }
+      ],
+      "meta": {
+        "model": "google/gemini-3.5-flash-lite",
+        "promptVersion": "v3",
+        "costUsd": 0.0121082,
+        "tokensIn": 19269,
+        "tokensOut": 2531,
+        "latencyMs": 8067,
+        "createdAt": "2026-12-13T19:47:32.978Z",
+        "pipelinePath": "youtube_video"
+      }
+    }
+  }
+}

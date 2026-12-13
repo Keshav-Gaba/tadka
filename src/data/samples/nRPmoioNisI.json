@@ -1,0 +1,722 @@
+{
+  "id": "youtube:nRPmoioNisI",
+  "schemaVersion": 1,
+  "source": {
+    "platform": "youtube",
+    "videoId": "nRPmoioNisI",
+    "url": "https://www.youtube.com/watch?v=nRPmoioNisI",
+    "title": "Kadhai Paneer Recipe | सबसे स्वादिष्ट कढ़ाई पनीर | Easy Kadai Paneer at home | Chef Ranveer Brar",
+    "author": "Chef Ranveer Brar",
+    "authorUrl": "https://www.youtube.com/channel/UCEHCDn_BBnk3uTK1M64ptyw",
+    "durationSec": 533,
+    "thumbnailUrl": "https://i.ytimg.com/vi/nRPmoioNisI/maxresdefault.jpg",
+    "vertical": false,
+    "hasVideo": true
+  },
+  "isRecipe": true,
+  "otherRecipesInVideo": [
+    "Paneer Lababdar",
+    "Paneer Tikka",
+    "Paneer Butter Masala"
+  ],
+  "title": "Kadhai Paneer",
+  "nativeTitle": "कढ़ाई पनीर",
+  "cuisine": "North Indian",
+  "difficulty": "medium",
+  "servings": {
+    "value": 4,
+    "provenance": "stated_text"
+  },
+  "totalTime": {
+    "minMinutes": 60,
+    "maxMinutes": 60,
+    "provenance": "stated_text"
+  },
+  "languageDetected": "hi-en",
+  "sourcesUsed": [
+    "description",
+    "caption",
+    "video_audio",
+    "video_frames"
+  ],
+  "ingredients": [
+    {
+      "id": "i1",
+      "name": "dhaniya (coriander seeds)",
+      "qty": 1.5,
+      "qtyMax": null,
+      "unit": "tbsp",
+      "rawText": "1 ½ tbsp",
+      "provenance": "stated_text",
+      "evidenceSec": 9,
+      "prepNote": null,
+      "group": "For kadai masala",
+      "swap": null
+    },
+    {
+      "id": "i2",
+      "name": "jeera (cumin seeds)",
+      "qty": 2,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": "2 tsp",
+      "provenance": "stated_text",
+      "evidenceSec": 16,
+      "prepNote": null,
+      "group": "For kadai masala",
+      "swap": null
+    },
+    {
+      "id": "i3",
+      "name": "Kashmiri red chilli",
+      "qty": 4,
+      "qtyMax": 5,
+      "unit": "piece",
+      "rawText": "4-5",
+      "provenance": "stated_text",
+      "evidenceSec": 36,
+      "prepNote": null,
+      "group": "For kadai masala",
+      "swap": null
+    },
+    {
+      "id": "i4",
+      "name": "kali mirch (peppercorns)",
+      "qty": 1.5,
+      "qtyMax": null,
+      "unit": "tbsp",
+      "rawText": "1 ½ tbsp",
+      "provenance": "stated_text",
+      "evidenceSec": 153,
+      "prepNote": null,
+      "group": "For kadai masala",
+      "swap": null
+    },
+    {
+      "id": "i5",
+      "name": "salt (namak)",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tbsp",
+      "rawText": "1 tbsp",
+      "provenance": "stated_text",
+      "evidenceSec": 158,
+      "prepNote": null,
+      "group": "For kadai masala",
+      "swap": null
+    },
+    {
+      "id": "i6",
+      "name": "oil (tel)",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tbsp",
+      "rawText": "1 tbsp",
+      "provenance": "stated_text",
+      "evidenceSec": 238,
+      "prepNote": null,
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i7",
+      "name": "jeera (cumin seeds)",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": "1 tsp",
+      "provenance": "stated_text",
+      "evidenceSec": 241,
+      "prepNote": null,
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i8",
+      "name": "adrak (ginger)",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "inch",
+      "rawText": "1 inch",
+      "provenance": "stated_text",
+      "evidenceSec": 233,
+      "prepNote": "chopped",
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i9",
+      "name": "onion (pyaj)",
+      "qty": 2,
+      "qtyMax": null,
+      "unit": "large",
+      "rawText": "2 large",
+      "provenance": "stated_text",
+      "evidenceSec": 230,
+      "prepNote": "chopped",
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i10",
+      "name": "ginger garlic paste",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": "1 tsp",
+      "provenance": "stated_text",
+      "evidenceSec": 261,
+      "prepNote": null,
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i11",
+      "name": "turmeric powder (haldi)",
+      "qty": 0.5,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": "½ tsp",
+      "provenance": "stated_text",
+      "evidenceSec": 272,
+      "prepNote": null,
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i12",
+      "name": "degi chilli powder",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": "1 tsp",
+      "provenance": "stated_text",
+      "evidenceSec": 274,
+      "prepNote": null,
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i13",
+      "name": "coriander powder (dhaniya powder)",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": "1 tsp",
+      "provenance": "stated_text",
+      "evidenceSec": 277,
+      "prepNote": null,
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i14",
+      "name": "tomato puree",
+      "qty": 2,
+      "qtyMax": null,
+      "unit": "large",
+      "rawText": "2 large",
+      "provenance": "stated_text",
+      "evidenceSec": 306,
+      "prepNote": "pureed",
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i15",
+      "name": "salt (namak)",
+      "qty": null,
+      "qtyMax": null,
+      "unit": null,
+      "rawText": "to taste",
+      "provenance": "vague",
+      "evidenceSec": 314,
+      "prepNote": null,
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i16",
+      "name": "water",
+      "qty": null,
+      "qtyMax": null,
+      "unit": null,
+      "rawText": "as needed",
+      "provenance": "vague",
+      "evidenceSec": 344,
+      "prepNote": null,
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i17",
+      "name": "ghee",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": "1 tsp",
+      "provenance": "stated_text",
+      "evidenceSec": 353,
+      "prepNote": null,
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i18",
+      "name": "oil (tel)",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": "1 tsp",
+      "provenance": "stated_text",
+      "evidenceSec": 357,
+      "prepNote": null,
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i19",
+      "name": "onion (pyaj)",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "medium",
+      "rawText": "1 Medium",
+      "provenance": "stated_text",
+      "evidenceSec": 340,
+      "prepNote": "sliced",
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i20",
+      "name": "capsicum (shimla mirch)",
+      "qty": 0.5,
+      "qtyMax": null,
+      "unit": "piece",
+      "rawText": "½",
+      "provenance": "stated_text",
+      "evidenceSec": 327,
+      "prepNote": "sliced",
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i21",
+      "name": "tomato (tamatar)",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "piece",
+      "rawText": "1",
+      "provenance": "stated_text",
+      "evidenceSec": 332,
+      "prepNote": "sliced",
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i22",
+      "name": "salt (namak)",
+      "qty": null,
+      "qtyMax": null,
+      "unit": null,
+      "rawText": "to taste",
+      "provenance": "vague",
+      "evidenceSec": 378,
+      "prepNote": null,
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i23",
+      "name": "paneer",
+      "qty": 250,
+      "qtyMax": null,
+      "unit": "g",
+      "rawText": "250 Gram",
+      "provenance": "stated_text",
+      "evidenceSec": 385,
+      "prepNote": "sliced",
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i24",
+      "name": "Kashmiri chilli powder",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tsp",
+      "rawText": "1 tsp",
+      "provenance": "stated_text",
+      "evidenceSec": 418,
+      "prepNote": null,
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i25",
+      "name": "kadai masala",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tbsp",
+      "rawText": "1 tbsp",
+      "provenance": "stated_text",
+      "evidenceSec": 432,
+      "prepNote": "prepared",
+      "group": "For Kadai Paneer",
+      "swap": null
+    },
+    {
+      "id": "i26",
+      "name": "cream",
+      "qty": 1,
+      "qtyMax": null,
+      "unit": "tbsp",
+      "rawText": "1 tbsp",
+      "provenance": "stated_text",
+      "evidenceSec": 467,
+      "prepNote": "optional",
+      "group": "For Kadai Paneer",
+      "swap": {
+        "name": "Amul fresh cream",
+        "note": "Readily available in Indian grocery stores"
+      }
+    },
+    {
+      "id": "i27",
+      "name": "coriander sprig (hara dhaniya)",
+      "qty": null,
+      "qtyMax": null,
+      "unit": null,
+      "rawText": "as needed",
+      "provenance": "vague",
+      "evidenceSec": 491,
+      "prepNote": "chopped for garnish",
+      "group": "For Kadai Paneer",
+      "swap": null
+    }
+  ],
+  "prep": [
+    {
+      "id": "p1",
+      "text": "Chop ginger and large onions for the gravy.",
+      "ingredientIds": [
+        "i8",
+        "i9"
+      ],
+      "kind": "chop"
+    },
+    {
+      "id": "p2",
+      "text": "Slice medium onion, capsicum, and tomato.",
+      "ingredientIds": [
+        "i19",
+        "i20",
+        "i21"
+      ],
+      "kind": "chop"
+    },
+    {
+      "id": "p3",
+      "text": "Slice the paneer block into rectangular pieces.",
+      "ingredientIds": [
+        "i23"
+      ],
+      "kind": "chop"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "Dry roast spices",
+      "text": "Dry roast coriander seeds, cumin seeds, Kashmiri red chilli, peppercorns, and salt in a pan until fragrant.",
+      "ingredientIds": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5"
+      ],
+      "clip": {
+        "startSec": 7,
+        "endSec": 15
+      },
+      "heat": "medium",
+      "timerSec": null,
+      "timerProvenance": null,
+      "checkpoint": {
+        "cue": "Seeds darken a shade, crackle, and smell nutty; the chillies turn crisp.",
+        "cueShort": "Seeds darken, crackle, and smell nutty.",
+        "senses": [
+          "smell",
+          "look"
+        ],
+        "timeRange": {
+          "minMinutes": 3,
+          "maxMinutes": 5
+        },
+        "lookAtSec": 174,
+        "whistles": null
+      },
+      "fixes": [
+        {
+          "symptom": "Spices burn and turn black quickly",
+          "fix": "Lower the heat immediately and stir continuously."
+        },
+        {
+          "symptom": "Lack of aroma",
+          "fix": "Roast a bit longer until a distinct nutty smell emerges."
+        }
+      ],
+      "safety": []
+    },
+    {
+      "n": 2,
+      "title": "Grind kadai masala",
+      "text": "Let the roasted spices cool down, then grind them into a coarse powder.",
+      "ingredientIds": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5"
+      ],
+      "clip": {
+        "startSec": 213,
+        "endSec": 229
+      },
+      "heat": "off",
+      "timerSec": null,
+      "timerProvenance": null,
+      "checkpoint": {
+        "cue": "Spices are broken down into a coarse, aromatic powder.",
+        "cueShort": "Coarse and aromatic spice powder.",
+        "senses": [
+          "look",
+          "smell"
+        ],
+        "timeRange": null,
+        "lookAtSec": 227,
+        "whistles": null
+      },
+      "fixes": [
+        {
+          "symptom": "Powder becomes too fine or pasty",
+          "fix": "Pulse the grinder in short bursts instead of continuous blending."
+        }
+      ],
+      "safety": []
+    },
+    {
+      "n": 3,
+      "title": "Saute onion and ginger",
+      "text": "Heat oil in a pan, add cumin seeds and chopped ginger, and saute well.",
+      "ingredientIds": [
+        "i6",
+        "i7",
+        "i8"
+      ],
+      "clip": {
+        "startSec": 236,
+        "endSec": 254
+      },
+      "heat": "medium",
+      "timerSec": null,
+      "timerProvenance": null,
+      "checkpoint": {
+        "cue": "Ginger smells fragrant and cumin seeds crackle.",
+        "cueShort": "Fragrant ginger and crackled cumin.",
+        "senses": [
+          "smell",
+          "look"
+        ],
+        "timeRange": {
+          "minMinutes": 1,
+          "maxMinutes": 2
+        },
+        "lookAtSec": 252,
+        "whistles": null
+      },
+      "fixes": [
+        {
+          "symptom": "Ginger sticks to the pan",
+          "fix": "Add a few drops of water and stir."
+        }
+      ],
+      "safety": []
+    },
+    {
+      "n": 4,
+      "title": "Cook onion masala",
+      "text": "Add chopped onions and ginger garlic paste, and saute until the raw smell goes off. Add turmeric, degi chilli, and coriander powder.",
+      "ingredientIds": [
+        "i9",
+        "i10",
+        "i11",
+        "i12",
+        "i13"
+      ],
+      "clip": {
+        "startSec": 251,
+        "endSec": 286
+      },
+      "heat": "medium",
+      "timerSec": null,
+      "timerProvenance": null,
+      "checkpoint": {
+        "cue": "Onions turn light brown and oil separates from the edges.",
+        "cueShort": "Light brown onions with separating oil.",
+        "senses": [
+          "look",
+          "smell"
+        ],
+        "timeRange": {
+          "minMinutes": 5,
+          "maxMinutes": 7
+        },
+        "lookAtSec": 297,
+        "whistles": null
+      },
+      "fixes": [
+        {
+          "symptom": "Onions sticking and burning at the bottom",
+          "fix": "Splash 1 tbsp water and lower the heat."
+        }
+      ],
+      "safety": []
+    },
+    {
+      "n": 5,
+      "title": "Add tomato puree",
+      "text": "Add tomato puree, salt to taste, and water, and let it cook into a gravy.",
+      "ingredientIds": [
+        "i14",
+        "i15",
+        "i16"
+      ],
+      "clip": {
+        "startSec": 304,
+        "endSec": 328
+      },
+      "heat": "medium",
+      "timerSec": null,
+      "timerProvenance": null,
+      "checkpoint": {
+        "cue": "Gravy thickens and oil glistens on the surface.",
+        "cueShort": "Thickened gravy with glistening oil.",
+        "senses": [
+          "look"
+        ],
+        "timeRange": {
+          "minMinutes": 6,
+          "maxMinutes": 8
+        },
+        "lookAtSec": 348,
+        "whistles": null
+      },
+      "fixes": [
+        {
+          "symptom": "Gravy splattering too much",
+          "fix": "Cover partially with a lid."
+        }
+      ],
+      "safety": []
+    },
+    {
+      "n": 6,
+      "title": "Saute vegetables and paneer",
+      "text": "In a separate pan, heat ghee and oil, then saute sliced onion, capsicum, tomato, and salt for a minute. Add paneer slices, Kashmiri chilli powder, and 1 tbsp prepared kadai masala, and toss well.",
+      "ingredientIds": [
+        "i17",
+        "i18",
+        "i19",
+        "i20",
+        "i21",
+        "i22",
+        "i23",
+        "i24",
+        "i25"
+      ],
+      "clip": {
+        "startSec": 350,
+        "endSec": 444
+      },
+      "heat": "medium",
+      "timerSec": null,
+      "timerProvenance": null,
+      "checkpoint": {
+        "cue": "Vegetables are slightly tender-crisp and paneer is lightly coated with spices.",
+        "cueShort": "Tender-crisp veggies and spice-coated paneer.",
+        "senses": [
+          "look",
+          "feel"
+        ],
+        "timeRange": {
+          "minMinutes": 3,
+          "maxMinutes": 4
+        },
+        "lookAtSec": 440,
+        "whistles": null
+      },
+      "fixes": [
+        {
+          "symptom": "Paneer breaks apart",
+          "fix": "Handle gently with a spatula or toss the pan carefully."
+        }
+      ],
+      "safety": []
+    },
+    {
+      "n": 7,
+      "title": "Combine and finish",
+      "text": "Add the prepared gravy to the paneer mixture, mix well on low heat, stir in cream, and garnish with coriander.",
+      "ingredientIds": [
+        "i26",
+        "i27"
+      ],
+      "clip": {
+        "startSec": 446,
+        "endSec": 495
+      },
+      "heat": "low",
+      "timerSec": null,
+      "timerProvenance": null,
+      "checkpoint": {
+        "cue": "Dish is cohesive, creamy, and aromatic with fresh coriander on top.",
+        "cueShort": "Cohesive, creamy kadhai paneer garnished with coriander.",
+        "senses": [
+          "look",
+          "smell"
+        ],
+        "timeRange": {
+          "minMinutes": 3,
+          "maxMinutes": 5
+        },
+        "lookAtSec": 518,
+        "whistles": null
+      },
+      "fixes": [
+        {
+          "symptom": "Cream curdles",
+          "fix": "Lower the heat completely before stirring in the cream."
+        }
+      ],
+      "safety": []
+    }
+  ],
+  "completeness": [
+    {
+      "kind": "missing_amount",
+      "text": "The video didn't give 4 amounts. We've marked our estimates."
+    }
+  ],
+  "meta": {
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "v3",
+    "costUsd": 0.029686700000000003,
+    "tokensIn": 51789,
+    "tokensOut": 5660,
+    "latencyMs": 16501,
+    "createdAt": "2026-12-13T19:48:14.752Z",
+    "pipelinePath": "youtube_video"
+  }
+}

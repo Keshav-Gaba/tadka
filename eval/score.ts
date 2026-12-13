@@ -1,6 +1,6 @@
 /**
  * Score recipe JSON files against eval/ground-truth.
- * Usage: npx tsx eval/score.ts [file.json ...]   (default: every fixture in fixtures/spike1 and fixtures/recipes)
+ * Usage: npx tsx eval/score.ts [file.json ...] [--details]   (default: fixtures/spike1, fixtures/pipeline, fixtures/recipes)
  * Each file is either a spike fixture ({ request: { videoId }, recipe }) or a production Recipe ({ id, ... }).
  */
 import fs from "node:fs";
@@ -16,7 +16,7 @@ for (const f of fs.readdirSync(GT_DIR).filter((f) => f.endsWith(".json"))) {
 
 const files = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 if (!files.length) {
-  for (const dir of ["fixtures/spike1", "fixtures/recipes"]) {
+  for (const dir of ["fixtures/spike1", "fixtures/pipeline", "fixtures/recipes"]) {
     if (fs.existsSync(dir)) files.push(...fs.readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => path.join(dir, f)));
   }
 }
@@ -26,8 +26,8 @@ const rows: string[] = [];
 const details: string[] = [];
 for (const file of files.sort()) {
   const raw = JSON.parse(fs.readFileSync(file, "utf8"));
-  const recipe = raw.recipe ?? raw;
-  const videoId: string | undefined = raw.request?.videoId ?? raw.source?.videoId ?? raw.id?.split(":")[1];
+  const recipe = raw.processed?.recipe ?? raw.recipe ?? raw;
+  const videoId: string | undefined = raw.request?.videoId ?? recipe?.source?.videoId ?? raw.id?.split(":")[1];
   const gt = videoId ? gts.get(videoId) : undefined;
   if (!gt || !recipe?.ingredients) continue;
   const s = scoreRecipe(gt, toScorable(recipe));
