@@ -26,6 +26,18 @@ Gemini 3.1 Flash Lite at $0.25/M input and $1.50/M output, assuming about 300 vi
 
 **Phase 0 total: $0.306 over 14 runs** (OpenRouter account usage agrees to the cent; `usage.cost` is trustworthy). Video tokens: about 92 per second on Gemini 3.x, about 296 on Gemini 2.5.
 
+### Phase 2 (pipeline v3: text gate + one streamed video call, prompt v3, 14 Dec)
+
+| Date | Phase | Video | Path | Model | Tokens in | Tokens out | Cost (USD, incl. gate) | Latency (s) |
+|---|---|---|---|---|---|---|---|---|
+| 14 Dec | 2 | N'Oven onion snacks (3:10) | youtube_video | 3.5-flash-lite | 19,269 | 2,531 | 0.0121 | 8.1 |
+| 14 Dec | 2 | Poha Short (1:01) | youtube_video | 3.5-flash-lite | 7,079 | 2,360 | 0.0080 | 7.1 |
+| 14 Dec | 2 | Kadhai paneer (8:53) | youtube_video | 3.5-flash-lite | 51,789 | 5,660 | 0.0297 | 16.5 |
+| 14 Dec | 2 | Dal tadka (4:53) | youtube_video | 3.5-flash-lite | 29,047 | 6,250 | 0.0239 | 18.9 |
+| 14 Dec | 2 | "Me at the zoo" (not a recipe) | refused at text gate | 3.5-flash-lite | small | small | < 0.001 | 2 |
+
+Cache hit: $0, 23 ms locally. **Phase 2 spend: $0.074. Total so far: $0.380 of $20** (OpenRouter key usage).
+
 ## Summary (for the write-up)
 - Median cost per new recipe: $____ (Phase 0 indication with the default model: 60 s $0.008, 3 min $0.011, 9 min $0.025, 13 min $0.033)
 - p90: $____

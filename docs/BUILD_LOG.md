@@ -17,3 +17,10 @@ Time before the build (research, personas, journeys, prioritisation, MVP scope):
 
 ## The AI moment for the write-up
 _(Pick the best one at the end. Make it specific: what was asked, what the AI did, what it cost or saved, and what you changed in how you work because of it.)_
+
+## 14 Dec 2026 — Phase 1 (partial) and Phase 2 (~4 h)
+- Phase 1: drafted ground truth for 10 videos (`eval/ground-truth/`) and a tick-box review sheet (`docs/ground-truth-review.md`); `eval/score.ts` scores recipes for recall, untagged invented amounts, tag coverage, step coverage and clip sync. The baseline on Phase 0 fixtures is in `docs/test-set.md`. Ground truth is still DRAFT until Keshav reviews it.
+- Phase 2: YouTube pipeline end to end: Data API metadata (oEmbed fallback), guards, text gate, one streamed video call with prompt v3, post-processing in code (M:SS to seconds, clip padding, forced "vague", fixed safety rules, katori units), streaming NDJSON `POST /api/recipes`, `/new` Processing screen, `/r/[id]` Recipe screen, 3 bundled samples on Home.
+- Measured: v3 lifted ingredient recall to 100% on all 4 scored videos (v2: 88–96%) and estimated-tag coverage to complete (v2 missed "to taste" items). Clip sync on the 8:53 video is still 38% within 3 s: the main open quality issue.
+- Scope change mid-phase (D-14): Keshav cut Upstash, rate limits and the admin page; in-memory cache plus samples is enough for a demo. Redis code written earlier was removed before shipping.
+- AI moment: the scorer immediately showed the "est-tag 0/n" pattern on every v2 fixture, which was the "to taste came back as on_screen" bug seen by eye in Phase 0. Writing the scorer first turned a vague worry into a number that the v3 fix then moved to 100%.

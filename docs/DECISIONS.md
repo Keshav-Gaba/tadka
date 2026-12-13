@@ -39,4 +39,13 @@ Context: Spike 1, 13 runs, 2 videos (60 s Short, 8:53 Hinglish video), 4 models 
 ### D-12 Lab routes that spend credit run only locally (13 Dec 2026)
 → Decision: `/api/lab/youtube` returns 404 when `process.env.VERCEL` is set. → Why: a public URL that calls the model is an open wallet before the Phase 2 caps exist. → Alternatives: a token header (more moving parts for a throwaway route). → Reversible: yes; the route is deleted when the Phase 2 pipeline lands.
 
-<!-- Next: D-13 onwards -->
+### D-13 Stay in Vercel's iad1 region (control room, 14 Dec 2026)
+→ Decision: functions stay in iad1 (Washington DC), not Mumbai. → Why: the model call dominates latency (7 to 19 s measured) and OpenRouter/Google endpoints are US-based; the Instagram embed fetch was verified from iad1 in Spike 2, and a region change would need re-verifying. → Reversible: yes, one setting.
+
+### D-14 Demo scope: in-memory cache, no Redis, no rate limits, no admin page (Keshav, 14 Dec 2026)
+Context: architecture.md planned Upstash Redis for the cache, cost log and per-IP limits, plus `/admin/costs`. → Decision: this is a demo for the panel, not production. Recipes are cached in server memory per instance, the 3 sample recipes are bundled as JSON (always instant, $0), and cost is logged as one `[cost]` line per request in Vercel runtime logs. Kept: the per-recipe guard (over 25 min refused; estimated cost over $0.15 refused) and the daily/total caps, now per instance. → Why: fewer moving parts; the budget risk is a handful of panel links. → Cost: a cold start forgets non-sample recipes, so a repeat link may be paid for twice. → Alternatives: Upstash via the Vercel Marketplace (the "production" answer, in the write-up). → Reversible: yes; `src/lib/store.ts` is the only file to change.
+
+### D-15 Stream the main call to show real progress (14 Dec 2026)
+→ Decision: the extraction call streams; the Processing screen moves to "Writing down ingredients" and "Writing steps and checkpoints" when those JSON keys actually arrive. → Why: product-spec asks for honest staged progress, and a timer-based fake would lie. → Reversible: yes.
+
+<!-- Next: D-16 onwards -->
