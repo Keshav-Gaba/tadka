@@ -61,10 +61,13 @@ The $20 OpenRouter credit is a production budget, and cost per recipe is graded.
 
 ## Commands
 
-Fill these in during Phase 0, once the project is scaffolded:
-- `npm run dev`: local dev
+- `npm run dev`: local dev (http://localhost:3000; reads `.env.local`)
 - `npm run build`: production build
-- `npm test`: unit tests
-- `npm run e2e`: Playwright smoke test
-- `npm run eval`: run the test set (Phase 9)
-- `scripts/check-secrets.sh`: secret scan
+- `npm run lint` / `npm run typecheck`: ESLint, and `next typegen && tsc --noEmit`
+- `npm test`: unit tests (Vitest, `tests/unit/`)
+- `npm run e2e`: Playwright smoke test (`e2e/`; builds and serves on :3100, or set `E2E_BASE_URL`)
+- `npm run eval`: run the test set (Phase 9; placeholder until then)
+- `node scripts/screenshots.mjs <baseUrl> <outDir> <paths...>`: phone and desktop screenshots, light and dark
+- `scripts/check-secrets.sh`: secret scan (run before every push)
+- Deploy: `vercel deploy --prod` (until the GitHub integration deploys on push)
+- Health: `GET /api/health` shows whether the AI key is set and accepted, and the budget left

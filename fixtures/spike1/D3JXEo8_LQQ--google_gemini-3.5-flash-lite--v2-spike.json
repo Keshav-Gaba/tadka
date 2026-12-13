@@ -1,0 +1,615 @@
+{
+  "spike": 1,
+  "promptVersion": "v2-spike",
+  "started": "2026-12-13T18:52:55.174Z",
+  "request": {
+    "url": "https://www.youtube.com/watch?v=D3JXEo8_LQQ",
+    "videoId": "D3JXEo8_LQQ",
+    "model": "google/gemini-3.5-flash-lite"
+  },
+  "oembed": {
+    "title": "झटपट वेज कटलेट | Instant Rawa -Veg Cutlet | easy Teatime snack । सूजी का नाश्ता | Chef Ranveer Brar",
+    "author_name": "Chef Ranveer Brar",
+    "author_url": "https://www.youtube.com/@RanveerBrar",
+    "type": "video",
+    "height": 113,
+    "width": 200,
+    "version": "1.0",
+    "provider_name": "YouTube",
+    "provider_url": "https://www.youtube.com/",
+    "thumbnail_height": 360,
+    "thumbnail_width": 480,
+    "thumbnail_url": "https://i.ytimg.com/vi/D3JXEo8_LQQ/hqdefault.jpg",
+    "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/D3JXEo8_LQQ?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"झटपट वेज कटलेट | Instant Rawa -Veg Cutlet | easy Teatime snack । सूजी का नाश्ता | Chef Ranveer Brar\"></iframe>"
+  },
+  "result": {
+    "model": "google/gemini-3.5-flash-lite",
+    "provider": "Google AI Studio",
+    "usage": {
+      "tokensIn": 70384,
+      "tokensOut": 4692,
+      "costUsd": 0.0328452,
+      "raw": {
+        "prompt_tokens": 70384,
+        "completion_tokens": 4692,
+        "total_tokens": 75076,
+        "cost": 0.0328452,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 69521
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0328452,
+          "upstream_inference_prompt_cost": 0.0211152,
+          "upstream_inference_completions_cost": 0.01173
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    "latencyMs": 8265
+  },
+  "valid": true,
+  "validationIssues": null,
+  "parseError": null,
+  "recipe": {
+    "isRecipe": true,
+    "refusalReason": null,
+    "otherRecipesInVideo": null,
+    "title": "Instant Rawa Veg Cutlet",
+    "nativeTitle": "सूजी का नाश्ता",
+    "cuisine": "Indian",
+    "difficulty": "medium",
+    "servings": {
+      "value": 4,
+      "provenance": "estimated"
+    },
+    "totalTime": {
+      "minMinutes": 20,
+      "maxMinutes": 30,
+      "provenance": "estimated"
+    },
+    "languageDetected": "hi-en",
+    "sourcesUsed": [
+      "video_audio",
+      "video_frames",
+      "caption"
+    ],
+    "ingredients": [
+      {
+        "id": "i1",
+        "name": "oil (तेल)",
+        "qty": 1,
+        "unit": "tbsp",
+        "provenance": "on_screen",
+        "evidenceAt": "4:19",
+        "prepNote": null,
+        "group": "For Tadka",
+        "swap": null
+      },
+      {
+        "id": "i2",
+        "name": "cumin seeds (जीरा)",
+        "qty": 1,
+        "unit": "tsp",
+        "provenance": "on_screen",
+        "evidenceAt": "4:24",
+        "prepNote": null,
+        "group": "For Tadka",
+        "swap": null
+      },
+      {
+        "id": "i3",
+        "name": "ginger (अदरक)",
+        "qty": 0.5,
+        "unit": "piece",
+        "provenance": "on_screen",
+        "evidenceAt": "4:21",
+        "prepNote": "finely chopped",
+        "group": "For Tadka",
+        "swap": null
+      },
+      {
+        "id": "i4",
+        "name": "carrot (गाजर)",
+        "qty": 1,
+        "unit": "piece",
+        "provenance": "on_screen",
+        "evidenceAt": "1:04",
+        "prepNote": "peeled and chopped",
+        "group": "For Tadka",
+        "swap": null
+      },
+      {
+        "id": "i5",
+        "name": "French beans (फ्रेंच बीन्स)",
+        "qty": 7.5,
+        "qtyMax": 10,
+        "unit": "piece",
+        "provenance": "on_screen",
+        "evidenceAt": "1:07",
+        "prepNote": "chopped",
+        "group": "For Tadka",
+        "swap": null
+      },
+      {
+        "id": "i6",
+        "name": "green chilli (हरी मिर्च)",
+        "qty": 3,
+        "qtyMax": 4,
+        "unit": "piece",
+        "provenance": "on_screen",
+        "evidenceAt": "1:12",
+        "prepNote": "chopped",
+        "group": "For Tadka",
+        "swap": null
+      },
+      {
+        "id": "i7",
+        "name": "coriander leaves (धनिया पत्ता)",
+        "qty": 2,
+        "unit": "tbsp",
+        "provenance": "on_screen",
+        "evidenceAt": "7:53",
+        "prepNote": "chopped",
+        "group": "For Tadka",
+        "swap": null
+      },
+      {
+        "id": "i8",
+        "name": "curd (दही)",
+        "qty": 1,
+        "unit": "cup",
+        "provenance": "on_screen",
+        "evidenceAt": "1:40",
+        "prepNote": null,
+        "group": "For Tandoori Curd Mixture",
+        "swap": null
+      },
+      {
+        "id": "i9",
+        "name": "salt (नमक)",
+        "qty": null,
+        "qtyMax": null,
+        "unit": null,
+        "rawText": "to taste",
+        "provenance": "on_screen",
+        "evidenceAt": "1:42",
+        "prepNote": null,
+        "group": "For Tandoori Curd Mixture",
+        "swap": null
+      },
+      {
+        "id": "i10",
+        "name": "sugar (चीनी)",
+        "qty": 0.5,
+        "unit": "tsp",
+        "provenance": "on_screen",
+        "evidenceAt": "1:45",
+        "prepNote": null,
+        "group": "For Tandoori Curd Mixture",
+        "swap": null
+      },
+      {
+        "id": "i11",
+        "name": "black pepper powder (काली मिर्च पाउडर)",
+        "qty": 1.5,
+        "unit": "tsp",
+        "provenance": "on_screen",
+        "evidenceAt": "1:51",
+        "prepNote": null,
+        "group": "For Tandoori Curd Mixture",
+        "swap": null
+      },
+      {
+        "id": "i12",
+        "name": "cardamom powder (इलायची पाउडर)",
+        "qty": 0.5,
+        "unit": "tsp",
+        "provenance": "on_screen",
+        "evidenceAt": "1:54",
+        "prepNote": null,
+        "group": "For Tandoori Curd Mixture",
+        "swap": null
+      },
+      {
+        "id": "i13",
+        "name": "Degi red chilli powder (देगी लाल मिर्च पाउडर)",
+        "qty": 1,
+        "unit": "tbsp",
+        "provenance": "on_screen",
+        "evidenceAt": "1:57",
+        "prepNote": null,
+        "group": "For Tandoori Curd Mixture",
+        "swap": null
+      },
+      {
+        "id": "i14",
+        "name": "coriander powder (धनिया पाउडर)",
+        "qty": 0.5,
+        "unit": "tbsp",
+        "provenance": "on_screen",
+        "evidenceAt": "1:59",
+        "prepNote": null,
+        "group": "For Tandoori Curd Mixture",
+        "swap": null
+      },
+      {
+        "id": "i15",
+        "name": "asafoetida (हींग)",
+        "qty": null,
+        "unit": null,
+        "rawText": "a pinch",
+        "provenance": "on_screen",
+        "evidenceAt": "2:02",
+        "prepNote": null,
+        "group": "For Tandoori Curd Mixture",
+        "swap": null
+      },
+      {
+        "id": "i16",
+        "name": "cumin powder (जीरा पाउडर)",
+        "qty": null,
+        "unit": null,
+        "rawText": "a pinch",
+        "provenance": "on_screen",
+        "evidenceAt": "2:04",
+        "prepNote": null,
+        "group": "For Tandoori Curd Mixture",
+        "swap": null
+      },
+      {
+        "id": "i17",
+        "name": "ginger garlic paste (अदरक लहसुन का पेस्ट)",
+        "qty": 1,
+        "unit": "tsp",
+        "provenance": "on_screen",
+        "evidenceAt": "2:20",
+        "prepNote": null,
+        "group": "For Tandoori Curd Mixture",
+        "swap": null
+      },
+      {
+        "id": "i18",
+        "name": "water (पानी)",
+        "qty": 1,
+        "unit": "cup",
+        "provenance": "on_screen",
+        "evidenceAt": "2:33",
+        "prepNote": null,
+        "group": "For Tandoori Curd Mixture",
+        "swap": null
+      },
+      {
+        "id": "i19",
+        "name": "semolina (रवा)",
+        "qty": 0.66,
+        "unit": "cup",
+        "provenance": "on_screen",
+        "evidenceAt": "2:49",
+        "prepNote": null,
+        "group": "For Tandoori Curd Mixture",
+        "swap": null
+      },
+      {
+        "id": "i20",
+        "name": "Refined flour (मैदा)",
+        "qty": 0.5,
+        "unit": "cup",
+        "provenance": "on_screen",
+        "evidenceAt": "9:43",
+        "prepNote": null,
+        "group": "For Slurry",
+        "swap": null
+      },
+      {
+        "id": "i21",
+        "name": "water (पानी)",
+        "qty": null,
+        "unit": null,
+        "rawText": "as required",
+        "provenance": "on_screen",
+        "evidenceAt": "9:43",
+        "prepNote": null,
+        "group": "For Slurry",
+        "swap": null
+      },
+      {
+        "id": "i22",
+        "name": "salt (नमक)",
+        "qty": null,
+        "unit": null,
+        "rawText": "to taste",
+        "provenance": "on_screen",
+        "evidenceAt": "9:43",
+        "prepNote": null,
+        "group": "For Slurry",
+        "swap": null
+      },
+      {
+        "id": "i23",
+        "name": "Pizza cheese blend (चीज)",
+        "qty": 0.33,
+        "unit": "cup",
+        "provenance": "on_screen",
+        "evidenceAt": "8:44",
+        "prepNote": "grated",
+        "group": "Other Ingredients",
+        "swap": null
+      },
+      {
+        "id": "i24",
+        "name": "White bread crumb (ब्रेड क्रम्ब)",
+        "qty": 1.5,
+        "unit": "cup",
+        "provenance": "on_screen",
+        "evidenceAt": "9:49",
+        "prepNote": null,
+        "group": "Other Ingredients",
+        "swap": null
+      }
+    ],
+    "prep": [
+      {
+        "id": "p1",
+        "text": "Peel and chop the carrot.",
+        "ingredientIds": [
+          "i4"
+        ],
+        "kind": "chop"
+      },
+      {
+        "id": "p2",
+        "text": "Chop the French beans and green chillies.",
+        "ingredientIds": [
+          "i5",
+          "i6"
+        ],
+        "kind": "chop"
+      },
+      {
+        "id": "p3",
+        "text": "Finely chop the coriander leaves.",
+        "ingredientIds": [
+          "i7"
+        ],
+        "kind": "chop"
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Prepare tandoori yogurt mixture",
+        "text": "In a bowl, mix curd, salt, sugar, black pepper powder, cardamom powder, Degi red chilli powder, coriander powder, asafoetida, cumin powder, and ginger garlic paste.",
+        "ingredientIds": [
+          "i8",
+          "i9",
+          "i10",
+          "i11",
+          "i12",
+          "i13",
+          "i14",
+          "i15",
+          "i16",
+          "i17"
+        ],
+        "clip": {
+          "start": "1:40",
+          "end": "2:32"
+        },
+        "heat": "off",
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Smooth reddish paste with uniform spice distribution and aromatic spice smell.",
+          "cueShort": "Smooth reddish spiced yogurt paste.",
+          "senses": [
+            "look",
+            "smell"
+          ],
+          "timeRange": {
+            "minMinutes": 2,
+            "maxMinutes": 3
+          },
+          "lookAt": "2:25",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Lumps in the yogurt mixture: whisk vigorously with a spoon until completely smooth.",
+            "fix": "Whisk vigorously with a spoon until completely smooth."
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Add water and semolina",
+        "text": "Pour water into the yogurt mixture and stir well. Add semolina and mix without cooking it.",
+        "ingredientIds": [
+          "i18",
+          "i19"
+        ],
+        "clip": {
+          "start": "2:33",
+          "end": "2:56"
+        },
+        "heat": "off",
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Thin liquid batter with evenly dispersed raw semolina grains.",
+          "cueShort": "Thin liquid batter with raw semolina.",
+          "senses": [
+            "look"
+          ],
+          "timeRange": {
+            "minMinutes": 1,
+            "maxMinutes": 2
+          },
+          "lookAt": "2:53",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Semolina forms lumps: add water gradually while stirring continuously.",
+            "fix": "Add water gradually while stirring continuously."
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Sauté vegetables",
+        "text": "Heat oil in a pan, add cumin seeds and chopped ginger, then add carrot, French beans, and green chillies. Sauté until tender.",
+        "ingredientIds": [
+          "i1, i2, i3, i4, i5, i6"
+        ],
+        "clip": {
+          "start": "4:19",
+          "end": "4:43"
+        },
+        "heat": "medium",
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Vegetables are tender, slightly browned, and aromatic with toasted cumin.",
+          "cueShort": "Tender and aromatic sautéed vegetables.",
+          "senses": [
+            "look",
+            "smell"
+          ],
+          "timeRange": {
+            "minMinutes": 3,
+            "maxMinutes": 5
+          },
+          "lookAt": "4:39",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Vegetables sticking to the pan: add 1 tbsp water and lower the heat.",
+            "fix": "Add 1 tbsp water and lower the heat."
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "title": "Cook semolina mixture with vegetables",
+        "text": "Pour the prepared semolina and yogurt mixture into the pan with vegetables. Cook on medium heat, stirring constantly until it thickens into a soft dough that leaves the sides of the pan.",
+        "ingredientIds": [
+          "i18",
+          "i19",
+          "i4",
+          "i5",
+          "i6"
+        ],
+        "clip": {
+          "start": "4:54",
+          "end": "5:26"
+        },
+        "heat": "medium",
+        "timerSec": 180,
+        "timerProvenance": "estimated",
+        "checkpoint": {
+          "cue": "Thick pliable dough mass that easily pulls away from the pan edges.",
+          "cueShort": "Thick pliable dough pulling from edges.",
+          "senses": [
+            "look",
+            "feel"
+          ],
+          "timeRange": {
+            "minMinutes": 3,
+            "maxMinutes": 5
+          },
+          "lookAt": "5:19",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Mixture remains too wet: cook for another 2 minutes on medium heat while stirring.",
+            "fix": "Cook for another 2 minutes on medium heat while stirring."
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "title": "Knead and shape cutlets",
+        "text": "Transfer the mixture to a tray, let it cool to room temperature, add chopped coriander leaves, and knead into a smooth dough. Shape into small balls, flatten them slightly, and stuff with cheese before sealing into cutlet shapes.",
+        "ingredientIds": [
+          "i7",
+          "i23"
+        ],
+        "clip": {
+          "start": "7:32",
+          "end": "9:38"
+        },
+        "heat": "off",
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Smooth, soft dough that holds its shape without cracking when molded around cheese.",
+          "cueShort": "Smooth, crack-free molded dough balls.",
+          "senses": [
+            "feel",
+            "look"
+          ],
+          "timeRange": {
+            "minMinutes": 5,
+            "maxMinutes": 8
+          },
+          "lookAt": "9:37",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Dough cracking while shaping: grease hands with a few drops of oil and knead again.",
+            "fix": "Grease hands with a few drops of oil and knead again."
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "title": "Coat and fry cutlets",
+        "text": "Prepare a slurry with refined flour and water, dip each cutlet into the slurry, coat with bread crumbs, and deep fry in hot oil until golden brown and crispy.",
+        "ingredientIds": [
+          "i20",
+          "i21",
+          "i24"
+        ],
+        "clip": {
+          "start": "9:43",
+          "end": "10:55"
+        },
+        "heat": "medium",
+        "timerSec": 180,
+        "timerProvenance": "estimated",
+        "checkpoint": {
+          "cue": "Deep golden brown exterior with a crunchy texture and melted cheese inside.",
+          "cueShort": "Golden brown and crispy exterior.",
+          "senses": [
+            "look",
+            "feel"
+          ],
+          "timeRange": {
+            "minMinutes": 3,
+            "maxMinutes": 4
+          },
+          "lookAt": "10:53",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Cutlets breaking apart in oil: ensure oil is hot and coat properly with slurry and bread crumbs.",
+            "fix": "Ensure oil is hot and coat properly with slurry and bread crumbs."
+          }
+        ]
+      }
+    ],
+    "completeness": []
+  }
+}

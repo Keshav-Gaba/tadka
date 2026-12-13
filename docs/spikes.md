@@ -40,14 +40,29 @@ Findings:
 3. **Amounts are solid on every model.** On the long video all models pulled the same on-screen amounts (1.5 tbsp coriander seeds, 250 g paneer, and so on), tagged `on_screen`.
 4. **Checkpoints are where models differ, and checkpoints are the product.** 3.1-flash-lite writes tautologies ("Spices are roasted and aromatic"), with cueShort copying cue, even after a stricter prompt with good and bad examples. 3.5-flash-lite writes concrete cues ("Spices darken a shade, crackle, and smell nutty") with real time ranges and specific fixes. 3.8-flash is best ("aromatic oil froths lightly around the edges") at 2.6x the price.
 5. **Honesty fix in the prompt.** v1 flash-lite claimed it used the "description" and "caption" it was never given. The v2 rule ("list only sources you used") fixed it.
-6. **Open: clip accuracy.** 3.5-flash-lite's first clip (0:09 to 0:13) looks wrong, since the roasting is around 2:24 to 2:56 per 3.8-flash. This can't be judged without ground truth: Phase 1, scored in Phase 9.
+6. **Keshav's own two videos (14 Dec, default model, prompt v2):** N'Oven onion snacks (`6RWfDDn0VYo`, 3:10, English; it's a regular upload, not a Short): $0.0107, 5.9 s, 9 ingredients, 4 steps. Ranveer Brar rawa veg cutlet (`D3JXEo8_LQQ`, 12:44, Hindi): $0.0328, 8.3 s, 24 ingredients, 6 steps. Both valid. Two problems for the Phase 2 prompt and post-processing: (a) "a pinch", "to taste" and "as required" came back as `on_screen` with no number instead of `vague` with a range, so code will force `vague` whenever qty is null; (b) native names came in Devanagari ("cumin seeds (जीरा)") instead of transliteration ("jeera").
+7. **Open: clip accuracy.** 3.5-flash-lite's first clip (0:09 to 0:13) looks wrong, since the roasting is around 2:24 to 2:56 per 3.8-flash. This can't be judged without ground truth: Phase 1, scored in Phase 9.
 
 **Recommended default: `google/gemini-3.5-flash-lite`** (D-11). About $0.008 per Short and $0.025 per 9-minute video. Fallback order: 3.8-flash, then 3.1-flash-lite. Revisit with the Phase 9 scores, especially clip sync.
 
 ## Spike 2: Instagram from Vercel (approach A, embed page)
 
-Route: `GET /api/lab/instagram?url=` (deployed, region `iad1`). Early signal: a request from Vercel for a dummy shortcode got HTTP 200 and a 175 KB embed page with no login wall.
-**Pending: 5 public food reels from Keshav.** Approach C (yt-dlp, local only) runs at the same time.
+Route: `GET /api/lab/instagram?url=` (deployed, Vercel region `iad1`). 5 public food reels chosen by Keshav, run on 14 Dec. Raw results: `fixtures/spike2/`.
+
+| Reel | Creator | Embed HTTP | Login wall | Caption | Lines with amounts | Video URL in page |
+|---|---|---|---|---|---|---|
+| `Dc-gqR8B-G2` | culinarychaser | 200 (348 ms) | no | 1,099 chars | 22 | no |
+| `DaxguT_BY8s` | cookingdiaryathome | 200 (287 ms) | no | 715 chars | 11 | no |
+| `DfUnq4vCO9D` | feastlyfit | 200 (237 ms) | no | 1,614 chars | 13 | **yes**: mp4 (11.5 MB) fetched from Vercel, HTTP 206 |
+| `DS2ESuHDACk` | fit.khurana | 200 (327 ms) | no | 1,339 chars | 13 | no |
+| `DfUcs4ropLp` | salonikukreja | 200 (295 ms) | no | 1,793 chars | 14 | no |
+
+- **Captions: 5/5. Video: 1/5.** Checked by hand, not just by the parser: the 4 pages mark `is_video: true` and contain no mp4 URL anywhere, so Instagram withholds the file rather than our parser missing it.
+- All 5 captions hold an ingredient list with amounts. 2 of 5 also have a clear method section. None say "link in bio". In production the text gate decides `textHasFullRecipe` per reel.
+- **Approach C (yt-dlp, from Keshav's home IP, no cookies): 0/5**, "login required". Caveat: the system Python 3.9 limits it to yt-dlp 2025.10.14. Using a personal Instagram login (cookies) was not tried: terms-of-service and account risk.
+- Approach B (scraper API) not started, as the plan says.
+
+**Decision rule applied:** A gets captions but not video (1/5 is below the 3/5 bar), so **Instagram ships as caption-only** ("no clips") for reels whose caption holds a full recipe, and every other reel gets the honest message. Open question for the control room: also use the video for the occasional reel whose embed exposes it (1 in 5 here)?
 
 ## Spike 3: clip loop and wake lock on phones (`/lab/clip`)
 
@@ -55,6 +70,6 @@ Route: `GET /api/lab/instagram?url=` (deployed, region `iad1`). Early signal: a 
 |---|---|---|---|---|---|
 | 1 | iPhone, Chrome for iOS 159 (iOS 26.5) | Yes | Yes (count rises every 12 s) | **No**: wake lock threw NotAllowedError | **Hung on "buffering"**; Replay did nothing |
 | 2 | same, after fixes | Yes | Yes | **No**: wake lock *granted* after a tap, screen still dimmed | **Fixed**: restarts the clip |
-| 3 | same, lock + video together (D-10 update) | | | Pending: the deploy is blocked (see Phase 0 status) | |
+| 3 | same, lock + video together (D-10 update) | | | Pending: the deploy is blocked until the Vercel GitHub app can see the repo | |
 
 Fixes made: reload the range (`loadVideoById`) on visibility, on Replay and on a 3 s buffering stall; the `useKeepAwake` hook (wake lock plus a looping-video fallback, retried on every `click`/`touchend`; on iOS both run together). Also learned: headless and automated Chrome is bot-gated by YouTube, so phone checks can't be automated.

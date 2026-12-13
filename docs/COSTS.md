@@ -21,10 +21,13 @@ Gemini 3.1 Flash Lite at $0.25/M input and $1.50/M output, assuming about 300 vi
 | 13 Dec | 0 | Long | spike1 v0 | 3.8-flash | 49,056 | 6,729 | 0.0620 | 7.5 |
 | 14 Dec | 0 | Long | spike1 v2 | 3.8-flash | 49,354 | 7,393 | 0.0647 | 5.8 |
 
-**Phase 0 total: $0.262 over 12 runs** (OpenRouter account usage agrees to the cent; `usage.cost` is trustworthy). Video tokens: about 92 per second on Gemini 3.x, about 296 on Gemini 2.5.
+| 14 Dec | 0 | N'Oven onion snacks (3:10) | spike1 v2 | 3.5-flash-lite | 18,141 | 2,092 | 0.0107 | 5.9 |
+| 14 Dec | 0 | Ranveer rawa cutlet (12:44, Hindi) | spike1 v2 | 3.5-flash-lite | 70,384 | 4,692 | 0.0328 | 8.3 |
+
+**Phase 0 total: $0.306 over 14 runs** (OpenRouter account usage agrees to the cent; `usage.cost` is trustworthy). Video tokens: about 92 per second on Gemini 3.x, about 296 on Gemini 2.5.
 
 ## Summary (for the write-up)
-- Median cost per new recipe: $____ (Shorts/Reels $____, 8 to 15 min $____)
+- Median cost per new recipe: $____ (Phase 0 indication with the default model: 60 s $0.008, 3 min $0.011, 9 min $0.025, 13 min $0.033)
 - p90: $____
 - Cost per Ask: $____
 - Total spend during the build: $____ of $20
