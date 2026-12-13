@@ -105,6 +105,7 @@ export function useKeepAwake(
         if (disposed) return void s.release();
         sentinel = s;
         lockRefused = false;
+        if (detail?.startsWith("wake lock")) detail = null;
         s.addEventListener("release", () => {
           releasedAt = new Date().toLocaleTimeString();
           publish();
@@ -123,6 +124,7 @@ export function useKeepAwake(
       if (!v.paused) return;
       try {
         await v.play();
+        if (detail?.startsWith("video")) detail = null;
       } catch (err) {
         detail = `video refused: ${(err as Error).name}; tap the screen to retry`;
       }

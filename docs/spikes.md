@@ -70,6 +70,8 @@ Route: `GET /api/lab/instagram?url=` (deployed, Vercel region `iad1`). 5 public 
 |---|---|---|---|---|---|
 | 1 | iPhone, Chrome for iOS 159 (iOS 26.5) | Yes | Yes (count rises every 12 s) | **No**: wake lock threw NotAllowedError | **Hung on "buffering"**; Replay did nothing |
 | 2 | same, after fixes | Yes | Yes | **No**: wake lock *granted* after a tap, screen still dimmed | **Fixed**: restarts the clip |
-| 3 | same, lock + video together (D-10 update) | | | Pending: the deploy is blocked until the Vercel GitHub app can see the repo | |
+| 3 | same, lock + video together (D-10 update), 14 Dec 12:28 | Yes | Yes (8 loops) | **Yes**: 2+ min untouched, no dimming. Lock "held" and video trick "playing" after one tap | **Yes**: lock re-acquired after unlock, clip recovered by itself (Recoveries: 1) |
+
+**Verdict: pass on iPhone Chrome (iOS 26.5)**, the hardest case we have. The panel showed a stale "video refused" note from before the first tap (fixed: notes now clear once a retry succeeds). Not yet tested: Safari on iPhone and Chrome on Android; those go in Phase 3's acceptance checks (cook on a phone). We don't know which mechanism did the work, since both ran; on iOS we keep both on.
 
 Fixes made: reload the range (`loadVideoById`) on visibility, on Replay and on a 3 s buffering stall; the `useKeepAwake` hook (wake lock plus a looping-video fallback, retried on every `click`/`touchend`; on iOS both run together). Also learned: headless and automated Chrome is bot-gated by YouTube, so phone checks can't be automated.
