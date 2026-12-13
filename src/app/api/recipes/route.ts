@@ -7,18 +7,9 @@ import type { PipelineEvent } from "@/lib/pipeline/errors";
  */
 export const maxDuration = 300;
 
-function clientIp(req: Request) {
-  return (
-    req.headers.get("x-real-ip") ??
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "local"
-  );
-}
-
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as { url?: unknown } | null;
   const url = typeof body?.url === "string" ? body.url.slice(0, 500) : "";
-  const ip = clientIp(req);
 
   const encoder = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
@@ -43,7 +34,7 @@ export async function POST(req: Request) {
         }
       }, 10_000);
       try {
-        await runPipeline(url, ip, emit);
+        await runPipeline(url, emit);
       } finally {
         clearInterval(ping);
         if (!closed) controller.close();

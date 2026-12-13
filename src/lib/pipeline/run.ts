@@ -3,13 +3,14 @@ import { chat, chatStream, OpenRouterError, type ChatResult } from "@/lib/ai/ope
 import { MODELS, YOUTUBE_URL_PROVIDER } from "@/lib/ai/models";
 import { EXTRACT_PROMPT_VERSION, extractPrompt } from "@/lib/ai/prompts/extract";
 import { GATE_PROMPT_VERSION, GateResult, gateJsonSchema, gatePrompt } from "@/lib/ai/prompts/gate";
-import { checkGuards, dayKey, EXTRACTIONS_PER_IP_PER_HOUR, hourKey, spendCaps } from "@/lib/limits/caps";
+import { checkGuards, dayKey, spendCaps } from "@/lib/limits/caps";
 import { postProcess } from "@/lib/recipe/post-process";
 import { ExtractedRecipe, extractedRecipeJsonSchema } from "@/lib/recipe/schema";
+import { SAMPLE_BY_ID } from "@/lib/recipe/samples";
 import { Recipe, Refusal } from "@/lib/recipe/types";
 import { parseVideoUrl } from "@/lib/sources/parse-url";
 import { getYouTubeMeta } from "@/lib/sources/youtube-meta";
-import { kvDel, kvGet, kvIncr, kvIncrFloat, kvSet, kvSetNX, listPush } from "@/lib/store";
+import { kvDel, kvGet, kvIncrFloat, kvSet, kvSetNX, listPush } from "@/lib/store";
 import type { PipelineErrorCode, PipelineEvent, StageId } from "./errors";
 
 /**
@@ -54,17 +55,17 @@ export async function cachedRecipe(id: string): Promise<Recipe | Refusal | null>
   return f.success ? f.data : null;
 }
 
-export async function runPipeline(rawUrl: string, ip: string, emit: Emit): Promise<void> {
+export async function runPipeline(rawUrl: string, emit: Emit): Promise<void> {
   const parsed = parseVideoUrl(rawUrl);
   if (!parsed.ok) return emit({ type: "error", code: "invalid_url" });
   if (parsed.platform === "instagram") return emit({ type: "error", code: "instagram_soon" });
 
   const id = `${parsed.platform}:${parsed.videoId}`;
 
-  // Stage 0: cache. A repeat link costs $0 and is never rate limited.
+  // Stage 0: cache (and bundled samples). A repeat link costs $0.
+  if (SAMPLE_BY_ID.has(id)) return emit({ type: "done", id, cached: true });
   const hit = await cachedRecipe(id);
   if (hit) {
-    await kvIncr("stats:cache_hit");
     if ("refused" in hit) return emit({ type: "error", code: "not_recipe" });
     return emit({ type: "done", id, cached: true });
   }
@@ -96,10 +97,6 @@ export async function runPipeline(rawUrl: string, ip: string, emit: Emit): Promi
   };
 
   try {
-    await kvIncr("stats:cache_miss");
-    const count = await kvIncr(`rl:extract:${ip}:${hourKey()}`, { exSec: 3600 });
-    if (count > EXTRACTIONS_PER_IP_PER_HOUR) throw new Stop("rate_limited");
-
     // Stage 1: free metadata.
     emit({ type: "stage", stage: "find" });
     const m = await getYouTubeMeta(parsed.videoId);
@@ -208,6 +205,7 @@ export async function runPipeline(rawUrl: string, ip: string, emit: Emit): Promi
       ]);
     }
     await listPush("costlog", log);
+    console.log("[cost]", JSON.stringify(log)); // Vercel runtime logs are the cost record
     await kvDel(`lock:${id}`);
   }
 }

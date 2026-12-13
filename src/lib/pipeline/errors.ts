@@ -43,11 +43,6 @@ export const PIPELINE_ERRORS = {
     body: "Recipes already made still work, and so do the samples.",
     actions: ["sample"],
   },
-  rate_limited: {
-    title: "That's a lot of new recipes in an hour.",
-    body: "Give it a little while. Recipes already made still open instantly.",
-    actions: ["sample"],
-  },
   model_failed: {
     title: "Something went wrong on our side.",
     body: "Your link is fine. Trying again usually works.",

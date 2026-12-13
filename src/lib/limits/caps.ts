@@ -4,8 +4,6 @@ import { PRICES, VIDEO_TOKENS_PER_SEC } from "@/lib/ai/models";
 
 export const MAX_DURATION_SEC = 25 * 60;
 export const MAX_COST_PER_RECIPE_USD = 0.15;
-export const EXTRACTIONS_PER_IP_PER_HOUR = 10;
-export const ASKS_PER_IP_PER_HOUR = 30;
 const PROMPT_TOKENS = 3_000; // prompt + description text
 const OUTPUT_TOKENS = 8_000; // generous; measured 2-5k
 
@@ -46,5 +44,3 @@ export function checkGuards(input: {
 
 /** UTC day key; the daily cap resets at 05:30 IST. */
 export const dayKey = (d = new Date()) => d.toISOString().slice(0, 10);
-/** Fixed one-hour window key for rate limits. */
-export const hourKey = (d = new Date()) => d.toISOString().slice(0, 13);
