@@ -50,7 +50,7 @@ Cache hit: $0, 23 ms locally. **Phase 2 spend: $0.074. Total so far: $0.380 of $
 ## Summary (for the write-up)
 - Median cost per new recipe: $____ (Phase 0 indication with the default model: 60 s $0.008, 3 min $0.011, 9 min $0.025, 13 min $0.033)
 - p90: $____
-- Cost per Ask: $____
+- Cost per Ask: about $0.0004 text (about 690 tokens in, 60 out), about $0.0007 with a 1024 px photo (about 1,900 tokens in). Measured on 5 live calls, Phase 4, total $0.0024
 - Total spend during the build: $____ of $20
 - What $20 buys at these rates: ____ recipes
 - 10,000 new recipes a day would cost about $____ per day before caching

@@ -30,3 +30,10 @@ _(Pick the best one at the end. Make it specific: what was asked, what the AI di
 - Built Prep, Cook (StepClip loop, checkpoint with Show me, fixed safety lines, multi-timers that survive refresh, tap-right and swipe, wake lock via useKeepAwake, saved step), FixesSheet, Done, mode toggle effects, one Playwright smoke test.
 - Caught in screenshots: the "Not looking right?" label overflowed its half-width button; prep rows showed amounts without ingredient names. Both fixed.
 - Not verified: clips on real phones (headless can't load YouTube). Ask is a disabled button until Phase 4.
+
+## 14 Dec 2026 (session 4): Phase 4 Fit it + Ask, lean mode (~1.5 h)
+- D-18: dropped Instagram (YouTube only). Instagram links now get "We only support YouTube links for now." with a sample action; spike route removed; build plan renumbered (4 Fit it + Ask, 5 Hard inputs + hardening + polish, 6 Eval, 7 Submission).
+- Fit it was mostly built in Phases 2 and 3 (katori, estimated tag popover, completeness notes, swaps, gas-stove note). Grepped first and only added the missing unit tests for scaling (2 to 5 servings, ranges, vague items).
+- Ask: `/api/ask` streams from gemini-3.5-flash-lite with a slimmed recipe plus previous, current and next step, the checkpoint, the fixed safety line and the mode. Photo check folded in (D-19): client resizes to 1024 px JPEG, model answers with one of three labels, and is told to refuse doneness calls on meat, egg and pressure-cooker steps.
+- AI moment: the first scaling test I wrote expected 7½ katori for 5 cups; the code said 8 and was right (5 cups = 1200 ml = 8 katori). Checking the arithmetic before touching the code saved a wrong "fix".
+- Not verified on a real phone: camera capture (headless used a file upload). The phone-check results in the prompt were left as placeholders, so none were fixed this session.
