@@ -70,6 +70,13 @@ export function CookView({ recipe }: { recipe: Recipe }) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  const mainRef = useRef<HTMLElement>(null);
+  const showMe = () => {
+    setFocus({ sec: step.checkpoint.lookAtSec ?? step.clip?.startSec ?? 0, nonce: Date.now() });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    mainRef.current?.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  };
+
   const timerId = `step-${step.n}`;
   const running = timers.some((t) => t.id === timerId);
   const canClip = recipe.source.hasVideo && step.clip !== null;
@@ -107,6 +114,7 @@ export function CookView({ recipe }: { recipe: Recipe }) {
       </header>
 
       <main
+        ref={mainRef}
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
         onClick={onClick}
         onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
@@ -171,7 +179,7 @@ export function CookView({ recipe }: { recipe: Recipe }) {
             step={step}
             short={mode === "often"}
             canShow={canClip}
-            onShowMe={() => setFocus({ sec: step.checkpoint.lookAtSec ?? step.clip?.startSec ?? 0, nonce: Date.now() })}
+            onShowMe={showMe}
           />
 
           <div className="grid grid-cols-[1.7fr_1fr] gap-2">
