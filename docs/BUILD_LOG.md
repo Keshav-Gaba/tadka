@@ -24,3 +24,9 @@ _(Pick the best one at the end. Make it specific: what was asked, what the AI di
 - Measured: v3 lifted ingredient recall to 100% on all 4 scored videos (v2: 88–96%) and estimated-tag coverage to complete (v2 missed "to taste" items). Clip sync on the 8:53 video is still 38% within 3 s: the main open quality issue.
 - Scope change mid-phase (D-14): Keshav cut Upstash, rate limits and the admin page; in-memory cache plus samples is enough for a demo. Redis code written earlier was removed before shipping.
 - AI moment: the scorer immediately showed the "est-tag 0/n" pattern on every v2 fixture, which was the "to taste came back as on_screen" bug seen by eye in Phase 0. Writing the scorer first turned a vague worry into a number that the v3 fix then moved to 100%.
+
+## 14 Dec 2026 (session 3): Phase 3 Cook it, lean mode
+- Docs: lean-mode rules, D-16 scope cuts, merged phases 4 to 8. D-17: model routing by length (3.8-flash over 180 s, 3.5-flash-lite otherwise) from stored clip-sync scores, no new API spend.
+- Built Prep, Cook (StepClip loop, checkpoint with Show me, fixed safety lines, multi-timers that survive refresh, tap-right and swipe, wake lock via useKeepAwake, saved step), FixesSheet, Done, mode toggle effects, one Playwright smoke test.
+- Caught in screenshots: the "Not looking right?" label overflowed its half-width button; prep rows showed amounts without ingredient names. Both fixed.
+- Not verified: clips on real phones (headless can't load YouTube). Ask is a disabled button until Phase 4.

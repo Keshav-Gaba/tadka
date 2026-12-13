@@ -1,5 +1,5 @@
-import { NextBuild } from "@/components/recipe/next-build";
+import { RecipeGate } from "@/components/cook/recipe-gate";
 
-export default function PrepPage({ params }: PageProps<"/r/[id]/prep">) {
-  return <NextBuild params={params} what="Prep checklist" />;
+export default function Page({ params }: PageProps<"/r/[id]/prep">) {
+  return <RecipeGate params={params} view="prep" />;
 }

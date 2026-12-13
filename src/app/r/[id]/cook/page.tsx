@@ -1,5 +1,5 @@
-import { NextBuild } from "@/components/recipe/next-build";
+import { RecipeGate } from "@/components/cook/recipe-gate";
 
-export default function CookPage({ params }: PageProps<"/r/[id]/cook">) {
-  return <NextBuild params={params} what="Cook mode" />;
+export default function Page({ params }: PageProps<"/r/[id]/cook">) {
+  return <RecipeGate params={params} view="cook" />;
 }
