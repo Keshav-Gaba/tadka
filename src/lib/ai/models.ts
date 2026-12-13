@@ -1,15 +1,21 @@
 /**
- * Model IDs live here and nowhere else. Verified against GET /api/v1/models on 13-14 Dec 2026.
- * Choice measured in Spike 1 (docs/spikes.md, DECISIONS D-11).
+ * Model IDs in one place (D-11). Prices are USD per million tokens, measured from
+ * OpenRouter `usage.cost_details` in Phase 0 (fixtures/spike1), used only for the
+ * pre-call cost guard. Real spend always comes from `usage.cost`.
  */
 export const MODELS = {
-  /** Default extraction: concrete checkpoints at ~$0.025 per 9-min video, ~$0.008 per Short. */
   extract: "google/gemini-3.5-flash-lite",
-  /** Fallbacks, in order, for outages or a failed validation retry. */
-  extractFallbacks: ["google/gemini-3.8-flash", "google/gemini-3.1-flash-lite"],
-  /** Ask and the text gate: text only, cheapest model that was good enough. */
+  extractFallbacks: ["google/gemini-3.8-flash"],
   text: "google/gemini-3.5-flash-lite",
 } as const;
 
-/** Only Google AI Studio accepts YouTube URLs (Vertex needs base64). Slug verified in provider docs. */
 export const YOUTUBE_URL_PROVIDER = "google-ai-studio";
+
+export const PRICES: Record<string, { inPerM: number; outPerM: number }> = {
+  "google/gemini-3.5-flash-lite": { inPerM: 0.3, outPerM: 2.5 },
+  "google/gemini-3.8-flash": { inPerM: 0.75, outPerM: 3.75 },
+  "google/gemini-3.1-flash-lite": { inPerM: 0.25, outPerM: 1.5 },
+};
+
+/** Gemini 3.x measured ~91 video tokens per second (17,290 for 190 s); 100 leaves headroom. */
+export const VIDEO_TOKENS_PER_SEC = 100;
