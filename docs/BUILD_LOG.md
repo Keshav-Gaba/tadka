@@ -6,7 +6,14 @@ Time before the build (research, personas, journeys, prioritisation, MVP scope):
 
 | Date | Phase | What got done | Time | AI moment (saved time / led astray) |
 |---|---|---|---|---|
-| | | | | |
+| 13–14 Dec 2026 | 0 | Repo, private GitHub, Next.js 16.5 + Tailwind 4 + shadcn/ui, design tokens (light/dark), Home with LinkInput, Vercel deploy. Spike 1 (YouTube → Gemini via OpenRouter: 14 runs, 4 models), Spike 2 (Instagram from Vercel: captions 5/5, video 1/5), Spike 3 (clip loop and wake lock on iPhone, 3 rounds). `/api/health`. Docs: spikes, D-10 to D-12, costs | ~5 h (Claude Code, plus Keshav on phone tests and Vercel setup) | **Saved time:** the first phone screenshot caught primary buttons rendering dark text on orange (a class-merge clash between a custom font size and a colour); found and fixed in minutes. **Would have led us astray:** asked for timestamps in seconds, the cheap models wrote 8:08 as 808. Every Short looked perfect; only the 9-minute test video exposed it. Without a long video in the spike, every clip on long recipes would have been wrong. **Human caught it:** the iPhone test showed wake lock "granted" yet the screen dimmed; no automated test could have seen that |
+
+### Phase 0 notes worth keeping
+- **The timestamp story (write-up candidate).** Asked for seconds, `gemini-3.1-flash-lite` wrote 8:08 as the number 808; `gemini-3.8-flash` wrote true seconds. On 60 s Shorts the two readings agree, so the bug was invisible on the easy test case. Fix: ask for `"M:SS"` strings and convert in code (D-11). Lesson: always include one long video in any timestamp test.
+- **Picking the model on the product's core, not on validity.** All models returned valid JSON with the right amounts. The difference was the checkpoints, the core promise. The doc's default model wrote "Spices are roasted and aromatic" even after a stricter prompt; one tier up wrote "Spices darken a shade, crackle, and smell nutty" for +$0.008 per long video (D-11).
+- **Phone reality beats emulators.** Headless Chrome is bot-gated by YouTube; Chrome for iOS refused the wake lock, then granted it and dimmed anyway. Three rounds of Keshav's phone tests drove the `useKeepAwake` design (D-10).
+- **Secrets discipline paid off.** The key first landed in `.env.local` split across two lines (copied from the PDF). A shape check that prints only booleans and length found it without anyone seeing the key; the transcript stays clean.
+- **Vercel snag.** CLI deploys were blocked once Vercel began checking that the commit author (GitHub `Keshav-Gaba`) is allowed to deploy; fixed by linking GitHub to the Vercel account and granting the Vercel GitHub app access to the repo.
 
 ## The AI moment for the write-up
 _(Pick the best one at the end. Make it specific: what was asked, what the AI did, what it cost or saved, and what you changed in how you work because of it.)_
