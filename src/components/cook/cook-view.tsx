@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, MessageCircleQuestion, MonitorSmartphone, Wrench, X } from "lucide-react";
 import { CheckpointCard } from "./cards";
+import { AskSheet } from "./ask-sheet";
 import { FixesSheet } from "./fixes-sheet";
 import { StepClip } from "./step-clip";
 import { TimerButton, TimerTray } from "./timers";
@@ -33,6 +34,7 @@ export function CookView({ recipe }: { recipe: Recipe }) {
   const keepAwake = useKeepAwake(true);
   const { timers, now, start, dismiss } = useTimers(recipe.id);
   const [fixesOpen, setFixesOpen] = useState(false);
+  const [askOpen, setAskOpen] = useState(false);
   const [focus, setFocus] = useState<{ sec: number; nonce: number } | null>(null);
   const [dir, setDir] = useState<"next" | "back">("next");
 
@@ -46,6 +48,7 @@ export function CookView({ recipe }: { recipe: Recipe }) {
     setDir(to > idx ? "next" : "back");
     setFocus(null);
     setFixesOpen(false);
+    setAskOpen(false);
     update({ step: to });
   };
   const next = () => (last ? undefined : go(idx + 1));
@@ -62,7 +65,7 @@ export function CookView({ recipe }: { recipe: Recipe }) {
   // Keyboard: arrows move too.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (fixesOpen) return;
+      if (fixesOpen || askOpen) return;
       if (e.key === "ArrowRight") next();
       if (e.key === "ArrowLeft") back();
     };
@@ -186,7 +189,7 @@ export function CookView({ recipe }: { recipe: Recipe }) {
             <Button variant="secondary" size="lg" className="px-3" onClick={() => setFixesOpen(true)}>
               <Wrench aria-hidden /> Not looking right?
             </Button>
-            <Button variant="secondary" size="lg" className="px-3" disabled title="Ask arrives in the next build">
+            <Button variant="secondary" size="lg" className="px-3" onClick={() => setAskOpen(true)}>
               <MessageCircleQuestion aria-hidden /> Ask
             </Button>
           </div>
@@ -238,6 +241,7 @@ export function CookView({ recipe }: { recipe: Recipe }) {
       </footer>
 
       <FixesSheet open={fixesOpen} onOpenChange={setFixesOpen} step={step} />
+      <AskSheet open={askOpen} onOpenChange={setAskOpen} recipeId={recipe.id} stepN={step.n} mode={mode} />
     </div>
   );
 }
