@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "typecheck": "next typegen && tsc --noEmit",
-    "eval": "echo \"eval runs in Phase 9\" && exit 1"
+    "eval": "echo \"eval runs in Phase 9\" && exit 1",
+    "eval:score": "tsx eval/score.ts"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
@@ -36,6 +37,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^5.1.2"
   }
