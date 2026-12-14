@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CompletenessNote } from "./completeness-note";
 import { IngredientRow } from "./ingredient-row";
-import { ModeHint, ModeToggle } from "./mode-toggle";
+import { GuidanceSection } from "./mode-toggle";
 import { RecipeHeader } from "./recipe-header";
 import { ServingsStepper } from "./servings-stepper";
 import { useProgress } from "@/lib/hooks/use-progress";
@@ -30,6 +29,8 @@ export function RecipeView({ recipe }: { recipe: Recipe }) {
   const scale = servings / recipe.servings.value;
   const groups = groupIngredients(recipe.ingredients);
   const slug = recipeSlug(recipe.id);
+  const step = progress.step ?? 0;
+  const resume = step > 0 && !progress.finishedAt;
 
   return (
     <>
@@ -37,24 +38,25 @@ export function RecipeView({ recipe }: { recipe: Recipe }) {
         <RecipeHeader recipe={recipe} />
 
         {recipe.otherRecipesInVideo.length > 0 && (
-          <p className="flex items-start gap-3 rounded-card border border-border bg-info-bg p-4 text-small text-info">
-            <Info className="mt-0.5 size-5 shrink-0" aria-hidden />
-            <span>
-              This video has {recipe.otherRecipesInVideo.length + 1} recipes. Showing: {recipe.title}. Also in it:{" "}
-              {recipe.otherRecipesInVideo.join(", ")}.
-            </span>
-          </p>
+          <section aria-labelledby="also-heading" className="-mt-4">
+            <h2 id="also-heading" className="text-caption font-semibold uppercase tracking-wide text-muted-foreground">
+              Also in this video
+            </h2>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {recipe.otherRecipesInVideo.map((name) => (
+                <li key={name}>
+                  <Button asChild variant="secondary" size="md" className="h-12">
+                    <Link href={`/new?url=${encodeURIComponent(recipe.source.url)}&dish=${encodeURIComponent(name)}`}>{name}</Link>
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
 
         <CompletenessNote items={recipe.completeness} />
 
-        <section aria-labelledby="mode-heading">
-          <h2 id="mode-heading" className="text-body font-semibold text-foreground">
-            How much help do you want at the stove?
-          </h2>
-          <ModeToggle className="mt-3" />
-          <ModeHint />
-        </section>
+        <GuidanceSection />
 
         <section aria-labelledby="ingredients-heading">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -98,12 +100,13 @@ export function RecipeView({ recipe }: { recipe: Recipe }) {
       </main>
 
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface shadow-sheet">
-        <div className="mx-auto flex w-full max-w-reading gap-2 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:px-6">
-          <Button asChild size="lg" className="flex-[3]">
-            <Link href={`/r/${slug}/prep`}>Start prep</Link>
-          </Button>
-          <Button asChild variant="ghost" size="lg" className="flex-[2]">
-            <Link href={`/r/${slug}/cook`}>Skip to cooking</Link>
+        <div className="mx-auto w-full max-w-reading px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:px-6">
+          <Button asChild size="xl" className="w-full">
+            {resume ? (
+              <Link href={`/r/${slug}/cook`}>Continue · Step {step + 1}</Link>
+            ) : (
+              <Link href={`/r/${slug}/prep`}>Let&rsquo;s cook</Link>
+            )}
           </Button>
         </div>
       </div>

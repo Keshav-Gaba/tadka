@@ -56,11 +56,11 @@ describe("postProcess", () => {
     expect(r.recipe.steps[1].clip).toBeNull(); // 5:00 is past a 2:00 video
     expect(r.recipe.steps[0].ingredientIds).toEqual(["i1"]);
   });
-  it("attaches safety from step text and ingredient names, and adds a completeness note", () => {
+  it("attaches safety from step text and ingredient names; no code-side amounts note (D-22)", () => {
     const r = postProcess(extracted(), source, meta);
     if (!r.ok) throw new Error("refused");
     expect(r.recipe.steps[1].safety).toEqual(["chicken"]);
-    expect(r.recipe.completeness.some((c) => c.kind === "missing_amount")).toBe(true);
+    expect(r.recipe.completeness.some((c) => c.kind === "missing_amount")).toBe(false);
   });
   it("refuses non-recipes", () => {
     const r = postProcess(extracted({ isRecipe: false, refusalReason: "not_food", steps: [], ingredients: [] }), source, meta);

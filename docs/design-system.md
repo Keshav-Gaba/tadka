@@ -77,10 +77,10 @@ All pairs above pass WCAG AA (ratios checked). If you add a pair, check it.
 | `CheckpointCard` | Success-tinted card: "You're on track when…", the cue text, a time-and-heat row ("8 to 12 min · medium"), a "Show me" button that seeks the clip, and an optional `SafetyLine` inside. |
 | `SafetyLine` | Danger-tinted row with a shield icon. Fixed text from the rules table. |
 | `TimerButton` / `TimerTray` | One tap starts the timer. The tray is pinned above the action bar with all running timers (label + remaining). It chimes and vibrates on finish, and the finished timer pulses until dismissed. |
-| `FixesSheet` | Bottom sheet titled "Not looking right?" with 2 or 3 symptom → fix pairs as large tappable rows. "Still stuck? Ask" at the bottom. |
+| `FixesSheet` | Bottom sheet titled "What's going wrong?" (opened by the "Fix a problem" button) with 2 or 3 symptom → fix pairs as large tappable rows. "Still stuck? Ask" at the bottom. |
 | `AskSheet` | Bottom sheet with chips first ("Too salty", "Too thick", "Don't have an ingredient", "Is this done?") and a text box second. Answers are short and stream in. Shows "Answers use this recipe and step" as a quiet note. |
 | `PhotoCheckSheet` (beta) | Camera or file input, an `info` Beta pill, and a result in three states: looks on track / not yet / can't tell. Footer: "This is a guide, not a food-safety check." |
-| `ModeToggle` | Segmented control: "New to this" / "I cook often". |
+| `ModeToggle` | Segmented control under "Your cooking experience": "New to cooking" / "I cook often". After a pick it collapses to "Guidance: LABEL · Change". |
 | `ErrorState` | Icon, plain headline, one sentence of cause, and a primary next action plus a secondary one. Examples in section 5. |
 | `Toast` | Short confirmations only ("Timer set for 8 min"). |
 | Skeletons | For the Recipe screen while a cache lookup runs. |
@@ -91,11 +91,11 @@ All pairs above pass WCAG AA (ratios checked). If you add a pair, check it.
 
 **Processing.** Video thumbnail (when known), the `ProcessingSteps` list, and a cancel link. If it passes 45s: "Long videos take a little longer. Still working."
 
-**Recipe.** `RecipeHeader` → `CompletenessNote` (if any) → `ModeToggle` (first visit) → "Ingredients" with `ServingsStepper` → `IngredientRow` list → "Steps" preview (numbered titles only) → sticky action bar with "Start prep" (primary) and "Skip to cooking" (ghost).
+**Recipe.** `RecipeHeader` → "Also in this video" chips (if any) → `CompletenessNote` ("Before you start", if any) → `ModeToggle` (collapsed once picked) → "Ingredients" with `ServingsStepper` → `IngredientRow` list → "Steps" preview (numbered titles only) → sticky action bar with one full-width "Let's cook" (or "Continue · Step N" with saved progress).
 
 **Prep.** Title, progress "4 of 11 ready", grouped `PrepChecklist`, and a sticky "Start cooking" button (enabled at any time, never blocked).
 
-**Cook.** Full-height layout. A top bar (step "3 of 9", a thin progress bar, exit) → `StepClip` (about 40% of the height) → step text → this step's ingredients (compact chips with amounts) → `CheckpointCard` → a row of two secondary buttons: "Not looking right?" and "Ask" → `TimerTray` → sticky Back / **Next** bar. Tapping the right 25% of the content area also advances, and swiping works. Wake lock is on while this screen is visible, with a small "Screen stays on" indicator. The last step's Next becomes "Finish".
+**Cook.** Full-height layout. A top bar (step "3 of 9", a thin progress bar, exit) → `StepClip` (about 40% of the height) → step text → this step's ingredients (compact chips with amounts) → `CheckpointCard` → a row of two secondary buttons: "Fix a problem" and "Ask" → `TimerTray` → sticky Back / **Next** bar. Tapping the right 25% of the content area also advances, and swiping works. Wake lock is on while this screen is visible, with a small "Screen stays on" indicator. The last step's Next becomes "Finish".
 
 **Done.** Final checkpoint vs the video's final moment, then "How did it turn out?" with three large choices, "Cook another", and "Share this recipe".
 

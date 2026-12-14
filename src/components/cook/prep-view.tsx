@@ -9,7 +9,6 @@ import { recipeSlug } from "@/lib/recipe/slug";
 import type { Recipe } from "@/lib/recipe/types";
 import { cn } from "@/lib/utils";
 import { displayAmount } from "@/lib/recipe/units";
-import { ModeToggle } from "@/components/recipe/mode-toggle";
 
 const GROUPS = [
   { kind: "soak", label: "Soak or rest first" },
@@ -96,12 +95,6 @@ export function PrepView({ recipe }: { recipe: Recipe }) {
           ))
         )}
 
-        <section aria-labelledby="mode-h">
-          <h2 id="mode-h" className="text-body font-semibold text-foreground">
-            How much help at the stove?
-          </h2>
-          <ModeToggle className="mt-3" />
-        </section>
       </main>
 
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface shadow-sheet">

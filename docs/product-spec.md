@@ -63,14 +63,14 @@ S17 ships only if text checkpoints prove accurate on the test set (Phase 9 gate)
 
 1. **Home.** One input and nothing else to choose: "Paste a YouTube link". The platform is detected automatically. Below it, 2 or 3 sample recipes (cached, free) so a first-time visitor and the panel can try it instantly.
 2. **Processing.** Honest, staged progress ("Reading the description", "Watching the video", "Writing checkpoints") instead of a bare spinner. Typically 10 to 40 seconds. Cache hits are instant.
-3. **Recipe (Trust it + Fit it).** Title, source creator with a link, total time as an honest range, difficulty, servings control, and ingredients with amounts in katori and spoons (estimated ones tagged, swaps inline). A completeness note if anything is missing. Primary action: "Start prep".
+3. **Recipe (Trust it + Fit it).** Title, source creator with a link, total time as an honest range, difficulty, servings control, and ingredients with amounts in katori and spoons (estimated ones tagged, swaps inline). A "Before you start" note only for what the cook must act on (recipe not in video, unlisted ingredient, partial steps). A multi-recipe video shows "Also in this video" chips, one per other dish. Guidance ("Your cooking experience": New to cooking / I cook often) collapses to one line once picked. One action: "Let's cook" (or "Continue · Step N").
 4. **Prep (S9).** A tickable checklist grouped by "chop", "measure" and "keep ready". Primary action: "Start cooking".
 5. **Cook (Cook it + Fix it).** One step per screen:
    - Top: the step's clip, looping and muted, with a "show full video" escape.
    - Step text (large), and the ingredients and amounts for this step.
    - Checkpoint card: "You're on track when…", the time range and heat, and a "Show me" button that jumps the clip to the reference moment. A safety line where relevant.
    - Timer button if the step has a duration. A timer tray persists across steps.
-   - "Not looking right?" opens a sheet with the fixes. "Ask" opens a sheet with chips and a text box.
+   - "Fix a problem" opens a sheet ("What's going wrong?") with the fixes. "Ask" opens a sheet with chips and a text box.
    - Back and Next are large and in the thumb zone. Swiping and tapping the right edge also advance. The screen stays awake.
 6. **Done.** "How did it turn out?" (great / okay / not great, stored locally for metrics). Shows the final checkpoint against the video's final frame moment. Offers "Cook another".
 

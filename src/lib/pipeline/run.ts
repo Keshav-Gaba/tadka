@@ -6,6 +6,7 @@ import { GATE_PROMPT_VERSION, GateResult, gateJsonSchema, gatePrompt } from "@/l
 import { checkGuards, dayKey, spendCaps } from "@/lib/limits/caps";
 import { postProcess } from "@/lib/recipe/post-process";
 import { ExtractedRecipe, extractedRecipeJsonSchema } from "@/lib/recipe/schema";
+import { dishSlug } from "@/lib/recipe/slug";
 import { SAMPLE_BY_ID } from "@/lib/recipe/samples";
 import { Recipe, Refusal } from "@/lib/recipe/types";
 import { parseVideoUrl } from "@/lib/sources/parse-url";
@@ -59,12 +60,13 @@ export async function cachedRecipe(id: string): Promise<Recipe | Refusal | null>
   return f.success ? f.data : null;
 }
 
-export async function runPipeline(rawUrl: string, emit: Emit): Promise<void> {
+export async function runPipeline(rawUrl: string, emit: Emit, dishName?: string | null): Promise<void> {
   const parsed = parseVideoUrl(rawUrl);
   if (!parsed.ok) return emit({ type: "error", code: "invalid_url" });
   if (parsed.platform === "instagram") return emit({ type: "error", code: "instagram_unsupported" });
 
-  const id = `${parsed.platform}:${parsed.videoId}`;
+  const dish = dishName ? dishSlug(dishName) : null;
+  const id = `${parsed.platform}:${parsed.videoId}${dish ? `.${dish}` : ""}`;
 
   // Stage 0: cache (and bundled samples). A repeat link costs $0.
   if (SAMPLE_BY_ID.has(id)) return emit({ type: "done", id, cached: true });
@@ -157,7 +159,7 @@ export async function runPipeline(rawUrl: string, emit: Emit): Promise<void> {
 
     // Stage 4: main extraction, streamed so the UI shows real progress.
     emit({ type: "stage", stage: "watch" });
-    const prompt = extractPrompt({ title: meta.title, author: meta.author, description: meta.description, mode: "video" });
+    const prompt = extractPrompt({ title: meta.title, author: meta.author, description: meta.description, mode: "video", dish: dish ? dishName!.slice(0, 80) : null });
     const { result, recipe } = await extractWithRetries(prompt, parsed.canonicalUrl, meta.durationSec, emit, log, addCost, deadline.signal, t0);
 
     // Stage 5: post-processing in code.
@@ -175,6 +177,7 @@ export async function runPipeline(rawUrl: string, emit: Emit): Promise<void> {
         thumbnailUrl: meta.thumbnailUrl,
         vertical: meta.vertical,
         hasVideo: meta.embeddable !== false,
+        dish,
       },
       {
         model: result.model,

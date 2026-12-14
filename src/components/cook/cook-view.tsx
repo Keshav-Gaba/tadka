@@ -187,7 +187,7 @@ export function CookView({ recipe }: { recipe: Recipe }) {
 
           <div className="grid grid-cols-[1.7fr_1fr] gap-2">
             <Button variant="secondary" size="lg" className="px-3" onClick={() => setFixesOpen(true)}>
-              <Wrench aria-hidden /> Not looking right?
+              <Wrench aria-hidden /> Fix a problem
             </Button>
             <Button variant="secondary" size="lg" className="px-3" onClick={() => setAskOpen(true)}>
               <MessageCircleQuestion aria-hidden /> Ask

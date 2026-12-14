@@ -4,10 +4,10 @@ import { Wrench } from "lucide-react";
 import { Sheet } from "./sheet";
 import type { RecipeStep } from "@/lib/recipe/types";
 
-/** "Not looking right?": pre-written symptom and fix pairs from the extraction. No AI call. */
+/** "Fix a problem": pre-written symptom and fix pairs from the extraction. No AI call. */
 export function FixesSheet({ open, onOpenChange, step }: { open: boolean; onOpenChange: (o: boolean) => void; step: RecipeStep }) {
   return (
-    <Sheet open={open} onOpenChange={onOpenChange} title="Not looking right?">
+    <Sheet open={open} onOpenChange={onOpenChange} title="What's going wrong?">
       {step.fixes.length === 0 ? (
         <p className="py-4 text-body text-muted-foreground">
           No common fixes were noted for this step. Check the clip again, and go by the checkpoint above.

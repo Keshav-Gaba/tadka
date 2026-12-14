@@ -12,8 +12,10 @@ import type { PipelineEvent } from "@/lib/pipeline/errors";
 export const maxDuration = 300;
 
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => null)) as { url?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as { url?: unknown; dish?: unknown } | null;
   const url = typeof body?.url === "string" ? body.url.slice(0, 500) : "";
+
+  const dish = typeof body?.dish === "string" ? body.dish.slice(0, 80) : null;
 
   const encoder = new TextEncoder();
   let finish: () => void = () => {};
@@ -52,7 +54,7 @@ export async function POST(req: Request) {
           clearInterval(ping);
         }
       }, 10_000);
-      const run = runPipeline(url, emit).finally(close);
+      const run = runPipeline(url, emit, dish).finally(close);
       after(() => run); // keep the function alive for bookkeeping after the stream has closed
     },
     cancel() {

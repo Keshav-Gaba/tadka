@@ -1,0 +1,1174 @@
+{
+  "meta": {
+    "videoId": "Mfig-pIyh-g",
+    "title": "Classic Cheesecake Recipe | Light and Creamy Cheesecake",
+    "author": "The Cooking Foodie",
+    "authorUrl": "https://www.youtube.com/channel/UCqZ8IpRdoyQ3Qj0ogpUniAA",
+    "description": "Classic cheesecake is probably one of the most popular desserts in the world. Some people like it, some people don't. For some reason many people think it's difficult to make a good cheesecake at home, but this is not true. With this easy recipe will master the best creamy cheesecake of your life. This cheesecake is light, creamy with flat surface. \n\n►Full written recipe: https://thecookingfoodie.com/recipe/classic-cheesecake-recipe-light-and-creamy/\n\n► Equipment I used in this video: https://www.amazon.com/shop/thecookingfoodie\n\n\n►FOLLOW ME:\nInstagram: https://www.instagram.com/thecookingfoodie/ \nFacebook: https://www.facebook.com/thecookingfoodie \nWebsite: https://www.thecookingfoodie.com/\n\nFor the crust:\n250g Digestive biscuits/crackers \n90g Butter, melted \nFor the cheesecake:\n4 cups (900g) Cream cheese\n1 cup (200g) Sugar\n1/4 cup (60ml) Heavy cream \n1-2 teaspoons Vanilla extract\n4 Eggs, large \n1 cup (225g) Sour cream\n1 1/2 tablespoons Cornstarch\nLemon zest \nPinch Salt\nFor topping:\nFresh berries\nStrawberry jam\n\nDirections:\n1. Make the crust: Preheat oven to 325°F (160°C). \n2. In a food processor or Ziploc bag crush cookies into fine crumbs. Add melted butter and pulse until combined. Press into bottom of 9-inch (23cm) springform pan. Bake for 7-8 minutes. Set aside while making the filling.\n3. Reduce oven heat to 300°F (150°C).\n4. Make the filling: In a large bowl beat cream cheese and sugar until smooth. Add eggs, one at the time, beating to combine after each addition. Do not over beat. Add vanilla extract, sour cream, heavy cream, salt and beat until smooth. Add cornstarch and lemon zest, beat until incorporated. Do not over beat.\n5. Bake the cheesecake: Place the pan on a large piece of foil, and fold the foil up the sides of the pan. Pour the filling over the crust, place the pan inside a roasting pan. Fill the roasting pan with enough hot water to go halfway up the sides of the springform pan. Bake for 45-50 minutes or until the edge is set but the center jiggles slightly. Turn off the heat and leave it another hour in the oven. Let cool to room temperature for one hour, then refrigerate for at least 4 hours or overnight.\n6. Decorate the cake with fresh fruits.",
+    "durationSec": 211,
+    "thumbnailUrl": "https://i.ytimg.com/vi/Mfig-pIyh-g/maxresdefault.jpg",
+    "vertical": false,
+    "embeddable": true,
+    "isLive": false,
+    "via": "data_api"
+  },
+  "raw": {
+    "isRecipe": true,
+    "refusalReason": null,
+    "otherRecipesInVideo": null,
+    "title": "Classic Cheesecake",
+    "nativeTitle": null,
+    "cuisine": "American",
+    "difficulty": "medium",
+    "servings": {
+      "value": 10,
+      "provenance": "estimated"
+    },
+    "totalTime": {
+      "minMinutes": 400,
+      "maxMinutes": 460,
+      "provenance": "estimated"
+    },
+    "languageDetected": "en",
+    "sourcesUsed": [
+      "description",
+      "video_frames"
+    ],
+    "ingredients": [
+      {
+        "id": "i1",
+        "name": "digestive biscuits",
+        "qty": 250,
+        "qtyMax": null,
+        "unit": "g",
+        "rawText": "250g",
+        "provenance": "stated_text",
+        "evidenceAt": "0:20",
+        "prepNote": null,
+        "group": "Crust",
+        "swap": null
+      },
+      {
+        "id": "i2",
+        "name": "butter",
+        "qty": 90,
+        "qtyMax": null,
+        "unit": "g",
+        "rawText": "90g",
+        "provenance": "stated_text",
+        "evidenceAt": "0:29",
+        "prepNote": "melted",
+        "group": "Crust",
+        "swap": null
+      },
+      {
+        "id": "i3",
+        "name": "cream cheese",
+        "qty": 900,
+        "qtyMax": null,
+        "unit": "g",
+        "rawText": "4 cups (900g)",
+        "provenance": "stated_text",
+        "evidenceAt": "1:01",
+        "prepNote": "softened at room temperature",
+        "group": "Cheesecake Filling",
+        "swap": null
+      },
+      {
+        "id": "i4",
+        "name": "sugar",
+        "qty": 200,
+        "qtyMax": null,
+        "unit": "g",
+        "rawText": "1 cup (200g)",
+        "provenance": "stated_text",
+        "evidenceAt": "1:04",
+        "prepNote": null,
+        "group": "Cheesecake Filling",
+        "swap": null
+      },
+      {
+        "id": "i5",
+        "name": "eggs",
+        "qty": 4,
+        "qtyMax": null,
+        "unit": "piece",
+        "rawText": "4 Eggs, large",
+        "provenance": "stated_text",
+        "evidenceAt": "1:13",
+        "prepNote": "large, room temperature",
+        "group": "Cheesecake Filling",
+        "swap": null
+      },
+      {
+        "id": "i6",
+        "name": "sour cream",
+        "qty": 225,
+        "qtyMax": null,
+        "unit": "g",
+        "rawText": "1 cup (225g)",
+        "provenance": "stated_text",
+        "evidenceAt": "1:26",
+        "prepNote": null,
+        "group": "Cheesecake Filling",
+        "swap": {
+          "name": "hung curd (thick Greek yogurt)",
+          "note": "Drain fresh curd in a cheesecloth for 3-4 hours until thick like sour cream"
+        }
+      },
+      {
+        "id": "i7",
+        "name": "heavy cream",
+        "qty": 60,
+        "qtyMax": null,
+        "unit": "ml",
+        "rawText": "1/4 cup (60ml)",
+        "provenance": "stated_text",
+        "evidenceAt": "1:29",
+        "prepNote": null,
+        "group": "Cheesecake Filling",
+        "swap": {
+          "name": "Amul fresh cream",
+          "note": "Use standard dairy cream available in cartons"
+        }
+      },
+      {
+        "id": "i8",
+        "name": "vanilla extract",
+        "qty": 1,
+        "qtyMax": 2,
+        "unit": "tsp",
+        "rawText": "1-2 teaspoons",
+        "provenance": "stated_text",
+        "evidenceAt": "1:32",
+        "prepNote": null,
+        "group": "Cheesecake Filling",
+        "swap": null
+      },
+      {
+        "id": "i9",
+        "name": "lemon zest",
+        "qty": null,
+        "qtyMax": null,
+        "unit": null,
+        "rawText": "Lemon zest",
+        "provenance": "vague",
+        "evidenceAt": "1:44",
+        "prepNote": "freshly grated",
+        "group": "Cheesecake Filling",
+        "swap": null
+      },
+      {
+        "id": "i10",
+        "name": "cornstarch",
+        "qty": 1.5,
+        "qtyMax": null,
+        "unit": "tbsp",
+        "rawText": "1 1/2 tablespoons",
+        "provenance": "stated_text",
+        "evidenceAt": "1:52",
+        "prepNote": null,
+        "group": "Cheesecake Filling",
+        "swap": null
+      },
+      {
+        "id": "i11",
+        "name": "salt",
+        "qty": null,
+        "qtyMax": null,
+        "unit": null,
+        "rawText": "pinch",
+        "provenance": "vague",
+        "evidenceAt": "1:55",
+        "prepNote": null,
+        "group": "Cheesecake Filling",
+        "swap": null
+      },
+      {
+        "id": "i12",
+        "name": "cherries or fresh berries",
+        "qty": null,
+        "qtyMax": null,
+        "unit": null,
+        "rawText": "Fresh berries",
+        "provenance": "vague",
+        "evidenceAt": "3:13",
+        "prepNote": null,
+        "group": "Topping",
+        "swap": null
+      },
+      {
+        "id": "i13",
+        "name": "strawberry jam",
+        "qty": null,
+        "qtyMax": null,
+        "unit": null,
+        "rawText": "Strawberry jam",
+        "provenance": "vague",
+        "evidenceAt": "3:15",
+        "prepNote": null,
+        "group": "Topping",
+        "swap": null
+      }
+    ],
+    "prep": [
+      {
+        "id": "p1",
+        "text": "Preheat oven to 325°F (160°C).",
+        "ingredientIds": [],
+        "kind": "ready"
+      },
+      {
+        "id": "p2",
+        "text": "Melt the butter completely.",
+        "ingredientIds": [
+          "i2"
+        ],
+        "kind": "measure"
+      },
+      {
+        "id": "p3",
+        "text": "Grate the zest from 1 lemon, avoiding the bitter white pith.",
+        "ingredientIds": [
+          "i9"
+        ],
+        "kind": "chop"
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Crush biscuits",
+        "text": "Add 250g digestive biscuits to a food processor and pulse until fine crumbs form.",
+        "ingredientIds": [
+          "i1"
+        ],
+        "clip": {
+          "start": "0:19",
+          "end": "0:28"
+        },
+        "heat": null,
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Biscuits are ground uniformly into fine, sand-like crumbs without any whole chunks remaining.",
+          "cueShort": "Finely crushed uniform biscuit crumbs",
+          "senses": [
+            "look"
+          ]
+        },
+        "fixes": [
+          {
+            "symptom": "Large biscuit pieces remain uncrushed",
+            "fix": "Sift out large chunks and process them again, or crush them in a ziplock bag using a rolling pin."
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Combine with butter",
+        "text": "Pour 90g melted butter over the crushed biscuits and pulse until evenly moistened like wet sand.",
+        "ingredientIds": [
+          "i2"
+        ],
+        "clip": {
+          "start": "0:33",
+          "end": "0:42"
+        },
+        "heat": null,
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Crumb mixture is evenly darkened by the butter and holds together when pressed in your palm.",
+          "cueShort": "Uniform moist sandy crumb texture",
+          "senses": [
+            "look",
+            "feel"
+          ]
+        },
+        "fixes": [
+          {
+            "symptom": "Crumbs are dry and do not hold shape",
+            "fix": "Melt and mix in another tablespoon of butter until it clumps gently when squeezed."
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Press and bake crust",
+        "text": "Transfer crumbs into a 9-inch (23cm) springform pan, press firmly flat into the bottom, and bake at 325°F (160°C) for 7 to 8 minutes. Set aside to cool and reduce oven temperature to 300°F (150°C).",
+        "ingredientIds": [],
+        "clip": {
+          "start": "0:43",
+          "end": "1:00"
+        },
+        "heat": null,
+        "timerSec": 450,
+        "timerProvenance": "stated_text",
+        "checkpoint": {
+          "cue": "Crust surface looks lightly toasted, firm, and feels set to the touch.",
+          "cueShort": "Firm, lightly toasted crust layer",
+          "senses": [
+            "look",
+            "smell"
+          ]
+        },
+        "fixes": [
+          {
+            "symptom": "Crust is crumbly or unevenly distributed",
+            "fix": "Use the flat bottom of a drinking glass or measuring cup to firmly compact and level the base before baking."
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "title": "Beat cheese and sugar",
+        "text": "In a large bowl, beat 900g cream cheese and 200g sugar with a hand mixer on low speed until smooth and creamy.",
+        "ingredientIds": [
+          "i3",
+          "i4"
+        ],
+        "clip": {
+          "start": "1:01",
+          "end": "1:11"
+        },
+        "heat": null,
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Mixture is silky smooth, free of lumps, and the sugar grains are dissolved into the cheese.",
+          "cueShort": "Lump-free, smooth cream cheese base",
+          "senses": [
+            "look"
+          ]
+        },
+        "fixes": [
+          {
+            "symptom": "Cream cheese mixture remains lumpy",
+            "fix": "Ensure cream cheese is fully room temperature; scrape down the sides of the bowl and beat at low speed."
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "title": "Incorporate eggs one by one",
+        "text": "Add 4 eggs one at a time, beating on low speed just until combined after each addition without overbeating.",
+        "ingredientIds": [
+          "i5"
+        ],
+        "clip": {
+          "start": "1:12",
+          "end": "1:25"
+        },
+        "heat": null,
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Each egg yolk and white blends completely into a glossy, fluid batter with minimal trapped air bubbles.",
+          "cueShort": "Uniform glossy batter with blended eggs",
+          "senses": [
+            "look"
+          ]
+        },
+        "fixes": [
+          {
+            "symptom": "Batter looks frothy with large bubbles",
+            "fix": "Switch to a silicone spatula and tap the bowl gently on the counter to pop surface air pockets."
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "title": "Add dairy and flavorings",
+        "text": "Add 225g sour cream, 60ml heavy cream, and 1 to 2 tsp vanilla extract, then beat gently until smooth.",
+        "ingredientIds": [
+          "i6",
+          "i7",
+          "i8"
+        ],
+        "clip": {
+          "start": "1:26",
+          "end": "1:42"
+        },
+        "heat": null,
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Batter is smooth, homogenous, and fragrant with vanilla without any streaks.",
+          "cueShort": "Evenly mixed smooth batter base",
+          "senses": [
+            "look",
+            "smell"
+          ]
+        },
+        "fixes": [
+          {
+            "symptom": "Mixture curdles or separates",
+            "fix": "Ensure sour cream and heavy cream were not fridge-cold; continue mixing slowly until smooth."
+          }
+        ]
+      },
+      {
+        "n": 7,
+        "title": "Add zest, starch, and salt",
+        "text": "Add grated lemon zest, 1 1/2 tbsp cornstarch, and a pinch of salt. Beat on low speed just until incorporated.",
+        "ingredientIds": [
+          "i9",
+          "i10",
+          "i11"
+        ],
+        "clip": {
+          "start": "1:43",
+          "end": "2:05"
+        },
+        "heat": null,
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Cornstarch and lemon zest specks are evenly dispersed with no white powder clumps visible.",
+          "cueShort": "Smooth batter with no starch clumps",
+          "senses": [
+            "look"
+          ]
+        },
+        "fixes": [
+          {
+            "symptom": "Starch leaves dry powdery pockets",
+            "fix": "Scrape the bowl edges with a spatula and fold gently until completely absorbed."
+          }
+        ]
+      },
+      {
+        "n": 8,
+        "title": "Prepare water bath",
+        "text": "Wrap the bottom and sides of the springform pan securely with aluminum foil, pour in the filling, and set in the oven with a roasting pan filled halfway with hot water directly beneath.",
+        "ingredientIds": [],
+        "clip": {
+          "start": "2:06",
+          "end": "2:31"
+        },
+        "heat": null,
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Pan is snugly wrapped in foil and batter forms a level, flat surface reaching near the rim.",
+          "cueShort": "Foil-wrapped pan with level batter",
+          "senses": [
+            "look"
+          ]
+        },
+        "fixes": [
+          {
+            "symptom": "Foil tears while wrapping",
+            "fix": "Discard torn foil and use a double layer of wide heavy-duty foil to prevent water seepage."
+          }
+        ]
+      },
+      {
+        "n": 9,
+        "title": "Bake in water bath",
+        "text": "Bake at 300°F (150°C) for 45 to 50 minutes until the edges are set and pale golden but the center still jiggles slightly.",
+        "ingredientIds": [],
+        "clip": {
+          "start": "2:32",
+          "end": "2:37"
+        },
+        "heat": null,
+        "timerSec": 2850,
+        "timerProvenance": "stated_text",
+        "checkpoint": {
+          "cue": "Outer 2-inch border is matte and firm while the center circle gently wobbles like gelatin when the pan is nudged.",
+          "cueShort": "Firm edges with slightly jiggly center",
+          "senses": [
+            "look"
+          ]
+        },
+        "fixes": [
+          {
+            "symptom": "Top begins to brown too quickly",
+            "fix": "Tent a loose sheet of aluminum foil over the top of the cake pan to shield direct heat."
+          },
+          {
+            "symptom": "Entire top surface remains completely liquid after 50 minutes",
+            "fix": "Bake an extra 10 minutes checking every 5 minutes until only the center is wobbly."
+          }
+        ]
+      },
+      {
+        "n": 10,
+        "title": "Cool gradually and chill",
+        "text": "Turn oven off and let cake sit inside the closed oven for 1 hour, cool at room temperature for another hour, then chill in the refrigerator for at least 4 hours or overnight.",
+        "ingredientIds": [],
+        "clip": {
+          "start": "2:38",
+          "end": "2:55"
+        },
+        "heat": "off",
+        "timerSec": 7200,
+        "timerProvenance": "stated_text",
+        "checkpoint": {
+          "cue": "Cheesecake is completely cold, fully set firm to the center, and shows a flat crack-free top surface.",
+          "cueShort": "Chilled, firm, flat crack-free cheesecake",
+          "senses": [
+            "look",
+            "feel"
+          ]
+        },
+        "fixes": [
+          {
+            "symptom": "Condensation collects on the surface during chilling",
+            "fix": "Gently blot moisture droplets with a soft paper towel before slicing."
+          }
+        ]
+      },
+      {
+        "n": 11,
+        "title": "Unmold, slice, and serve",
+        "text": "Release the springform latch, slice into neat wedges, and garnish each slice with fresh cherries or berries and strawberry jam.",
+        "ingredientIds": [
+          "i12",
+          "i13"
+        ],
+        "clip": {
+          "start": "2:56",
+          "end": "3:28"
+        },
+        "heat": null,
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Clean, distinct cheesecake wedge stands upright with a firm crust and glossy berry topping drizzled over it.",
+          "cueShort": "Clean slice garnished with berries",
+          "senses": [
+            "look",
+            "taste"
+          ]
+        },
+        "fixes": [
+          {
+            "symptom": "Cheesecake clings and smears when sliced",
+            "fix": "Dip your knife in hot water and wipe dry between each slice for clean cuts."
+          }
+        ]
+      }
+    ],
+    "completeness": []
+  },
+  "processed": {
+    "ok": true,
+    "recipe": {
+      "id": "youtube:Mfig-pIyh-g",
+      "schemaVersion": 1,
+      "source": {
+        "platform": "youtube",
+        "videoId": "Mfig-pIyh-g",
+        "url": "https://www.youtube.com/watch?v=Mfig-pIyh-g",
+        "title": "Classic Cheesecake Recipe | Light and Creamy Cheesecake",
+        "author": "The Cooking Foodie",
+        "authorUrl": "https://www.youtube.com/channel/UCqZ8IpRdoyQ3Qj0ogpUniAA",
+        "durationSec": 211,
+        "thumbnailUrl": "https://i.ytimg.com/vi/Mfig-pIyh-g/maxresdefault.jpg",
+        "vertical": false,
+        "hasVideo": true
+      },
+      "isRecipe": true,
+      "otherRecipesInVideo": [],
+      "title": "Classic Cheesecake",
+      "nativeTitle": null,
+      "cuisine": "American",
+      "difficulty": "medium",
+      "servings": {
+        "value": 10,
+        "provenance": "estimated"
+      },
+      "totalTime": {
+        "minMinutes": 400,
+        "maxMinutes": 460,
+        "provenance": "estimated"
+      },
+      "languageDetected": "en",
+      "sourcesUsed": [
+        "description",
+        "video_frames"
+      ],
+      "ingredients": [
+        {
+          "id": "i1",
+          "name": "digestive biscuits",
+          "qty": 250,
+          "qtyMax": null,
+          "unit": "g",
+          "rawText": "250g",
+          "provenance": "stated_text",
+          "evidenceSec": 20,
+          "prepNote": null,
+          "group": "Crust",
+          "swap": null
+        },
+        {
+          "id": "i2",
+          "name": "butter",
+          "qty": 90,
+          "qtyMax": null,
+          "unit": "g",
+          "rawText": "90g",
+          "provenance": "stated_text",
+          "evidenceSec": 29,
+          "prepNote": "melted",
+          "group": "Crust",
+          "swap": null
+        },
+        {
+          "id": "i3",
+          "name": "cream cheese",
+          "qty": 900,
+          "qtyMax": null,
+          "unit": "g",
+          "rawText": "4 cups (900g)",
+          "provenance": "stated_text",
+          "evidenceSec": 61,
+          "prepNote": "softened at room temperature",
+          "group": "Cheesecake Filling",
+          "swap": null
+        },
+        {
+          "id": "i4",
+          "name": "sugar",
+          "qty": 200,
+          "qtyMax": null,
+          "unit": "g",
+          "rawText": "1 cup (200g)",
+          "provenance": "stated_text",
+          "evidenceSec": 64,
+          "prepNote": null,
+          "group": "Cheesecake Filling",
+          "swap": null
+        },
+        {
+          "id": "i5",
+          "name": "eggs",
+          "qty": 4,
+          "qtyMax": null,
+          "unit": "piece",
+          "rawText": "4 Eggs, large",
+          "provenance": "stated_text",
+          "evidenceSec": 73,
+          "prepNote": "large, room temperature",
+          "group": "Cheesecake Filling",
+          "swap": null
+        },
+        {
+          "id": "i6",
+          "name": "sour cream",
+          "qty": 225,
+          "qtyMax": null,
+          "unit": "g",
+          "rawText": "1 cup (225g)",
+          "provenance": "stated_text",
+          "evidenceSec": 86,
+          "prepNote": null,
+          "group": "Cheesecake Filling",
+          "swap": {
+            "name": "hung curd (thick Greek yogurt)",
+            "note": "Drain fresh curd in a cheesecloth for 3-4 hours until thick like sour cream"
+          }
+        },
+        {
+          "id": "i7",
+          "name": "heavy cream",
+          "qty": 60,
+          "qtyMax": null,
+          "unit": "ml",
+          "rawText": "1/4 cup (60ml)",
+          "provenance": "stated_text",
+          "evidenceSec": 89,
+          "prepNote": null,
+          "group": "Cheesecake Filling",
+          "swap": {
+            "name": "Amul fresh cream",
+            "note": "Use standard dairy cream available in cartons"
+          }
+        },
+        {
+          "id": "i8",
+          "name": "vanilla extract",
+          "qty": 1,
+          "qtyMax": 2,
+          "unit": "tsp",
+          "rawText": "1-2 teaspoons",
+          "provenance": "stated_text",
+          "evidenceSec": 92,
+          "prepNote": null,
+          "group": "Cheesecake Filling",
+          "swap": null
+        },
+        {
+          "id": "i9",
+          "name": "lemon zest",
+          "qty": null,
+          "qtyMax": null,
+          "unit": null,
+          "rawText": "Lemon zest",
+          "provenance": "vague",
+          "evidenceSec": 104,
+          "prepNote": "freshly grated",
+          "group": "Cheesecake Filling",
+          "swap": null
+        },
+        {
+          "id": "i10",
+          "name": "cornstarch",
+          "qty": 1.5,
+          "qtyMax": null,
+          "unit": "tbsp",
+          "rawText": "1 1/2 tablespoons",
+          "provenance": "stated_text",
+          "evidenceSec": 112,
+          "prepNote": null,
+          "group": "Cheesecake Filling",
+          "swap": null
+        },
+        {
+          "id": "i11",
+          "name": "salt",
+          "qty": null,
+          "qtyMax": null,
+          "unit": null,
+          "rawText": "pinch",
+          "provenance": "vague",
+          "evidenceSec": 115,
+          "prepNote": null,
+          "group": "Cheesecake Filling",
+          "swap": null
+        },
+        {
+          "id": "i12",
+          "name": "cherries or fresh berries",
+          "qty": null,
+          "qtyMax": null,
+          "unit": null,
+          "rawText": "Fresh berries",
+          "provenance": "vague",
+          "evidenceSec": 193,
+          "prepNote": null,
+          "group": "Topping",
+          "swap": null
+        },
+        {
+          "id": "i13",
+          "name": "strawberry jam",
+          "qty": null,
+          "qtyMax": null,
+          "unit": null,
+          "rawText": "Strawberry jam",
+          "provenance": "vague",
+          "evidenceSec": 195,
+          "prepNote": null,
+          "group": "Topping",
+          "swap": null
+        }
+      ],
+      "prep": [
+        {
+          "id": "p1",
+          "text": "Preheat oven to 325°F (160°C).",
+          "ingredientIds": [],
+          "kind": "ready"
+        },
+        {
+          "id": "p2",
+          "text": "Melt the butter completely.",
+          "ingredientIds": [
+            "i2"
+          ],
+          "kind": "measure"
+        },
+        {
+          "id": "p3",
+          "text": "Grate the zest from 1 lemon, avoiding the bitter white pith.",
+          "ingredientIds": [
+            "i9"
+          ],
+          "kind": "chop"
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "title": "Crush biscuits",
+          "text": "Add 250g digestive biscuits to a food processor and pulse until fine crumbs form.",
+          "ingredientIds": [
+            "i1"
+          ],
+          "clip": {
+            "startSec": 17,
+            "endSec": 30
+          },
+          "heat": null,
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "Biscuits are ground uniformly into fine, sand-like crumbs without any whole chunks remaining.",
+            "cueShort": "Finely crushed uniform biscuit crumbs",
+            "senses": [
+              "look"
+            ],
+            "timeRange": null,
+            "lookAtSec": null,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Large biscuit pieces remain uncrushed",
+              "fix": "Sift out large chunks and process them again, or crush them in a ziplock bag using a rolling pin."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 2,
+          "title": "Combine with butter",
+          "text": "Pour 90g melted butter over the crushed biscuits and pulse until evenly moistened like wet sand.",
+          "ingredientIds": [
+            "i2"
+          ],
+          "clip": {
+            "startSec": 31,
+            "endSec": 44
+          },
+          "heat": null,
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "Crumb mixture is evenly darkened by the butter and holds together when pressed in your palm.",
+            "cueShort": "Uniform moist sandy crumb texture",
+            "senses": [
+              "look",
+              "feel"
+            ],
+            "timeRange": null,
+            "lookAtSec": null,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Crumbs are dry and do not hold shape",
+              "fix": "Melt and mix in another tablespoon of butter until it clumps gently when squeezed."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 3,
+          "title": "Press and bake crust",
+          "text": "Transfer crumbs into a 9-inch (23cm) springform pan, press firmly flat into the bottom, and bake at 325°F (160°C) for 7 to 8 minutes. Set aside to cool and reduce oven temperature to 300°F (150°C).",
+          "ingredientIds": [],
+          "clip": {
+            "startSec": 41,
+            "endSec": 62
+          },
+          "heat": null,
+          "timerSec": 450,
+          "timerProvenance": "stated_text",
+          "checkpoint": {
+            "cue": "Crust surface looks lightly toasted, firm, and feels set to the touch.",
+            "cueShort": "Firm, lightly toasted crust layer",
+            "senses": [
+              "look",
+              "smell"
+            ],
+            "timeRange": null,
+            "lookAtSec": null,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Crust is crumbly or unevenly distributed",
+              "fix": "Use the flat bottom of a drinking glass or measuring cup to firmly compact and level the base before baking."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 4,
+          "title": "Beat cheese and sugar",
+          "text": "In a large bowl, beat 900g cream cheese and 200g sugar with a hand mixer on low speed until smooth and creamy.",
+          "ingredientIds": [
+            "i3",
+            "i4"
+          ],
+          "clip": {
+            "startSec": 59,
+            "endSec": 73
+          },
+          "heat": null,
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "Mixture is silky smooth, free of lumps, and the sugar grains are dissolved into the cheese.",
+            "cueShort": "Lump-free, smooth cream cheese base",
+            "senses": [
+              "look"
+            ],
+            "timeRange": null,
+            "lookAtSec": null,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Cream cheese mixture remains lumpy",
+              "fix": "Ensure cream cheese is fully room temperature; scrape down the sides of the bowl and beat at low speed."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 5,
+          "title": "Incorporate eggs one by one",
+          "text": "Add 4 eggs one at a time, beating on low speed just until combined after each addition without overbeating.",
+          "ingredientIds": [
+            "i5"
+          ],
+          "clip": {
+            "startSec": 70,
+            "endSec": 87
+          },
+          "heat": null,
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "Each egg yolk and white blends completely into a glossy, fluid batter with minimal trapped air bubbles.",
+            "cueShort": "Uniform glossy batter with blended eggs",
+            "senses": [
+              "look"
+            ],
+            "timeRange": null,
+            "lookAtSec": null,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Batter looks frothy with large bubbles",
+              "fix": "Switch to a silicone spatula and tap the bowl gently on the counter to pop surface air pockets."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 6,
+          "title": "Add dairy and flavorings",
+          "text": "Add 225g sour cream, 60ml heavy cream, and 1 to 2 tsp vanilla extract, then beat gently until smooth.",
+          "ingredientIds": [
+            "i6",
+            "i7",
+            "i8"
+          ],
+          "clip": {
+            "startSec": 84,
+            "endSec": 104
+          },
+          "heat": null,
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "Batter is smooth, homogenous, and fragrant with vanilla without any streaks.",
+            "cueShort": "Evenly mixed smooth batter base",
+            "senses": [
+              "look",
+              "smell"
+            ],
+            "timeRange": null,
+            "lookAtSec": null,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Mixture curdles or separates",
+              "fix": "Ensure sour cream and heavy cream were not fridge-cold; continue mixing slowly until smooth."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 7,
+          "title": "Add zest, starch, and salt",
+          "text": "Add grated lemon zest, 1 1/2 tbsp cornstarch, and a pinch of salt. Beat on low speed just until incorporated.",
+          "ingredientIds": [
+            "i9",
+            "i10",
+            "i11"
+          ],
+          "clip": {
+            "startSec": 101,
+            "endSec": 127
+          },
+          "heat": null,
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "Cornstarch and lemon zest specks are evenly dispersed with no white powder clumps visible.",
+            "cueShort": "Smooth batter with no starch clumps",
+            "senses": [
+              "look"
+            ],
+            "timeRange": null,
+            "lookAtSec": null,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Starch leaves dry powdery pockets",
+              "fix": "Scrape the bowl edges with a spatula and fold gently until completely absorbed."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 8,
+          "title": "Prepare water bath",
+          "text": "Wrap the bottom and sides of the springform pan securely with aluminum foil, pour in the filling, and set in the oven with a roasting pan filled halfway with hot water directly beneath.",
+          "ingredientIds": [],
+          "clip": {
+            "startSec": 124,
+            "endSec": 153
+          },
+          "heat": null,
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "Pan is snugly wrapped in foil and batter forms a level, flat surface reaching near the rim.",
+            "cueShort": "Foil-wrapped pan with level batter",
+            "senses": [
+              "look"
+            ],
+            "timeRange": null,
+            "lookAtSec": null,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Foil tears while wrapping",
+              "fix": "Discard torn foil and use a double layer of wide heavy-duty foil to prevent water seepage."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 9,
+          "title": "Bake in water bath",
+          "text": "Bake at 300°F (150°C) for 45 to 50 minutes until the edges are set and pale golden but the center still jiggles slightly.",
+          "ingredientIds": [],
+          "clip": {
+            "startSec": 150,
+            "endSec": 159
+          },
+          "heat": null,
+          "timerSec": 2850,
+          "timerProvenance": "stated_text",
+          "checkpoint": {
+            "cue": "Outer 2-inch border is matte and firm while the center circle gently wobbles like gelatin when the pan is nudged.",
+            "cueShort": "Firm edges with slightly jiggly center",
+            "senses": [
+              "look"
+            ],
+            "timeRange": null,
+            "lookAtSec": null,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Top begins to brown too quickly",
+              "fix": "Tent a loose sheet of aluminum foil over the top of the cake pan to shield direct heat."
+            },
+            {
+              "symptom": "Entire top surface remains completely liquid after 50 minutes",
+              "fix": "Bake an extra 10 minutes checking every 5 minutes until only the center is wobbly."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 10,
+          "title": "Cool gradually and chill",
+          "text": "Turn oven off and let cake sit inside the closed oven for 1 hour, cool at room temperature for another hour, then chill in the refrigerator for at least 4 hours or overnight.",
+          "ingredientIds": [],
+          "clip": {
+            "startSec": 156,
+            "endSec": 177
+          },
+          "heat": "off",
+          "timerSec": 7200,
+          "timerProvenance": "stated_text",
+          "checkpoint": {
+            "cue": "Cheesecake is completely cold, fully set firm to the center, and shows a flat crack-free top surface.",
+            "cueShort": "Chilled, firm, flat crack-free cheesecake",
+            "senses": [
+              "look",
+              "feel"
+            ],
+            "timeRange": null,
+            "lookAtSec": null,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Condensation collects on the surface during chilling",
+              "fix": "Gently blot moisture droplets with a soft paper towel before slicing."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 11,
+          "title": "Unmold, slice, and serve",
+          "text": "Release the springform latch, slice into neat wedges, and garnish each slice with fresh cherries or berries and strawberry jam.",
+          "ingredientIds": [
+            "i12",
+            "i13"
+          ],
+          "clip": {
+            "startSec": 174,
+            "endSec": 210
+          },
+          "heat": null,
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "Clean, distinct cheesecake wedge stands upright with a firm crust and glossy berry topping drizzled over it.",
+            "cueShort": "Clean slice garnished with berries",
+            "senses": [
+              "look",
+              "taste"
+            ],
+            "timeRange": null,
+            "lookAtSec": null,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Cheesecake clings and smears when sliced",
+              "fix": "Dip your knife in hot water and wipe dry between each slice for clean cuts."
+            }
+          ],
+          "safety": []
+        }
+      ],
+      "completeness": [
+        {
+          "kind": "missing_amount",
+          "text": "The video didn't give 4 amounts. We've marked our estimates."
+        }
+      ],
+      "meta": {
+        "model": "google/gemini-3.8-flash",
+        "promptVersion": "v3",
+        "costUsd": 0.033364,
+        "tokensIn": 21843,
+        "tokensOut": 4653,
+        "latencyMs": 34025,
+        "createdAt": "2026-12-14T05:23:18.418Z",
+        "pipelinePath": "youtube_video"
+      }
+    }
+  }
+}

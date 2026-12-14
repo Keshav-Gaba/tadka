@@ -76,3 +76,10 @@ Context: Spike 2 read video from 1 of 5 reels on a server; the rest were caption
 - **Cost:** A recipe opened on another device or tab (shared link) must be made again (about 30 s, about $0.03) until a real shared store exists.
 - **Alternatives:** Upstash via the Marketplace (the production answer, same one-file swap in `store.ts`).
 - **Reversible:** Yes.
+
+## D-22: UX simplification after Keshav's review (14 Dec 2026)
+- **Context:** Review of the live app found too many decisions and too much text before the stove.
+- **Decision:** (1) Multi-recipe videos: "Also in this video" chips replace the banner; a tap runs the pipeline with `dish`, and the ID gets a dish suffix (`youtube:ID.paneer-lababdar`, slug `yt-ID.paneer-lababdar`) so cache, sessionStorage and /r/ links stay separate; extract prompt v4 rule 11. (2) Completeness note hides missing_amount and unclear_audio (the per-row "estimated" tag covers them, D-04) and the code-side "didn't give N amounts" item is gone. (3) One experience picker ("Your cooking experience"), collapsed to a line once chosen, removed from Prep. (4) One CTA: "Let's cook", or "Continue · Step N". (5) "Fix a problem" / "What's going wrong?". (6) An unknown /r/ID with a video ID redirects to /new instead of a dead-end state (supersedes the D-21 "not on this device" screen).
+- **Why:** Fewer decisions before the stove; a shared or lost link just works (about 30 s once).
+- **Alternatives:** Keep the banner and the second CTA; rejected as noise.
+- **Reversible:** Yes.

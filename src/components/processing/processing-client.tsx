@@ -36,6 +36,7 @@ export function ProcessingClient() {
   const params = useSearchParams();
   const router = useRouter();
   const url = params.get("url") ?? "";
+  const dish = params.get("dish") ?? "";
   const [stage, setStage] = useState<StageId | null>(null);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [error, setError] = useState<PipelineErrorCode | null>(null);
@@ -66,7 +67,7 @@ export function ProcessingClient() {
         const res = await fetch("/api/recipes", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ url }),
+          body: JSON.stringify({ url, dish: dish || undefined }),
           signal,
         });
         if (!res.body) throw new Error("no body");
@@ -104,18 +105,18 @@ export function ProcessingClient() {
         setError("model_failed");
       }
     },
-    [url, openRecipe],
+    [url, dish, openRecipe],
   );
 
   useEffect(() => {
     // Strict Mode runs effects twice in dev; one link, one request.
-    const key = `${url}#${attempt}`;
+    const key = `${url}|${dish}#${attempt}`;
     if (started.current === key) return;
     started.current = key;
     const ctrl = new AbortController();
     ctrlRef.current = ctrl;
     void run(ctrl.signal);
-  }, [url, attempt, run]);
+  }, [url, dish, attempt, run]);
 
   // iOS suspends or kills a streaming fetch when the screen locks or the user switches apps mid-wait.
   // The server keeps going and caches the result, so on return we ask again: a cache hit or the in-flight run answers.

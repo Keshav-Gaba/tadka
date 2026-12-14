@@ -54,3 +54,5 @@ Cache hit: $0, 23 ms locally. **Phase 2 spend: $0.074. Total so far: $0.380 of $
 - Total spend during the build: $____ of $20
 - What $20 buys at these rates: ____ recipes
 - 10,000 new recipes a day would cost about $____ per day before caching
+
+- D-22 test: 1 extraction (picked dish, video path) $0.0589, 51.8k in / 5.5k out, 35 s.

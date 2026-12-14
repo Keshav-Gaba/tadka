@@ -8,7 +8,7 @@
  * - clip start = when the action begins on screen, never a title card or intro
  * - caption-only mode for Instagram (no video given: no clips, no lookAt)
  */
-export const EXTRACT_PROMPT_VERSION = "v3";
+export const EXTRACT_PROMPT_VERSION = "v4";
 
 export interface ExtractInput {
   title?: string | null;
@@ -17,6 +17,8 @@ export interface ExtractInput {
   /** "video": the model gets the video. "text": caption-only (no clips). */
   mode: "video" | "text";
   sourceLabel?: "description" | "caption";
+  /** A dish the cook picked from a multi-recipe video. */
+  dish?: string | null;
 }
 
 export function extractPrompt(m: ExtractInput) {
@@ -66,7 +68,7 @@ Rules:
 8. swap only when an ingredient is hard to find in India (use Indian brands and staples, for example Amul fresh cream for heavy cream).
 9. prep: what to chop, measure, soak or keep ready before the stove, each linked to its ingredientIds.
 10. completeness: list in plain words anything missing: amounts never given, an ingredient used but not listed, the full recipe being elsewhere ("link in bio", "recipe on my blog"), steps skipped, unclear audio.
-11. Several recipes in one ${video ? "video" : "post"}: extract the first full one and list the others' names in otherRecipesInVideo.
+11. Several recipes in one ${video ? "video" : "post"}: ${m.dish ? `the cook picked "${m.dish.replace(/["\n]/g, " ")}": extract that one, even if it is not the first. If the video does not actually cook it, extract the main recipe instead and add a completeness item of kind recipe_not_in_video saying so.` : "extract the first full one."} Always list the names of the other recipes in otherRecipesInVideo (when a dish was picked, include the first recipe too; never list the one you extracted).
 12. Output English. languageDetected like "en", "hi", "hi-en", "ta".
 13. servings: the number the creator gives (provenance as above), else estimate from the amounts (provenance "estimated").
 14. sourcesUsed: list only sources you actually used${video ? `. You were given the video (audio and frames); list "${label}" only if the ${label} above was useful` : `: "${label}"`}.

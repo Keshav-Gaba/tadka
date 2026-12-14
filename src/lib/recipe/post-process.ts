@@ -24,6 +24,8 @@ export interface SourceInfo {
   thumbnailUrl: string | null;
   vertical: boolean;
   hasVideo: boolean;
+  /** Dish slug when one recipe was picked from a multi-recipe video; part of the recipe ID. */
+  dish?: string | null;
 }
 
 export interface CallMeta {
@@ -74,14 +76,13 @@ export function normaliseProvenance(ing: { qty: number | null; provenance: Recip
   return ing.provenance;
 }
 
-const isTagged = (p: string) => p === "estimated" || p === "vague";
 
 export function postProcess(
   x: ExtractedRecipe,
   source: SourceInfo,
   meta: CallMeta,
 ): { ok: true; recipe: Recipe } | { ok: false; refusal: Refusal } {
-  const id = `${source.platform}:${source.videoId}`;
+  const id = `${source.platform}:${source.videoId}${source.dish ? `.${source.dish}` : ""}`;
   const createdAt = meta.createdAt ?? new Date().toISOString();
   if (!x.isRecipe || x.steps.length === 0 || x.ingredients.length === 0) {
     return {
@@ -161,15 +162,8 @@ export function postProcess(
     ingredientIds: p.ingredientIds.filter((iid) => byId.has(iid)),
   }));
 
-  // Code-side completeness: the model's notes plus a count of tagged amounts if it didn't mention them.
+  // Code-side completeness: the model's notes, plus one note if no step could be matched to a clip. (Missing amounts are shown per row, D-04.)
   const completeness = [...x.completeness];
-  const tagged = ingredients.filter((i) => isTagged(i.provenance)).length;
-  if (tagged > 0 && !completeness.some((c) => c.kind === "missing_amount")) {
-    completeness.push({
-      kind: "missing_amount",
-      text: `The video didn't give ${tagged === 1 ? "1 amount" : `${tagged} amounts`}. We've marked our estimates.`,
-    });
-  }
   if (source.hasVideo && steps.every((s) => s.clip == null)) {
     completeness.push({ kind: "partial_steps", text: "We couldn't match the steps to moments in the video." });
   }
