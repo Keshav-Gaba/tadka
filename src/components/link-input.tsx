@@ -46,6 +46,12 @@ export function LinkInput({
     if (window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus();
   }, []);
 
+  /** Paste only fills the field and checks it; processing starts on "Make recipe" or Enter. */
+  function validate(raw: string) {
+    const parsed = parseVideoUrl(raw);
+    setError(parsed.ok ? null : MESSAGES[parsed.reason]);
+  }
+
   function submit(raw: string) {
     const parsed = parseVideoUrl(raw);
     if (!parsed.ok) {
@@ -61,9 +67,8 @@ export function LinkInput({
     try {
       const text = await navigator.clipboard.readText();
       setValue(text.trim());
-      setError(null);
-      if (parseVideoUrl(text).ok) submit(text);
-      else inputRef.current?.focus();
+      validate(text);
+      inputRef.current?.focus();
     } catch {
       // Permission denied or unsupported: fall back to the keyboard paste.
       inputRef.current?.focus();
@@ -116,11 +121,9 @@ export function LinkInput({
             }}
             onPaste={(e) => {
               const text = e.clipboardData.getData("text");
-              if (parseVideoUrl(text).ok) {
-                e.preventDefault();
-                setValue(text.trim());
-                submit(text);
-              }
+              e.preventDefault();
+              setValue(text.trim());
+              validate(text);
             }}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? errorId : undefined}
@@ -152,7 +155,7 @@ export function LinkInput({
           ) : null}
         </div>
         <Button type="submit" size="lg" loading={busy} className="sm:w-auto">
-          Get the recipe
+          Make recipe
           <ArrowRight aria-hidden />
         </Button>
       </div>
