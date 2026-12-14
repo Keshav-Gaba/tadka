@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { Camera, CircleAlert, SendHorizontal, X } from "lucide-react";
 import { Sheet } from "./sheet";
 import { Button } from "@/components/ui/button";
-import { ASK_LIMIT_PER_RECIPE, askRemaining } from "@/lib/ai/prompts/ask";
+import { ASK_LIMIT_PER_RECIPE, askRemaining, toAskContext } from "@/lib/ai/prompts/ask";
 import { resizeToJpeg } from "@/lib/image-resize";
+import type { Recipe } from "@/lib/recipe/types";
 import { cn } from "@/lib/utils";
 
 const CHIPS = ["Too salty", "Too thick", "Don't have an ingredient", "Is this done?"] as const;
@@ -37,16 +38,17 @@ interface Answer {
 export function AskSheet({
   open,
   onOpenChange,
-  recipeId,
+  recipe,
   stepN,
   mode,
 }: {
   open: boolean;
   onOpenChange: (o: boolean) => void;
-  recipeId: string;
+  recipe: Recipe;
   stepN: number;
   mode: string | null;
 }) {
+  const recipeId = recipe.id;
   const [text, setText] = useState("");
   const [photo, setPhoto] = useState<string | null>(null);
   const [photoError, setPhotoError] = useState<string | null>(null);
@@ -86,7 +88,7 @@ export function AskSheet({
       const res = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ recipeId, stepN, message: q, mode, image: sentPhoto }),
+        body: JSON.stringify({ recipeId, stepN, message: q, context: toAskContext(recipe, stepN), mode, image: sentPhoto }),
         signal: ctl.signal,
       });
       if (!res.ok || !res.body) {

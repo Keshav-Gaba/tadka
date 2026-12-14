@@ -241,7 +241,7 @@ export function CookView({ recipe }: { recipe: Recipe }) {
       </footer>
 
       <FixesSheet open={fixesOpen} onOpenChange={setFixesOpen} step={step} />
-      <AskSheet open={askOpen} onOpenChange={setAskOpen} recipeId={recipe.id} stepN={step.n} mode={mode} />
+      <AskSheet open={askOpen} onOpenChange={setAskOpen} recipe={recipe} stepN={step.n} mode={mode} />
     </div>
   );
 }

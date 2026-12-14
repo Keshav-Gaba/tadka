@@ -1,14 +1,13 @@
 import { z } from "zod";
 import { chatStream, OpenRouterError, type ContentPart } from "@/lib/ai/openrouter";
 import { MODELS } from "@/lib/ai/models";
-import { ASK_MAX_WORDS, ASK_PHOTO_RULES, ASK_PROMPT_VERSION, ASK_SYSTEM, buildAskContext } from "@/lib/ai/prompts/ask";
+import { ASK_MAX_WORDS, ASK_PHOTO_RULES, ASK_PROMPT_VERSION, ASK_SYSTEM, AskContext, askContextText } from "@/lib/ai/prompts/ask";
 import { dayKey, spendCaps } from "@/lib/limits/caps";
-import { getRecipe } from "@/lib/recipe/get";
-import { idFromSlug } from "@/lib/recipe/slug";
 import { kvGet, kvIncrFloat, listPush } from "@/lib/store";
 
 /**
- * POST /api/ask { recipeId, stepN, message, mode?, image? } -> streamed plain text (at most 60 words).
+ * POST /api/ask { recipeId, stepN, message, context, mode?, image? } -> streamed plain text (at most 60 words).
+ * `context` is the slimmed recipe from the client (D-23); the server never needs the store.
  * `image` is a client-resized JPEG data URL (max 1024 px). Photos are never stored or logged.
  */
 export const maxDuration = 60;
@@ -17,23 +16,31 @@ const Body = z.object({
   recipeId: z.string().min(1).max(80),
   stepN: z.number().int().min(1).max(200),
   message: z.string().trim().max(400),
+  context: AskContext,
   mode: z.string().max(20).nullish(),
   image: z.string().max(2_500_000).regex(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/).nullish(),
 });
 
+const safeJson = (t: string): unknown => {
+  try {
+    return JSON.parse(t);
+  } catch {
+    return null;
+  }
+};
 const fail = (status: number, message: string) => Response.json({ error: { message } }, { status });
 
 export async function POST(req: Request) {
-  const parsed = Body.safeParse(await req.json().catch(() => null));
+  const raw = await req.text().catch(() => "");
+  // Photos ride along as base64; the recipe context itself is capped by its Zod limits (about 30 KB).
+  if (raw.length > 2_600_000) return fail(413, "That question was too large. Try without the photo.");
+  const parsed = Body.safeParse(safeJson(raw));
   if (!parsed.success) return fail(400, "That question didn't come through. Try again.");
-  const { recipeId, stepN, message, mode, image } = parsed.data;
+  const { recipeId, stepN, message, context, mode, image } = parsed.data;
   if (!message && !image) return fail(400, "Ask a question or add a photo.");
 
-  const id = recipeId.includes(":") ? recipeId : idFromSlug(recipeId);
-  const recipe = id ? await getRecipe(id) : null;
-  if (!recipe) return fail(404, "We couldn't find this recipe.");
-  const ctx = buildAskContext(recipe, stepN, mode ?? null);
-  if (!ctx) return fail(404, "We couldn't find this step.");
+  if (context.current.n !== stepN) return fail(400, "That question didn't come through. Try again.");
+  const ctxText = askContextText(context, mode ?? null);
 
   const caps = spendCaps();
   const [day, total] = await Promise.all([kvGet<number>(`spend:day:${dayKey()}`), kvGet<number>("spend:total")]);
@@ -42,7 +49,7 @@ export async function POST(req: Request) {
   }
 
   const question = message || "Does this look right for this step?";
-  const user: ContentPart[] = [{ type: "text", text: `${ctx.text}\n\nCook's question: ${question}` }];
+  const user: ContentPart[] = [{ type: "text", text: `${ctxText}\n\nCook's question: ${question}` }];
   if (image) user.push({ type: "image_url", image_url: { url: image } });
   const system = ASK_SYSTEM + (image ? ASK_PHOTO_RULES : "");
 
@@ -86,7 +93,7 @@ export async function POST(req: Request) {
         ]);
         const log = {
           kind: "ask",
-          recipeId: recipe.id,
+          recipeId,
           stepN,
           photo: !!image,
           promptVersion: ASK_PROMPT_VERSION,
