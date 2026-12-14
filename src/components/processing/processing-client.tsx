@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Ban, Clock, CloudOff, Hourglass, Link2Off, Lock, Radio, Wallet } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { ErrorState, type ErrorAction } from "@/components/error-state";
+import { useKeepAwake } from "@/lib/hooks/use-keep-awake";
 import { ProcessingSteps } from "./processing-steps";
 import { PIPELINE_ERRORS, type PipelineErrorCode, type PipelineEvent, type StageId } from "@/lib/pipeline/errors";
 import { createEventParser, StreamParseError } from "@/lib/pipeline/ndjson";
@@ -44,6 +45,7 @@ export function ProcessingClient() {
   const [now, setNow] = useState<number>(0);
   const [attempt, setAttempt] = useState(0);
   const [stageAt, setStageAt] = useState<number>(0);
+  useKeepAwake(!error); // the phone must not auto-lock mid-extraction
   const started = useRef<string | null>(null);
   const ctrlRef = useRef<AbortController | null>(null);
   const finishedRef = useRef(false);

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useKeepAwake } from "@/lib/hooks/use-keep-awake";
 import { useProgress } from "@/lib/hooks/use-progress";
 import { capFirst } from "@/lib/recipe/format";
 import { recipeSlug } from "@/lib/recipe/slug";
@@ -19,6 +20,7 @@ const GROUPS = [
 
 /** Prep checklist: whole row is the tap target; ticked rows dim and strike. Never blocks "Start cooking". */
 export function PrepView({ recipe }: { recipe: Recipe }) {
+  useKeepAwake(true);
   const [progress, update] = useProgress(recipe.id);
   const done = new Set(progress.prepDone ?? []);
   const scale = (progress.servings ?? recipe.servings.value) / recipe.servings.value;
