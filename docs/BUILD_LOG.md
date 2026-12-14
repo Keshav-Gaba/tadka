@@ -53,3 +53,8 @@ Reported 400+ s on the last stage on iPhone. Could not reproduce (35 s local, 29
 
 ## 14 Dec 2026: D-22 UX simplification (about 1 h)
 Six review items done in one pass (see D-22). One real call: tapped Paneer Lababdar on the Kadhai sample; $0.059, 35 s, cached under `youtube:nRPmoioNisI.paneer-lababdar`. Finding: that video only cooks Kadhai Paneer, so the sample's "also in this video" list (Lababdar, Tikka, Butter Masala) was wrong, and the model returned Kadhai silently. Added to prompt rule 11: if the picked dish isn't cooked, extract the main one and flag recipe_not_in_video (not re-run, to save credit).
+
+## 14 Dec 2026: final fix batch (about 40 min)
+- Ask was failing on the phone with "couldn't find this recipe": the same per-instance store problem as D-21. Client now sends the slimmed recipe (D-23); verified one chip locally, about $0.001.
+- Paste no longer starts processing; it fills and validates, and "Make recipe" or Enter starts it. Screen stays awake on Processing and Prep.
+- **AI hallucination caught:** the Kadhai Paneer sample listed Paneer Lababdar, Tikka and Butter Masala under "also in this video". The video only cooks Kadhai Paneer; the model had read the description's "Check out these recipes too" links (separate videos) as dishes in this one. I found it by tapping one chip and getting Kadhai back. Sample now has an empty list; prompt rule 11 already guards the live path.

@@ -83,3 +83,10 @@ Context: Spike 2 read video from 1 of 5 reels on a server; the rest were caption
 - **Why:** Fewer decisions before the stove; a shared or lost link just works (about 30 s once).
 - **Alternatives:** Keep the banner and the second CTA; rejected as noise.
 - **Reversible:** Yes.
+
+## D-23: Ask gets the recipe from the client (14 Dec 2026)
+- **Context:** /api/ask looked the recipe up in per-instance memory (D-13); on Vercel it often missed, so Ask said "We couldn't find this recipe."
+- **Decision:** The client sends a slimmed context (title, servings, ingredients, previous/current/next step, checkpoint, timer, safety lines) with each question. The server validates it with Zod (field caps keep it near 30 KB) and builds the prompt from it. No store read.
+- **Why:** Works on any instance, same fix as D-21, no new service.
+- **Alternatives:** A shared store (Upstash), the production answer.
+- **Reversible:** Yes. Trade-off: a client could send a fake recipe, which only affects its own answer; spend caps still apply.
