@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Ban, Clock, CloudOff, Link2Off, Lock, Radio, Wallet } from "lucide-react";
+import { Ban, Clock, CloudOff, Hourglass, Link2Off, Lock, Radio, Wallet } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { ErrorState, type ErrorAction } from "@/components/error-state";
 import { ProcessingSteps } from "./processing-steps";
@@ -22,8 +22,13 @@ const ICONS: Record<PipelineErrorCode, LucideIcon> = {
   not_recipe: Ban,
   too_long: Clock,
   budget: Wallet,
+  too_slow: Hourglass,
   model_failed: CloudOff,
 };
+
+/** The server ends every run by 150 s; if the connection went quiet (phone slept, proxy cut it), the client gives up at 170 s. */
+const CLIENT_GIVE_UP_MS = 170_000;
+const ALMOST_THERE_MS = 20_000;
 
 export function ProcessingClient() {
   const params = useSearchParams();
@@ -35,7 +40,9 @@ export function ProcessingClient() {
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [now, setNow] = useState<number>(0);
   const [attempt, setAttempt] = useState(0);
+  const [stageAt, setStageAt] = useState<number>(0);
   const started = useRef<string | null>(null);
+  const ctrlRef = useRef<AbortController | null>(null);
 
   const run = useCallback(
     async (signal: AbortSignal) => {
@@ -63,7 +70,10 @@ export function ProcessingClient() {
             buf = buf.slice(nl + 1);
             if (!line) continue;
             const e = JSON.parse(line) as PipelineEvent;
-            if (e.type === "stage") setStage(e.stage);
+            if (e.type === "stage") {
+              setStage(e.stage);
+              setStageAt(Date.now());
+            }
             else if (e.type === "meta") setMeta(e);
             else if (e.type === "done") {
               router.replace(`/r/${recipeSlug(e.id)}`);
@@ -88,12 +98,20 @@ export function ProcessingClient() {
     if (started.current === key) return;
     started.current = key;
     const ctrl = new AbortController();
+    ctrlRef.current = ctrl;
     void run(ctrl.signal);
   }, [url, attempt, run]);
 
   useEffect(() => {
     if (!startedAt || error) return;
-    const t = setInterval(() => setNow(Date.now()), 1000);
+    const t = setInterval(() => {
+      const n = Date.now();
+      setNow(n);
+      if (n - startedAt > CLIENT_GIVE_UP_MS) {
+        ctrlRef.current?.abort();
+        setError("too_slow");
+      }
+    }, 1000);
     return () => clearInterval(t);
   }, [startedAt, error]);
 
@@ -150,7 +168,7 @@ export function ProcessingClient() {
             : "Usually 10 to 40 seconds. You only wait the first time; after that it opens instantly."}
         </p>
       </div>
-      <ProcessingSteps current={stage} />
+      <ProcessingSteps current={stage} almostThere={stage === "check" && now - stageAt > ALMOST_THERE_MS} />
       <div className="flex items-center justify-between text-small text-muted-foreground">
         <span className="tabular-nums">{elapsed >= 10 ? `${elapsed} s` : ""}</span>
         <Link href="/" className="inline-flex min-h-12 items-center px-2 font-medium underline-offset-4 hover:text-foreground hover:underline">

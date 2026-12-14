@@ -61,3 +61,10 @@ Context: Spike 2 read video from 1 of 5 reels on a server; the rest were caption
 → Decision: instead of a separate `/api/photo-check`, AskSheet has a camera button; the photo goes to `/api/ask` with the question. The model compares it with this step's checkpoint and answers "Looks on track", "Not there yet" or "Can't tell from this photo", plus one line. Client resizes to max 1024 px JPEG; photos are not stored. Never says meat, egg or pressure-cooker food is done or safe; points to the safety line. → Why: one route, one sheet, no new surface; the checkpoint is already in context. → Alternatives: separate route (architecture.md section 6), next-week. → Reversible: yes.
 
 <!-- Next: D-20 onwards -->
+
+## D-20: Reasoning off, hard time budget on extraction (P0 stall)
+- **Context:** A new 6-min video sat on the last stage for 400+ s on a phone. Not reproducible: 35 s locally, 29 s live. So an intermittent tail (slow or stuck model call, or a quiet connection), and the old policy could stack up to 4 x 200 s attempts.
+- **Decision:** Every extraction call sends `reasoning.effort = minimal` and `max_tokens = 16000`. Main call aborts at 90 s, then one retry on gemini-3.5-flash-lite; the whole run ends by 150 s with a designed `too_slow` error and Try again. The client gives up at 170 s. Last stage over 20 s reads "Almost there: double-checking amounts". Retries never move the progress list backwards.
+- **Measured (cookie video, 6:00):** 3.8-flash default 35 s, 823 reasoning tokens; `low` 25 s; `minimal` 22.7 s, 0 reasoning tokens, $0.018. Lite `low` 15.9 s. 3.8-flash stays the model for videos over 180 s (D-17); the 60 s target is met without rerouting or widening clip padding.
+- **Alternatives:** Route everything to lite (faster, weaker clip sync on long videos); not needed.
+- **Reversible:** Yes, constants in `src/lib/pipeline/run.ts`.

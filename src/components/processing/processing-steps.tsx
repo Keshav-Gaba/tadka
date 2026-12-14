@@ -3,7 +3,7 @@ import { STAGES, type StageId } from "@/lib/pipeline/errors";
 import { cn } from "@/lib/utils";
 
 /** Vertical list of stages: done / active (soft pulse) / pending. Never a bare spinner. */
-export function ProcessingSteps({ current, finished }: { current: StageId | null; finished?: boolean }) {
+export function ProcessingSteps({ current, finished, almostThere }: { current: StageId | null; finished?: boolean; almostThere?: boolean }) {
   const idx = current ? STAGES.findIndex((s) => s.id === current) : -1;
   return (
     <ol className="flex flex-col" aria-label="Progress">
@@ -33,7 +33,7 @@ export function ProcessingSteps({ current, finished }: { current: StageId | null
                 state === "active" ? "font-semibold text-foreground" : "text-muted-foreground",
               )}
             >
-              {s.label}
+              {almostThere && state === "active" && s.id === "check" ? "Almost there: double-checking amounts" : s.label}
               <span className="sr-only">{state === "done" ? " (done)" : state === "active" ? " (in progress)" : ""}</span>
             </span>
           </li>

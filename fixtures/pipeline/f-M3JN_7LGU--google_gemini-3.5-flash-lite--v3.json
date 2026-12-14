@@ -1,0 +1,1005 @@
+{
+  "meta": {
+    "videoId": "f-M3JN_7LGU",
+    "title": "World's Best CHOCOLATE CHIP COOKIES Recipe: Crunchy Outside, Soft & Chewy Inside",
+    "author": "Honeysuckle",
+    "authorUrl": "https://www.youtube.com/channel/UCwsa-MpLNx4pnsM1PiQwhyQ",
+    "description": "No other cookie or treat beats Chocolate Chip Cookies. They're gooey on the inside but crunchy on the outside, pretty irresistible if you ask me! \n\nHoneysuckle’s Brown Butter Chocolate Chip Cookies Recipe (makes 8):\n\nMelt and carefully brown 8 tbsp high-quality butter, I used Kerrygold brand\nIn a large bowl mix:\n\n1/2 cup white sugar\n1/2 cup dark brown sugar\n1 egg\n1 tsp vanilla\n1/2 tsp salt (kosher)\n1/2 tsp baking soda\n\nThen once it’s a ribbon-like consistency, add:\n1 1/3 cups AP flour\n1 cup large chocolate chips\n\nMix well, scoop into round dough balls on a parchment-lined baking sheet. Sprinkle with finishing salt if desired. Chill 10 minutes if you’d like and bake for 10-12 minutes at 350º F.\n\nCool and serve\n\n00:00 The Perfect Cookie\n00:18 Browning the Butter\n01:38 Wet Ingredients\n03:00 Dry Ingredients\n04:20 Baking Techniques\n04:55 Tasting\n\n\n***For non-Americans who cook in grams (Thank you to chut)\n\nunsalted butter: 114g\nwhite sugar: 100g\nbrown sugar: 110g \nan egg (50g)\n1tsp vanilla\n1/2 tsp salt\n1/2 tsp baking soda\nflour: 160g\nchocolate chips: 175g\n\nalso for the oven: 170-180 degrees Celsius\n\nedit: I made them with those measurements today and they turned out amazing, they're really delicious! I put them at 180degrees celsius for 11 minutes it was enough! \n\nsi des français passent par là: si vous n'avez pas de brown sugar (si quelqu'un sait ou en trouver d'ailleurs???), vous pouvez utiliser de la vergeoise, j'ai pris de la blonde et c'était parfait! pour la baking soda c'est du bicarbonate de soude!\n\n© 2025 Honeysuckle®\nAll Rights Reserved.",
+    "durationSec": 360,
+    "thumbnailUrl": "https://i.ytimg.com/vi/f-M3JN_7LGU/maxresdefault.jpg",
+    "vertical": false,
+    "embeddable": true,
+    "isLive": false,
+    "via": "data_api"
+  },
+  "raw": {
+    "isRecipe": true,
+    "refusalReason": null,
+    "otherRecipesInVideo": null,
+    "title": "Honeysuckle Brown Butter Chocolate Chip Cookies",
+    "nativeTitle": null,
+    "cuisine": "American",
+    "difficulty": "medium",
+    "servings": {
+      "value": 8,
+      "provenance": "stated_text"
+    },
+    "totalTime": {
+      "minMinutes": 25,
+      "maxMinutes": 30,
+      "provenance": "estimated"
+    },
+    "languageDetected": "en",
+    "sourcesUsed": [
+      "description",
+      "caption",
+      "video_audio",
+      "video_frames"
+    ],
+    "ingredients": [
+      {
+        "id": "i1",
+        "name": "unsalted butter",
+        "qty": 8,
+        "qtyMax": null,
+        "unit": "tbsp",
+        "rawText": "8 tbsp",
+        "provenance": "stated_text",
+        "evidenceAt": "0:51",
+        "prepNote": "cubed",
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i2",
+        "name": "white sugar",
+        "qty": 0.5,
+        "qtyMax": null,
+        "unit": "cup",
+        "rawText": "1/2 cup",
+        "provenance": "stated_text",
+        "evidenceAt": "1:51",
+        "prepNote": null,
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i3",
+        "name": "dark brown sugar",
+        "qty": 0.5,
+        "qtyMax": null,
+        "unit": "cup",
+        "rawText": "1/2 cup",
+        "provenance": "stated_text",
+        "evidenceAt": "1:55",
+        "prepNote": null,
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i4",
+        "name": "egg",
+        "qty": 1,
+        "qtyMax": null,
+        "unit": "piece",
+        "rawText": "1",
+        "provenance": "stated_text",
+        "evidenceAt": "2:10",
+        "prepNote": "room temperature",
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i5",
+        "name": "vanilla extract",
+        "qty": 1,
+        "qtyMax": null,
+        "unit": "tsp",
+        "rawText": "1 tsp",
+        "provenance": "stated_text",
+        "evidenceAt": "2:29",
+        "prepNote": null,
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i6",
+        "name": "kosher salt",
+        "qty": 0.5,
+        "qtyMax": null,
+        "unit": "tsp",
+        "rawText": "1/2 tsp",
+        "provenance": "stated_text",
+        "evidenceAt": "2:34",
+        "prepNote": null,
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i7",
+        "name": "baking soda",
+        "qty": 0.5,
+        "qtyMax": null,
+        "unit": "tsp",
+        "rawText": "1/2 tsp",
+        "provenance": "stated_text",
+        "evidenceAt": "2:37",
+        "prepNote": null,
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i8",
+        "name": "all-purpose flour",
+        "qty": 1.33,
+        "qtyMax": null,
+        "unit": "cup",
+        "rawText": "1 1/3 cups",
+        "provenance": "stated_text",
+        "evidenceAt": "3:03",
+        "prepNote": null,
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i9",
+        "name": "chocolate chips",
+        "qty": 1,
+        "qtyMax": null,
+        "unit": "cup",
+        "rawText": "1 cup",
+        "provenance": "stated_text",
+        "evidenceAt": "3:18",
+        "prepNote": "large",
+        "group": null,
+        "swap": null
+      },
+      {
+        "id": "i10",
+        "name": "flaky sea salt",
+        "qty": null,
+        "qtyMax": null,
+        "unit": null,
+        "rawText": "as desired",
+        "provenance": "vague",
+        "evidenceAt": "4:11",
+        "prepNote": "for finishing",
+        "group": null,
+        "swap": null
+      }
+    ],
+    "prep": [
+      {
+        "id": "p1",
+        "text": "Cube the unsalted butter.",
+        "ingredientIds": [
+          "i1"
+        ],
+        "kind": "chop"
+      },
+      {
+        "id": "p2",
+        "text": "Measure out sugars, flour, chocolate chips, and spices.",
+        "ingredientIds": [
+          "i2",
+          "i3",
+          "i5",
+          "i6",
+          "i7",
+          "i8",
+          "i9"
+        ],
+        "kind": "measure"
+      }
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "title": "Brown the butter",
+        "text": "Melt and cook the unsalted butter in a pan over medium-low heat until it turns golden brown and foamy.",
+        "ingredientIds": [
+          "i1"
+        ],
+        "clip": {
+          "start": "0:50",
+          "end": "1:18"
+        },
+        "heat": "medium",
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Butter is golden brown with small bubbles and a nutty aroma.",
+          "cueShort": "Golden brown butter with small bubbles.",
+          "senses": [
+            "look",
+            "smell"
+          ],
+          "timeRange": {
+            "minMinutes": 3,
+            "maxMinutes": 5
+          },
+          "lookAt": "1:16",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Butter burns too quickly",
+            "fix": "Lower the heat immediately and remove pan from burner."
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "title": "Cool brown butter",
+        "text": "Transfer the browned butter to a large mixing bowl and let it cool down for about 5 minutes.",
+        "ingredientIds": [
+          "i1"
+        ],
+        "clip": {
+          "start": "1:28",
+          "end": "1:38"
+        },
+        "heat": "off",
+        "timerSec": 300,
+        "timerProvenance": "spoken",
+        "checkpoint": {
+          "cue": "Butter is warm to the touch but not hot enough to cook the egg.",
+          "cueShort": "Warm melted butter, not hot.",
+          "senses": [
+            "feel"
+          ],
+          "timeRange": {
+            "minMinutes": 5,
+            "maxMinutes": 6
+          },
+          "lookAt": "1:35",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Butter is still boiling hot",
+            "fix": "Wait another 3 minutes before adding sugars."
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "title": "Mix sugars",
+        "text": "Add white sugar and dark brown sugar to the cooled butter and mix well.",
+        "ingredientIds": [
+          "i2",
+          "i3"
+        ],
+        "clip": {
+          "start": "1:50",
+          "end": "2:04"
+        },
+        "heat": "off",
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Sugar and butter are fully combined into a sandy paste.",
+          "cueShort": "Butter and sugars fully combined.",
+          "senses": [
+            "look",
+            "feel"
+          ],
+          "timeRange": null,
+          "lookAt": "2:02",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Sugar clumps remain",
+            "fix": "Press out lumps with the spatula while stirring."
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "title": "Add egg",
+        "text": "Add the room-temperature egg to the bowl and mix until smooth and ribbon-like.",
+        "ingredientIds": [
+          "i4"
+        ],
+        "clip": {
+          "start": "2:08",
+          "end": "2:20"
+        },
+        "heat": "off",
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Mixture flows in a thick, glossy ribbon off the spatula.",
+          "cueShort": "Glossy, ribbon-like batter consistency.",
+          "senses": [
+            "look"
+          ],
+          "timeRange": null,
+          "lookAt": "2:18",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Batter looks curdled",
+            "fix": "Vigorously stir with a spatula until emulsified."
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "title": "Add flavorings and leavening",
+        "text": "Stir in the vanilla extract, kosher salt, and baking soda until fully incorporated.",
+        "ingredientIds": [
+          "i5",
+          "i6",
+          "i7"
+        ],
+        "clip": {
+          "start": "2:33",
+          "end": "2:44"
+        },
+        "heat": "off",
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Salt and baking soda are completely dissolved into the wet mixture.",
+          "cueShort": "Vanilla, salt, and baking soda mixed in.",
+          "senses": [
+            "look"
+          ],
+          "timeRange": null,
+          "lookAt": "2:41",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Baking soda clumps together",
+            "fix": "Spoon it directly into the vanilla extract pool first to dissolve."
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "title": "Add flour and chocolate chips",
+        "text": "Add all-purpose flour and chocolate chips, then fold gently until no white flour remains.",
+        "ingredientIds": [
+          "i8",
+          "i9"
+        ],
+        "clip": {
+          "start": "3:01",
+          "end": "3:30"
+        },
+        "heat": "off",
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Dough is cohesive with chocolate chips evenly distributed and no dry flour visible.",
+          "cueShort": "Cohesive cookie dough, no dry flour.",
+          "senses": [
+            "look"
+          ],
+          "timeRange": null,
+          "lookAt": "3:28",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Dough is too dry and crumbly",
+            "fix": "Mix a bit longer or knead gently with clean hands."
+          }
+        ]
+      },
+      {
+        "n": 7,
+        "title": "Scoop dough balls",
+        "text": "Scoop large portions of dough onto a parchment-lined baking sheet, spacing them about 2 inches apart.",
+        "ingredientIds": [],
+        "clip": {
+          "start": "3:47",
+          "end": "4:03"
+        },
+        "heat": "off",
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Six round dough balls are evenly spaced on the baking sheet.",
+          "cueShort": "Six evenly spaced cookie dough balls.",
+          "senses": [
+            "look"
+          ],
+          "timeRange": null,
+          "lookAt": "4:01",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Cookies merge together while baking",
+            "fix": "Space them further apart on the sheet."
+          }
+        ]
+      },
+      {
+        "n": 8,
+        "title": "Add finishing salt",
+        "text": "Sprinkle a tiny pinch of flaky sea salt on top of each dough ball.",
+        "ingredientIds": [
+          "i10"
+        ],
+        "clip": {
+          "start": "4:11",
+          "end": "4:18"
+        },
+        "heat": "off",
+        "timerSec": null,
+        "timerProvenance": null,
+        "checkpoint": {
+          "cue": "Visible flakes of salt rest on each cookie dough ball.",
+          "cueShort": "Salt sprinkled on dough balls.",
+          "senses": [
+            "look"
+          ],
+          "timeRange": null,
+          "lookAt": "4:16",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Too much salt added",
+            "fix": "Brush off excess salt grains with your finger."
+          }
+        ]
+      },
+      {
+        "n": 9,
+        "title": "Bake cookies",
+        "text": "Bake in a preheated oven at 350 degrees F (175-180 degrees C) for 10 to 12 minutes.",
+        "ingredientIds": [],
+        "clip": {
+          "start": "4:39",
+          "end": "4:46"
+        },
+        "heat": "off",
+        "timerSec": 660,
+        "timerProvenance": "spoken",
+        "checkpoint": {
+          "cue": "Edges are golden and crispy while the centers are soft and set.",
+          "cueShort": "Golden edges and soft centers.",
+          "senses": [
+            "look",
+            "smell"
+          ],
+          "timeRange": {
+            "minMinutes": 10,
+            "maxMinutes": 12
+          },
+          "lookAt": "4:44",
+          "whistles": null
+        },
+        "fixes": [
+          {
+            "symptom": "Cookies are too pale after 12 minutes",
+            "fix": "Bake for 1-2 minutes longer."
+          }
+        ]
+      }
+    ],
+    "completeness": []
+  },
+  "processed": {
+    "ok": true,
+    "recipe": {
+      "id": "youtube:f-M3JN_7LGU",
+      "schemaVersion": 1,
+      "source": {
+        "platform": "youtube",
+        "videoId": "f-M3JN_7LGU",
+        "url": "https://www.youtube.com/watch?v=f-M3JN_7LGU",
+        "title": "World's Best CHOCOLATE CHIP COOKIES Recipe: Crunchy Outside, Soft & Chewy Inside",
+        "author": "Honeysuckle",
+        "authorUrl": "https://www.youtube.com/channel/UCwsa-MpLNx4pnsM1PiQwhyQ",
+        "durationSec": 360,
+        "thumbnailUrl": "https://i.ytimg.com/vi/f-M3JN_7LGU/maxresdefault.jpg",
+        "vertical": false,
+        "hasVideo": true
+      },
+      "isRecipe": true,
+      "otherRecipesInVideo": [],
+      "title": "Honeysuckle Brown Butter Chocolate Chip Cookies",
+      "nativeTitle": null,
+      "cuisine": "American",
+      "difficulty": "medium",
+      "servings": {
+        "value": 8,
+        "provenance": "stated_text"
+      },
+      "totalTime": {
+        "minMinutes": 25,
+        "maxMinutes": 30,
+        "provenance": "estimated"
+      },
+      "languageDetected": "en",
+      "sourcesUsed": [
+        "description",
+        "caption",
+        "video_audio",
+        "video_frames"
+      ],
+      "ingredients": [
+        {
+          "id": "i1",
+          "name": "unsalted butter",
+          "qty": 8,
+          "qtyMax": null,
+          "unit": "tbsp",
+          "rawText": "8 tbsp",
+          "provenance": "stated_text",
+          "evidenceSec": 51,
+          "prepNote": "cubed",
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i2",
+          "name": "white sugar",
+          "qty": 0.5,
+          "qtyMax": null,
+          "unit": "cup",
+          "rawText": "1/2 cup",
+          "provenance": "stated_text",
+          "evidenceSec": 111,
+          "prepNote": null,
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i3",
+          "name": "dark brown sugar",
+          "qty": 0.5,
+          "qtyMax": null,
+          "unit": "cup",
+          "rawText": "1/2 cup",
+          "provenance": "stated_text",
+          "evidenceSec": 115,
+          "prepNote": null,
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i4",
+          "name": "egg",
+          "qty": 1,
+          "qtyMax": null,
+          "unit": "piece",
+          "rawText": "1",
+          "provenance": "stated_text",
+          "evidenceSec": 130,
+          "prepNote": "room temperature",
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i5",
+          "name": "vanilla extract",
+          "qty": 1,
+          "qtyMax": null,
+          "unit": "tsp",
+          "rawText": "1 tsp",
+          "provenance": "stated_text",
+          "evidenceSec": 149,
+          "prepNote": null,
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i6",
+          "name": "kosher salt",
+          "qty": 0.5,
+          "qtyMax": null,
+          "unit": "tsp",
+          "rawText": "1/2 tsp",
+          "provenance": "stated_text",
+          "evidenceSec": 154,
+          "prepNote": null,
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i7",
+          "name": "baking soda",
+          "qty": 0.5,
+          "qtyMax": null,
+          "unit": "tsp",
+          "rawText": "1/2 tsp",
+          "provenance": "stated_text",
+          "evidenceSec": 157,
+          "prepNote": null,
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i8",
+          "name": "all-purpose flour",
+          "qty": 1.33,
+          "qtyMax": null,
+          "unit": "cup",
+          "rawText": "1 1/3 cups",
+          "provenance": "stated_text",
+          "evidenceSec": 183,
+          "prepNote": null,
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i9",
+          "name": "chocolate chips",
+          "qty": 1,
+          "qtyMax": null,
+          "unit": "cup",
+          "rawText": "1 cup",
+          "provenance": "stated_text",
+          "evidenceSec": 198,
+          "prepNote": "large",
+          "group": null,
+          "swap": null
+        },
+        {
+          "id": "i10",
+          "name": "flaky sea salt",
+          "qty": null,
+          "qtyMax": null,
+          "unit": null,
+          "rawText": "as desired",
+          "provenance": "vague",
+          "evidenceSec": 251,
+          "prepNote": "for finishing",
+          "group": null,
+          "swap": null
+        }
+      ],
+      "prep": [
+        {
+          "id": "p1",
+          "text": "Cube the unsalted butter.",
+          "ingredientIds": [
+            "i1"
+          ],
+          "kind": "chop"
+        },
+        {
+          "id": "p2",
+          "text": "Measure out sugars, flour, chocolate chips, and spices.",
+          "ingredientIds": [
+            "i2",
+            "i3",
+            "i5",
+            "i6",
+            "i7",
+            "i8",
+            "i9"
+          ],
+          "kind": "measure"
+        }
+      ],
+      "steps": [
+        {
+          "n": 1,
+          "title": "Brown the butter",
+          "text": "Melt and cook the unsalted butter in a pan over medium-low heat until it turns golden brown and foamy.",
+          "ingredientIds": [
+            "i1"
+          ],
+          "clip": {
+            "startSec": 48,
+            "endSec": 80
+          },
+          "heat": "medium",
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "Butter is golden brown with small bubbles and a nutty aroma.",
+            "cueShort": "Golden brown butter with small bubbles.",
+            "senses": [
+              "look",
+              "smell"
+            ],
+            "timeRange": {
+              "minMinutes": 3,
+              "maxMinutes": 5
+            },
+            "lookAtSec": 76,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Butter burns too quickly",
+              "fix": "Lower the heat immediately and remove pan from burner."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 2,
+          "title": "Cool brown butter",
+          "text": "Transfer the browned butter to a large mixing bowl and let it cool down for about 5 minutes.",
+          "ingredientIds": [
+            "i1"
+          ],
+          "clip": {
+            "startSec": 86,
+            "endSec": 100
+          },
+          "heat": "off",
+          "timerSec": 300,
+          "timerProvenance": "spoken",
+          "checkpoint": {
+            "cue": "Butter is warm to the touch but not hot enough to cook the egg.",
+            "cueShort": "Warm melted butter, not hot.",
+            "senses": [
+              "feel"
+            ],
+            "timeRange": {
+              "minMinutes": 5,
+              "maxMinutes": 6
+            },
+            "lookAtSec": 95,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Butter is still boiling hot",
+              "fix": "Wait another 3 minutes before adding sugars."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 3,
+          "title": "Mix sugars",
+          "text": "Add white sugar and dark brown sugar to the cooled butter and mix well.",
+          "ingredientIds": [
+            "i2",
+            "i3"
+          ],
+          "clip": {
+            "startSec": 108,
+            "endSec": 126
+          },
+          "heat": "off",
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "Sugar and butter are fully combined into a sandy paste.",
+            "cueShort": "Butter and sugars fully combined.",
+            "senses": [
+              "look",
+              "feel"
+            ],
+            "timeRange": null,
+            "lookAtSec": 122,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Sugar clumps remain",
+              "fix": "Press out lumps with the spatula while stirring."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 4,
+          "title": "Add egg",
+          "text": "Add the room-temperature egg to the bowl and mix until smooth and ribbon-like.",
+          "ingredientIds": [
+            "i4"
+          ],
+          "clip": {
+            "startSec": 126,
+            "endSec": 142
+          },
+          "heat": "off",
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "Mixture flows in a thick, glossy ribbon off the spatula.",
+            "cueShort": "Glossy, ribbon-like batter consistency.",
+            "senses": [
+              "look"
+            ],
+            "timeRange": null,
+            "lookAtSec": 138,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Batter looks curdled",
+              "fix": "Vigorously stir with a spatula until emulsified."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 5,
+          "title": "Add flavorings and leavening",
+          "text": "Stir in the vanilla extract, kosher salt, and baking soda until fully incorporated.",
+          "ingredientIds": [
+            "i5",
+            "i6",
+            "i7"
+          ],
+          "clip": {
+            "startSec": 151,
+            "endSec": 166
+          },
+          "heat": "off",
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "Salt and baking soda are completely dissolved into the wet mixture.",
+            "cueShort": "Vanilla, salt, and baking soda mixed in.",
+            "senses": [
+              "look"
+            ],
+            "timeRange": null,
+            "lookAtSec": 161,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Baking soda clumps together",
+              "fix": "Spoon it directly into the vanilla extract pool first to dissolve."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 6,
+          "title": "Add flour and chocolate chips",
+          "text": "Add all-purpose flour and chocolate chips, then fold gently until no white flour remains.",
+          "ingredientIds": [
+            "i8",
+            "i9"
+          ],
+          "clip": {
+            "startSec": 179,
+            "endSec": 212
+          },
+          "heat": "off",
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "Dough is cohesive with chocolate chips evenly distributed and no dry flour visible.",
+            "cueShort": "Cohesive cookie dough, no dry flour.",
+            "senses": [
+              "look"
+            ],
+            "timeRange": null,
+            "lookAtSec": 208,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Dough is too dry and crumbly",
+              "fix": "Mix a bit longer or knead gently with clean hands."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 7,
+          "title": "Scoop dough balls",
+          "text": "Scoop large portions of dough onto a parchment-lined baking sheet, spacing them about 2 inches apart.",
+          "ingredientIds": [],
+          "clip": {
+            "startSec": 225,
+            "endSec": 245
+          },
+          "heat": "off",
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "Six round dough balls are evenly spaced on the baking sheet.",
+            "cueShort": "Six evenly spaced cookie dough balls.",
+            "senses": [
+              "look"
+            ],
+            "timeRange": null,
+            "lookAtSec": 241,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Cookies merge together while baking",
+              "fix": "Space them further apart on the sheet."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 8,
+          "title": "Add finishing salt",
+          "text": "Sprinkle a tiny pinch of flaky sea salt on top of each dough ball.",
+          "ingredientIds": [
+            "i10"
+          ],
+          "clip": {
+            "startSec": 249,
+            "endSec": 260
+          },
+          "heat": "off",
+          "timerSec": null,
+          "timerProvenance": null,
+          "checkpoint": {
+            "cue": "Visible flakes of salt rest on each cookie dough ball.",
+            "cueShort": "Salt sprinkled on dough balls.",
+            "senses": [
+              "look"
+            ],
+            "timeRange": null,
+            "lookAtSec": 256,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Too much salt added",
+              "fix": "Brush off excess salt grains with your finger."
+            }
+          ],
+          "safety": []
+        },
+        {
+          "n": 9,
+          "title": "Bake cookies",
+          "text": "Bake in a preheated oven at 350 degrees F (175-180 degrees C) for 10 to 12 minutes.",
+          "ingredientIds": [],
+          "clip": {
+            "startSec": 277,
+            "endSec": 288
+          },
+          "heat": "off",
+          "timerSec": 660,
+          "timerProvenance": "spoken",
+          "checkpoint": {
+            "cue": "Edges are golden and crispy while the centers are soft and set.",
+            "cueShort": "Golden edges and soft centers.",
+            "senses": [
+              "look",
+              "smell"
+            ],
+            "timeRange": {
+              "minMinutes": 10,
+              "maxMinutes": 12
+            },
+            "lookAtSec": 284,
+            "whistles": null
+          },
+          "fixes": [
+            {
+              "symptom": "Cookies are too pale after 12 minutes",
+              "fix": "Bake for 1-2 minutes longer."
+            }
+          ],
+          "safety": []
+        }
+      ],
+      "completeness": [
+        {
+          "kind": "missing_amount",
+          "text": "The video didn't give 1 amount. We've marked our estimates."
+        }
+      ],
+      "meta": {
+        "model": "google/gemini-3.5-flash-lite",
+        "promptVersion": "v3",
+        "costUsd": 0.0200814,
+        "tokensIn": 35163,
+        "tokensOut": 3813,
+        "latencyMs": 16823,
+        "createdAt": "2026-12-14T04:44:34.757Z",
+        "pipelinePath": "youtube_video"
+      }
+    }
+  }
+}

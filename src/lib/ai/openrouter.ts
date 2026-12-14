@@ -19,6 +19,7 @@ export interface ChatRequest {
   provider?: { only?: string[]; order?: string[]; allow_fallbacks?: boolean };
   temperature?: number;
   max_tokens?: number;
+  reasoning?: { effort?: "minimal" | "low" | "medium" | "high"; max_tokens?: number; enabled?: boolean; exclude?: boolean };
   stream?: boolean;
 }
 
@@ -28,6 +29,9 @@ export interface ChatResult {
   provider: string | null;
   usage: { tokensIn: number; tokensOut: number; costUsd: number; raw: unknown };
   latencyMs: number;
+  /** Streaming only: ms until the first content token (or null). */
+  ttftMs?: number | null;
+  reasoningTokens?: number;
   raw: unknown;
 }
 
@@ -87,7 +91,7 @@ interface StreamChunk {
   provider?: string;
   error?: { message?: string; code?: number };
   choices?: Array<{ delta?: { content?: string }; finish_reason?: string | null }>;
-  usage?: { prompt_tokens?: number; completion_tokens?: number; cost?: number };
+  usage?: { prompt_tokens?: number; completion_tokens?: number; cost?: number; completion_tokens_details?: { reasoning_tokens?: number } };
 }
 
 /**
@@ -97,7 +101,7 @@ interface StreamChunk {
  */
 export async function chatStream(
   req: ChatRequest,
-  opts: { timeoutMs?: number; onDelta?: (textSoFar: string) => void; firstTokenTimeoutMs?: number } = {},
+  opts: { timeoutMs?: number; onDelta?: (textSoFar: string) => void; signal?: AbortSignal } = {},
 ): Promise<ChatResult> {
   const key = process.env.OPENROUTER_API_KEY;
   if (!key) throw new OpenRouterError(500, "OPENROUTER_API_KEY is not set");
@@ -106,7 +110,7 @@ export async function chatStream(
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "X-Title": "Tadka" },
     body: JSON.stringify({ ...req, stream: true }),
-    signal: AbortSignal.timeout(opts.timeoutMs ?? 240_000),
+    signal: opts.signal ? AbortSignal.any([opts.signal, AbortSignal.timeout(opts.timeoutMs ?? 240_000)]) : AbortSignal.timeout(opts.timeoutMs ?? 240_000),
   });
   if (!res.ok || !res.body) {
     const body = (await res.json().catch(() => null)) as OpenRouterBody | null;
@@ -120,6 +124,7 @@ export async function chatStream(
   let last: StreamChunk = {};
   let usage: StreamChunk["usage"];
   let genId: string | undefined;
+  let ttftMs: number | null = null;
   for (;;) {
     const { value, done } = await reader.read();
     if (done) break;
@@ -142,6 +147,7 @@ export async function chatStream(
       last = { ...last, model: chunk.model ?? last.model, provider: chunk.provider ?? last.provider };
       const delta = chunk.choices?.[0]?.delta?.content;
       if (delta) {
+        ttftMs ??= Date.now() - t0;
         text += delta;
         opts.onDelta?.(text);
       }
@@ -162,6 +168,8 @@ export async function chatStream(
       raw: usage ?? null,
     },
     latencyMs,
+    ttftMs,
+    reasoningTokens: usage?.completion_tokens_details?.reasoning_tokens ?? 0,
     raw: null,
   };
 }

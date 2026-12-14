@@ -38,6 +38,11 @@ export const PIPELINE_ERRORS = {
     body: "Recipes already made still work, and so do the samples.",
     actions: ["sample"],
   },
+  too_slow: {
+    title: "This one is taking too long.",
+    body: "Try again or try a shorter video.",
+    actions: ["retry", "try_shorter"],
+  },
   model_failed: {
     title: "Something went wrong on our side.",
     body: "Your link is fine. Trying again usually works.",

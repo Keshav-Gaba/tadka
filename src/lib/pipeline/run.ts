@@ -19,7 +19,11 @@ import type { PipelineErrorCode, PipelineEvent, StageId } from "./errors";
  */
 
 export const recipeKey = (id: string) => `recipe:${id}`;
-const MAIN_TIMEOUT_MS = 200_000;
+/** P0 time budget: main call aborts at 90 s and retries once on lite; the whole run ends by 150 s. */
+const MAIN_TIMEOUT_MS = Number(process.env.TADKA_MAIN_TIMEOUT_MS) || 90_000; // env overrides exist to test the abort path
+const TOTAL_BUDGET_MS = Number(process.env.TADKA_TOTAL_BUDGET_MS) || 150_000;
+const MAX_OUTPUT_TOKENS = 16_000;
+const FALLBACK_MODEL = "google/gemini-3.5-flash-lite";
 
 export interface CostLogEntry {
   id: string;
@@ -75,6 +79,8 @@ export async function runPipeline(rawUrl: string, emit: Emit): Promise<void> {
   if (!gotLock) return waitForOther(id, emit);
 
   const t0 = Date.now();
+  const deadline = new AbortController();
+  const deadlineTimer = setTimeout(() => deadline.abort(), TOTAL_BUDGET_MS);
   const log: CostLogEntry = {
     id,
     at: new Date().toISOString(),
@@ -152,7 +158,7 @@ export async function runPipeline(rawUrl: string, emit: Emit): Promise<void> {
     // Stage 4: main extraction, streamed so the UI shows real progress.
     emit({ type: "stage", stage: "watch" });
     const prompt = extractPrompt({ title: meta.title, author: meta.author, description: meta.description, mode: "video" });
-    const { result, recipe } = await extractWithRetries(prompt, parsed.canonicalUrl, meta.durationSec, emit, log, addCost);
+    const { result, recipe } = await extractWithRetries(prompt, parsed.canonicalUrl, meta.durationSec, emit, log, addCost, deadline.signal, t0);
 
     // Stage 5: post-processing in code.
     emit({ type: "stage", stage: "check" });
@@ -192,11 +198,12 @@ export async function runPipeline(rawUrl: string, emit: Emit): Promise<void> {
     log.outcome = "recipe";
     emit({ type: "done", id, cached: false });
   } catch (e) {
-    const code: PipelineErrorCode = e instanceof Stop ? e.code : "model_failed";
+    const code: PipelineErrorCode = e instanceof Stop ? e.code : deadline.signal.aborted || Date.now() - t0 > TOTAL_BUDGET_MS - 5_000 ? "too_slow" : "model_failed";
     if (!(e instanceof Stop)) console.error("[pipeline] failed", id, (e as Error).message);
     log.errorCode = code;
     emit({ type: "error", code, detail: e instanceof Stop ? e.detail : undefined });
   } finally {
+    clearTimeout(deadlineTimer);
     log.latencyMs = Date.now() - t0;
     if (log.costUsd > 0) {
       await Promise.all([
@@ -226,15 +233,21 @@ async function extractWithRetries(
   emit: Emit,
   log: CostLogEntry,
   addCost: (r: ChatResult) => void,
+  deadline: AbortSignal,
+  t0: number,
 ): Promise<{ result: ChatResult; recipe: ExtractedRecipe }> {
+  // At most two attempts: the routed model (90 s), then lite with whatever is left of the 150 s.
   const primary = extractModelFor(durationSec);
-  const plan = [primary, primary, ...MODELS.extractFallbacks.filter((m) => m !== primary)];
+  const plan = [primary, FALLBACK_MODEL];
   let lastError = "";
   let repairNote = "";
-  for (const model of plan) {
+  const sent = new Set<StageId>(); // across attempts, so a retry never moves the progress list backwards
+  for (const [n, model] of plan.entries()) {
+    if (deadline.aborted) break;
     log.attempts++;
     log.model = model;
-    const sent = new Set<StageId>();
+    const attemptStart = Date.now();
+    const timeoutMs = n === 0 ? MAIN_TIMEOUT_MS : Math.max(20_000, TOTAL_BUDGET_MS - (attemptStart - t0));
     const onDelta = (t: string) => {
       if (!sent.has("ingredients") && t.includes('"ingredients"')) {
         sent.add("ingredients");
@@ -251,6 +264,8 @@ async function extractWithRetries(
           model,
           provider: { only: [YOUTUBE_URL_PROVIDER], allow_fallbacks: false },
           temperature: 0.2,
+          max_tokens: MAX_OUTPUT_TOKENS,
+          reasoning: { effort: "minimal" }, // 3.8-flash reasons at length by default (P0: 400+ s stall)
           response_format: {
             type: "json_schema",
             json_schema: { name: "recipe", strict: true, schema: extractedRecipeJsonSchema() },
@@ -265,9 +280,10 @@ async function extractWithRetries(
             },
           ],
         },
-        { timeoutMs: MAIN_TIMEOUT_MS, onDelta },
+        { timeoutMs, onDelta, signal: deadline },
       );
       addCost(result);
+      console.log("[extract]", JSON.stringify({ model: result.model, provider: result.provider, attempt: log.attempts, ttftS: (result.ttftMs ?? 0) / 1000, totalS: result.latencyMs / 1000, tokensIn: result.usage.tokensIn, tokensOut: result.usage.tokensOut, reasoningTokens: result.reasoningTokens }));
       let json: unknown;
       try {
         json = JSON.parse(result.text);
@@ -288,10 +304,10 @@ async function extractWithRetries(
       return { result, recipe: v.data };
     } catch (err) {
       const e = err as OpenRouterError;
-      lastError = `${e.status ?? ""} ${e.message}`;
+      lastError = `${e.status ?? ""} ${e.name} ${e.message}`;
+      console.warn("[extract] attempt failed", JSON.stringify({ model, attempt: log.attempts, afterS: (Date.now() - attemptStart) / 1000, error: lastError }));
       const retryable = !e.status || e.status === 408 || e.status === 429 || e.status >= 500 || e.name === "TimeoutError";
       if (!retryable) break;
-      await new Promise((r) => setTimeout(r, 1500));
     }
   }
   throw new Error(`extraction failed after ${log.attempts} attempts: ${lastError}`);
