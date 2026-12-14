@@ -1,170 +1,180 @@
-# Tadka: product thinking
+# Tadka: Product Rationale
 
-This document explains how I went from the case brief to the product I built: who it's for, what problem it solves, and why I built these features and not others. The one-page write-up is in [WRITEUP.md](WRITEUP.md).
+From problem to MVP: problem framing, target users, prioritisation, solution design and scope. The one-page write-up is in [WRITEUP.md](WRITEUP.md).
 
-## 1. Problem and objective
+---
 
-Recipe videos are made to be watched, not cooked from. A 60-second reel is great for deciding what to cook. It is a poor guide once you're at the stove with masala on your hands. Turning a video into a written recipe is already solved by many apps. The harder moment comes mid-cook: *"Is this right? And what do I do if it isn't?"*
+## 1. Problem framing
 
-**Objective:** help home cooks get from a recipe video to a dish that turns out right the first time.
+**Why cooking from a recipe video is painful:** one format is asked to do two jobs. Recipe videos are optimised to be discovered and watched. Cooking needs a slow, complete reference that can be followed with wet hands.
+
+| Built for watching | Needed at the stove |
+|---|---|
+| 60 seconds, fast cuts, music | One step at a time, at the cook's pace |
+| Amounts said once, or never | Every amount, in units the cook owns |
+| 12 minutes of browning cut to 3 seconds | Real timings and a visible sign of "done" |
+| The creator's kitchen, oven and servings | The cook's kitchen, stove and family size |
+| Comments, if something goes wrong | Help in the moment, while the pan is hot |
+
+**Core insight.** Converting a video into a written recipe is a solved, crowded problem. The unsolved moment is mid-cook: *"Is this right, and what do I do if it isn't?"* Real timings, doneness cues and missing amounts are not in the video to be extracted. They have to be inferred and delivered at the stove.
+
+## 2. Objective and success metrics
 
 | | |
 |---|---|
-| **Success metric** | The share of cooks who reach the last step of a recipe they started. Counting recipes extracted only measures saving. Finishing measures cooking |
-| **Guardrails** | Never invent an amount. Never tell someone that meat, egg or pressure-cooker food is done or safe. Keep the AI cost under 5 US cents per recipe |
-| **Constraints** | A link goes in and a recipe someone can follow comes out. It has to work on real videos I haven't seen before, on a $20 AI budget |
+| **Objective** | Get home cooks from a recipe video to a dish that turns out right the first time |
+| **North-star metric** | Share of started recipes that reach the final step. Extraction volume measures saving; completion measures cooking |
+| **Guardrails** | No invented amounts. No "done" or "safe" verdict on meat, egg or pressure-cooker food. AI cost under US$0.05 per recipe |
+| **Constraints** | Link in, followable recipe out. Must work on unseen videos within a $20 AI budget |
 
-## 2. How I researched it
+## 3. Research approach
 
-- **Desk research.** I read cooking forums, Reddit threads (through mirrors), first-person articles, and surveys from Meta and Cookpad.
-- **User interviews.** I spoke with home cooks who regularly cook from videos.
-- **Competitor review.** I looked at 9 apps: ReciMe, Honeydew, Pestle, Snagbite, Sous, Cheftory, SideChef, YouTube Ask and ChefPerfect.
+| Method | Coverage |
+|---|---|
+| Desk research | Cooking forums, Reddit threads (via mirrors), Blind, first-person articles; Meta and Cookpad surveys |
+| User interviews | 9 home cooks who cook regularly from YouTube and Instagram |
+| Competitive review | 9 products: ReciMe, Honeydew, Pestle, Snagbite, Sous, Cheftory, SideChef, YouTube Ask, ChefPerfect |
 
-Four findings from the interviews shaped the product:
-1. People forget details between watching a video and cooking.
-2. They can't find the right moment when they rewind.
-3. Nothing tells them mid-cook whether they're on track.
-4. They translate international recipes to an Indian kitchen in their heads.
+**Key findings from 9 interviews** (mapped to the problem themes in section 6)
+1. Details are forgotten between watching the video and reaching the stove (themes 3 and 4).
+2. Rewinding rarely finds the moment that's needed (theme 4).
+3. Nothing signals mid-cook whether the dish is on track (theme 5).
+4. International recipes are translated to an Indian kitchen mentally, with no support (theme 3).
 
-## 3. Who I'm building for
+## 4. Target users
 
-I found six types of people who cook from videos:
-- **Students and first-jobbers** learning to survive on home food
-- **Family cooks** who run a household's daily meals
-- **Reel savers**, who save hundreds of food reels and cook few. This is a habit that runs across all six types
-- **Weekend hobbyists**
-- **People away from home** recreating family dishes
-- **Fitness-focused cooks**
+**Segments identified (6):** students and first-jobbers; family cooks; weekend hobbyists; people away from home recreating family food; fitness-focused cooks; and "reel savers", a behaviour that cuts across all segments.
 
-**I chose the family cook.** They cook from video the most:
-- 66% of Indian working professionals cook their everyday meals themselves.
-- 85% of Indian women watch Reels daily.
+**Target segment: the family cook**, who runs a household's daily meals.
+- **Highest video reliance.** 66% of Indian working professionals cook their own everyday meals (Cookpad); 85% of Indian women use Reels daily (Meta, 2026).
+- **Highest cost of failure.** They cook for others.
+- **Strategic fit.** The household is where a health and nutrition layer matters most.
 
-They also cook for others, so a failed dish costs them the most. And the household is where a future health and nutrition layer would matter.
-
-Within family cooks, I focused on the two who depend on video recipes:
+**Primary personas:** the two family cooks who depend on video recipes.
 
 | | **New household cook** | **Inspired home cook** |
 |---|---|---|
-| **Who** | 24 to 32. Newly married, just moved to a metro, a new parent, or the hired cook left. Works full time | 35 to 50, living in a metro. Has cooked for the family for 10 or more years. Has 300+ food reels saved |
-| **Kitchen** | Gas stove, pressure cooker, no oven | Gas stove, often an OTG, no oven |
-| **Goal** | Make tonight's dish work, especially in front of family | Impress guests with something new, without risk |
-| **Needs** | One version to trust, real amounts, a sign at each step that things are on track, someone to ask | A recipe translated to her kitchen (units, servings, swaps, stove instead of oven) and cues for a cuisine she doesn't know |
-| **Struggles with** | Judging doneness, "andaaz" amounts, finding a step again, the screen going to sleep | Recipes hidden behind "comment for recipe", cups and ounces for 2 people, ingredients she can't buy, instincts that don't apply |
-| **Today she** | Calls her mother, Googles, or orders in | Takes screenshots, keeps notes, compares tabs, does the maths in her head |
+| **Profile** | 24 to 32. Newly married, newly moved to a metro, a new parent, or the hired cook left. Works full time | 35 to 50, metro. 10+ years cooking for the family. 300+ food reels saved |
+| **Kitchen** | Gas stove, pressure cooker, no oven | Gas stove, often an OTG |
+| **Job to be done** | Make tonight's dish work, often in front of family | Try something new on guests without the risk |
+| **Key struggles** | Judging doneness; "andaaz" amounts; re-finding a step; screen sleeping | Recipe hidden behind "comment for recipe"; cups and ounces for 2; unavailable ingredients; unfamiliar cuisines |
+| **Current workaround** | Calls family, searches online, or orders in | Screenshots, notes, multiple tabs, mental maths |
+| **Core need** | One trusted version, real amounts, a signal at every step, help on demand | The recipe adapted to their kitchen, with cues for an unfamiliar cuisine |
 
-I set aside two other family cooks. The routine daily cook wants speed, not guidance. The household manager, who passes recipes to a hired cook, is a hypothesis I have no evidence for yet.
+**Deprioritised:** the routine daily cook (wants speed and variety, not guidance) and the household manager who hands recipes to a hired cook (no supporting evidence yet).
 
-**One product serves both.** The new cook needs guidance to learn. The inspired cook needs it to adapt something unfamiliar. The difference is how much coaching each wants, so the product handles it with a single setting rather than two products.
+**One product, two personas.** The new cook needs guidance to learn; the inspired cook needs it to adapt. The difference is the depth of coaching, handled by a single setting ("New to cooking" / "I cook often") rather than two products.
 
-## 4. The journey from video to plate
+## 5. User journey
 
-| Phase | What the cook does | What goes wrong |
+| Stage | Cook's action | Breakdown |
 |---|---|---|
-| **Find** | Searches for a dish, or scrolls and saves reels | Twenty versions of the same dish, and no way to tell a tested recipe from an AI-made one |
-| **Capture and plan** | Gets the recipe out, plans servings, shops | The recipe is "in the comments" or "link in bio". Amounts are only spoken. Servings and ingredients don't match |
-| **Set up** | Props up the phone, starts prepping | No ingredient list, so nothing is ready. The screen goes to sleep |
-| **Cook** | Follows the video step by step | Rewinds with messy hands. Onions take 12 minutes, not 2. There's no way to tell if it's done |
-| **Recover** | Fixes what went wrong | Too salty, no cream, the wrong pan, and nobody to ask |
-| **Finish** | Serves and judges the result | Can't tell why it looks different, and the fixes are forgotten next time |
+| **Find** | Searches a dish, or scrolls and saves reels | Twenty versions of one dish; tested and AI-made recipes look alike |
+| **Capture** | Extracts the recipe, plans servings, shops | Recipe "in the comments" or "link in bio"; amounts only spoken; servings don't match |
+| **Set up** | Props up the phone, starts prep | No ingredient list, so nothing is ready when the pan is hot; screen sleeps |
+| **Cook** | Follows the video step by step | Rewinding with messy hands; onions take 12 minutes, not 2; no doneness signal |
+| **Recover** | Corrects what went wrong | Too salty, no cream, wrong pan, and no one to ask |
+| **Finish** | Serves and evaluates | Unclear why it looks different; fixes forgotten next time |
 
-**The worst moments for both cooks are at the stove** (set up, cook, recover). That is where I focused.
+**Lowest point for both personas: set up, cook and recover, all at the stove.** Scope starts at Capture, since the brief begins with a pasted link.
 
-## 5. Pain points
+## 6. Problem themes
 
-I grouped what I found into six problems, in the order a cook meets them:
+Findings were consolidated into five themes, ordered along the journey. The same five themes carry through prioritisation and solution design.
 
-1. **"Getting the recipe out is a chore."** The recipe sits behind captions, comments, blog links and long intros. Saved reels pile up and are never cooked.
-2. **"I don't know which version to trust."** One dish has dozens of versions. AI-made and content-farm recipes are growing. Food-safety advice in videos is often wrong.
-3. **"The amounts are guesswork."** Recipes say "a pinch", "andaaz se", or mention an amount once and never show it. Indian cooking runs on judgement by eye, so this hurts beginners most.
-4. **"It doesn't fit my kitchen."** Cups and ounces, an oven, heavy cream, a recipe for 2 when there are 5 to feed.
-5. **"I lose my place at the stove."** Pausing and rewinding with dirty hands, a screen that sleeps, and forgetting a detail with no way to find that moment again.
-6. **"I can't tell if I'm on track, and nobody can help."** Editing squeezes 12 minutes of browning into 3 seconds. Heat, smell and texture don't come through a video, so mistakes show up only at the end. When something goes wrong mid-cook, there's no one to ask.
-
-**The root cause:** one format is doing two jobs. Videos are built to be discovered and watched, while cooking needs a slow, complete reference. Extraction fixes only the first problem. The amounts, the timing and the cues aren't in the video to be extracted. They have to be inferred and added at the stove.
-
-## 6. Which pain points matter most
-
-I scored each problem from 1 to 5 on four things: how badly it hurts, how often each of my two cooks hits it, and how poorly existing apps solve it. The maximum is 20.
-
-| Problem | Score | Decision |
+| # | Theme | Description |
 |---|---|---|
-| Can't tell if I'm on track (no doneness cues) | **19** | Core |
-| Nobody to ask mid-cook | **18** | Core |
-| Losing my place in the video | **17** | Core |
-| Amounts are guesswork | **16** | Core |
-| Doesn't fit my kitchen | 15 | Solve inside the core with units, servings and swaps |
-| Which version to trust | 15 to 16 | Later. It happens before cooking, when there's still time |
-| Getting the recipe out | 12 | Must work, but many apps already do it |
+| 1 | **Recipe locked in the video** | Text sits behind captions, comments, blog links and long intros. Saved reels accumulate and are rarely cooked |
+| 2 | **Low trust in the source** | Dozens of versions per dish; a rising share of AI-made and content-farm recipes; frequent unsafe food-handling advice |
+| 3 | **Recipe not written for this kitchen** | Vague amounts ("a pinch", "andaaz se"); cups and ounces; ovens and ingredients the cook lacks; wrong servings |
+| 4 | **Video unusable at the stove** | Pausing and rewinding with dirty hands; screen sleeps; no way back to a specific moment |
+| 5 | **No feedback or help mid-cook** | Editing hides real timings; heat, smell and texture don't transmit; errors surface only at the end; no one to ask |
 
-All four core problems happen at the stove, affect both cooks, and no app solves them well. Together they point to one product: **a guide that stays with you at the stove.**
+## 7. Prioritisation
 
-## 7. Solutions I considered
+**Method.** Each problem scored 1 to 5 on severity, frequency for the new cook, frequency for the inspired cook, and gap in existing products (maximum 20). Scoring each persona separately rewards problems that both share, which a single product needs.
 
-For each core problem, I listed several options before choosing one:
+| Theme | Problem | Score | Tier |
+|---|---|---|---|
+| 5. No feedback or help mid-cook | No doneness cues | **19** | **Core** |
+| | No one to ask mid-cook | **18** | **Core** |
+| | Real timings hidden by editing | 15 | Solved within core |
+| 4. Video unusable at the stove | Controlling and re-finding the video | **17** | **Core** |
+| 3. Recipe not written for this kitchen | Vague amounts | **16** | **Core** |
+| | Units, servings, ingredients, equipment | 15 | Solved within core |
+| 2. Low trust in the source | Comparing many versions | 16 | Later: pre-cook, and acute for one persona only |
+| | Recipes that don't work | 15 | Partial: honest amounts, completeness note |
+| | Unsafe advice | 12 | Safeguard: rule-based safety lines |
+| 1. Recipe locked in the video | Extraction; saved-reel backlog | 12 | Table stakes: widely solved |
 
-| Problem | Options I considered | What I chose |
-|---|---|---|
-| Can't tell if I'm on track | A checkpoint for each step; a photo check of the pan; a live camera that watches the pan | **A checkpoint on every step**: what it should look, smell or sound like, with a realistic time on an Indian gas stove and safety notes. Also a **photo check inside Ask** |
-| Nobody to ask | Pre-written fixes for each step; an AI assistant; human experts | **Pre-written fixes** for the 2 or 3 likely failures at each step, plus **Ask**, which knows the step you're on. Human help is too slow at the stove |
-| Losing my place | Each step's clip on loop; voice control; reading steps aloud | **One step per screen with its own clip on loop**, big buttons, and the screen kept on. Voice waits (see below) |
-| Amounts are guesswork | Show where each amount came from; estimate missing amounts | **Clear amounts, with "estimated" on any the video never gave.** Labelling every amount's source added noise |
-| Doesn't fit my kitchen | Servings and Indian units; ingredient swaps; a full kitchen profile | **Servings in katori and spoons, plus Indian swaps.** A kitchen profile waits |
-| Getting the recipe out | Read the video; read the description first | **Read the description first, then the video once.** It's cheaper, and it turns away non-recipes early |
+**Tie-break.** Vague amounts and version comparison both score 16. Amounts rank as core because they hit both personas at the stove; comparison happens before cooking and is acute for the inspired cook only.
 
-**What the market already does.** Many apps extract recipes. Two sync steps to the video. Several have voice control. YouTube's own Ask is free and speaks Hindi. **None gives a checkpoint at every step, none has an assistant that knows which step you're on, and none adapts to an Indian kitchen.** That is the gap I built for.
+**Conclusion.** All four core problems occur at the stove, affect both personas, and are unserved by current products. Together they define the product: **a stove-side guide built on the video the cook already chose.**
 
-## 8. How I prioritised the MVP
+## 8. Competitive landscape
 
-I scored 23 ideas out of 100 on five criteria and set the cut-off at 75:
+| Category | Examples | Gap | Theme left open |
+|---|---|---|---|
+| Video or reel to written recipe | ReciMe, Honeydew, Pestle, Snagbite | Support ends once the recipe is saved | 3, 4, 5 |
+| Steps synced to video | Sous, Cheftory | No signal of what "done" looks like | 5 |
+| Voice control | Several of the above | Unreliable on iPhone, in loud kitchens and in Hinglish | 4 |
+| Q&A over a video | YouTube Ask (free, Hindi) | Not aware of the cook's current step | 5 |
+
+**White space:** no product offers per-step checkpoints, a step-aware assistant, or adaptation to an Indian kitchen.
+
+## 9. Solution design
+
+Multiple options were evaluated per theme before selection.
+
+| Theme | Options evaluated | Selected approach | Rationale |
+|---|---|---|---|
+| **5. No feedback or help mid-cook** | Per-step checkpoint; pan photo check; live camera; human experts | **Checkpoint on every step** (look, smell, sound, realistic gas-stove time) beside the clip of that moment. **Pre-written fixes** for the 2 to 3 likely failures per step. **Step-aware Ask** with optional pan photo | Fixes work offline and cost nothing at the stove; Ask covers the long tail. Live camera too costly; human help too slow |
+| **4. Video unusable at the stove** | Looping clip per step; voice control; read-aloud | **One step per screen, own clip on loop,** large tap targets, swipe, screen kept awake, timers | Loop removes most need to touch the phone. Voice is weak on iPhone and in noisy kitchens |
+| **3. Recipe not written for this kitchen** | Source label on every amount; estimates for missing amounts; full kitchen profile | **"Estimated" tag only where the video gave no amount;** servings scaled in katori and spoons; Indian swaps; gas stove assumed | Per-amount labels added noise for beginners. A kitchen profile would multiply checkpoint error |
+| **2. Low trust in the source** | Version comparison; trust scores; safety rules | **Rule-based safety lines** (never model-generated); **"Before you start" note** when the video omits the recipe | Comparison deferred: happens before cooking, for one persona |
+| **1. Recipe locked in the video** | Read the video only; read the description first | **Description first, then one video pass** | Cheaper, and rejects non-recipes before any video cost |
+
+## 10. MVP scope
+
+**Feature scoring.** 23 ideas scored out of 100; cut-off at 75.
 
 | Criterion | Weight |
 |---|---|
-| Impact on the core problems | 30% |
-| Works reliably on unseen videos | 25% |
-| Nobody else does it | 20% |
-| Low AI cost | 15% |
-| Useful to both cooks | 10% |
+| Impact on core problems | 30% |
+| Reliability on unseen videos | 25% |
+| Differentiation | 20% |
+| AI cost | 15% |
+| Value to both personas | 10% |
 
-**Top-scoring ideas:**
-- Step checkpoints: 92
-- Pre-written fixes: 90
-- Honest amounts: 88
-- Step-aware Ask: 85
-- Clip on loop: 81
-- Servings and Indian units: 80
-- Steps tied to the video: 78
-- Prep checklist: 76
-- Safety notes: 75
+**Above the cut-off:** step checkpoints (92), pre-written fixes (90), honest amounts (88), step-aware Ask (85), clip on loop (81), Indian units and servings (80), steps linked to video (78), prep checklist (76), safety lines (75).
 
-**Added on judgement, despite lower scores:**
-- **Recipe extraction:** everything depends on it.
-- **Timers:** almost free to add.
-- **Indian swaps:** half of the inspired cook's problem.
-- **A "Before you start" note:** says what the video leaves out.
+**Included by judgement:** recipe extraction (foundation for everything), timers (near-zero cost), Indian swaps (half of the inspired cook's need).
 
-**The MVP** is three screens that follow the cook:
-1. **Recipe:** ingredients with honest amounts, servings in katori and spoons, swaps, and a note if the video leaves something out.
-2. **Get ready:** a prep checklist, so the stove never waits on you.
-3. **Cook:** one step at a time with its clip on loop, a checkpoint, a timer, safety notes, "Fix a problem", and Ask with an optional pan photo.
+**Experience: three screens that follow the cook**
 
-A setting, *"New to cooking / I cook often"*, controls how much coaching each step shows.
+| Screen | Purpose | Contents | Themes |
+|---|---|---|---|
+| **Recipe** | Make it fit | Ingredients with honest amounts, servings in katori and spoons, swaps, completeness note | 1, 2, 3 |
+| **Get ready** | Never let the stove wait | Prep checklist | 3, 4 |
+| **Cook** | Stay on track, recover fast | One step at a time: looping clip, checkpoint, timer, safety line, "Fix a problem", Ask | 2, 4, 5 |
 
-**What I left out on purpose:**
-- **Voice control:** speech recognition works poorly on iPhones, kitchens are loud, and competitors already have it. The looping clip and big buttons remove most of the need to touch the phone.
-- **Instagram:** from a server, I could reach the video for only 1 reel in 5. YouTube done well beats Instagram done badly.
-- **Saving, comparing versions, grocery lists:** they happen away from the stove and need accounts.
-- **Live camera, human experts:** too costly or too slow for now.
+**Out of scope, by design**
 
-## 9. How I'd know it works
+| Feature | Reason |
+|---|---|
+| Voice control | Weak on iPhone and in noisy kitchens; already offered by competitors |
+| Instagram | Video reachable from a server for 1 reel in 5. Without the video, no clips or checkpoints, which are the product |
+| Saving, version comparison, grocery lists | Happen away from the stove; require accounts |
+| Live camera, human experts | Too costly or too slow for launch |
 
-**What I'd measure:**
-- The share of cooks who reach the last step
-- Which steps make cooks open "Fix a problem" or Ask, since that shows where recipes break
-- How often cooks change an estimated amount
+## 11. Risks and validation plan
 
-**What I'd test next with users:**
-- Do beginners trust a written checkpoint?
-- Do cooks lean more on checkpoints or on Ask?
-- Does a clip per step reduce mistakes compared with text alone?
-- Does the new cook want one recommended version, or to compare?
+| Theme | Assumption | Risk if wrong | Validation or mitigation |
+|---|---|---|---|
+| 5 | Beginners trust a written checkpoint | Cook follows the video's timing instead | Observe 5 new cooks on one dish |
+| 5 | Checkpoints hold up on unseen videos | A wrong cue breaks trust at the worst moment | Human-score checkpoints against the source on 20 new recipes |
+| 4 | A clip per step outperforms text alone | Extra load without fewer mistakes | A/B completion rate with and without clips |
+| 2 | New cooks want one version, not a comparison | Users leave to compare elsewhere | Interviews; track Ask questions about alternatives |
+| All | Gemini keeps reading YouTube URLs through one provider | Core pipeline stops | Provider fallback via OpenRouter; transcript-plus-frames path as plan B |
+
+**Post-launch metrics:** completion rate to the last step; steps that trigger "Fix a problem" or Ask (where recipes break); frequency of edits to estimated amounts.

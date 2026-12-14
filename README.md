@@ -1,29 +1,37 @@
 # Tadka
 
-Paste a YouTube recipe link and cook from it step by step. Each step has its own clip on loop, a checkpoint for what "done" looks like, a timer, safety notes, fixes when something goes wrong, and an Ask button that knows which step you're on.
+**Paste a YouTube recipe link. Cook from it, step by step.** Each step has its own looping clip, a checkpoint for what "on track" looks like, a timer, safety lines, fixes for when something goes wrong, and an Ask assistant that knows the current step.
 
-**Live:** https://tadka-swart.vercel.app
+**Live app:** https://tadka-swart.vercel.app
 
-Built for the Circle Health "Recipe Video to Cook Mode" case.
+Submission for the Circle Health case "Recipe Video to Cook Mode".
 
-## Read these first
-- [docs/WRITEUP.md](docs/WRITEUP.md): the one-page write-up
-- [docs/PRODUCT_THINKING.md](docs/PRODUCT_THINKING.md): personas, journey, pain points and how the MVP was chosen
-- [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md): test videos, results and costs
-- [docs/DECISIONS.md](docs/DECISIONS.md): every product and technical decision, with the reason for each
-- [docs/BUILD_LOG_SUMMARY.md](docs/BUILD_LOG_SUMMARY.md): tools, time and the AI moment (full log in docs/BUILD_LOG.md)
-- [ai-logs/](ai-logs/): the AI coding session logs (Claude Code)
+## Submission contents
+
+| Brief item | Where |
+|---|---|
+| Live app | https://tadka-swart.vercel.app |
+| Code with full commit history | This repository |
+| Test set and results | [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) |
+| One-page write-up | [docs/WRITEUP.md](docs/WRITEUP.md) |
+| Build log | [docs/BUILD_LOG.md](docs/BUILD_LOG.md) |
+| AI session logs | [ai-logs/](ai-logs/) |
+
+**Supporting material:** [docs/PRODUCT_THINKING.md](docs/PRODUCT_THINKING.md) (problem framing, users, prioritisation, MVP) · [docs/DECISIONS.md](docs/DECISIONS.md) (decision log)
 
 ## How it works
-1. **Text check:** YouTube metadata and the description are checked first. Non-recipes are turned away in about 2 s.
-2. **One video call:** OpenRouter passes the YouTube URL to Gemini, which watches the video. It returns the recipe, step timestamps, checkpoints and fixes as JSON. Videos of 3 minutes or less use Flash-Lite; longer ones use 3.8 Flash.
-3. **Code cleanup:** timestamps are converted from text, amounts the video didn't state are tagged "estimated", katori and spoon units are added, and safety lines come from fixed rules.
-4. The result is streamed to the browser, cached, and kept in the tab.
+
+1. **Text check.** YouTube metadata and description are read first; non-recipes are rejected in ~2 s with no video cost.
+2. **One video call.** OpenRouter passes the YouTube URL to Gemini, which watches the video and returns the recipe, step timestamps, checkpoints and fixes as JSON. Videos up to 3 minutes use 3.5 Flash-Lite; longer ones use 3.8 Flash.
+3. **Deterministic clean-up in code.** Timestamps converted, unstated amounts tagged "estimated", katori and spoon units added, safety lines applied from fixed rules.
+4. **Delivery.** The result streams to the browser, is cached, and is kept in the browser tab.
 
 ## Stack
-Next.js 16 (App Router), TypeScript, Tailwind 4, shadcn/ui, Zod, Vitest. Hosted on Vercel. Models: Gemini 3.5 Flash-Lite and 3.8 Flash via OpenRouter.
 
-## Run locally
+Next.js 16 (App Router), TypeScript, Tailwind 4, shadcn/ui, Zod, Vitest, Playwright. Hosted on Vercel. Models: Gemini 3.5 Flash-Lite and 3.8 Flash via OpenRouter.
+
+## Local setup
+
 ```bash
 npm install
 cp .env.example .env.local   # add OPENROUTER_API_KEY and YOUTUBE_API_KEY
@@ -31,4 +39,4 @@ npm run dev
 npm test
 ```
 
-Secrets live only in `.env.local` and in Vercel's environment variables. Run `scripts/check-secrets.sh` before every push.
+Secrets live only in `.env.local` and Vercel environment variables. `scripts/check-secrets.sh` is run before every push.
