@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useKeepAwake } from "@/lib/hooks/use-keep-awake";
-import { useProgress } from "@/lib/hooks/use-progress";
+import { toggleId, useProgress } from "@/lib/hooks/use-progress";
 import { capFirst } from "@/lib/recipe/format";
 import { recipeSlug } from "@/lib/recipe/slug";
 import type { Recipe } from "@/lib/recipe/types";
@@ -25,12 +25,7 @@ export function PrepView({ recipe }: { recipe: Recipe }) {
   const done = new Set(progress.prepDone ?? []);
   const scale = (progress.servings ?? recipe.servings.value) / recipe.servings.value;
   const slug = recipeSlug(recipe.id);
-  const toggle = (id: string) => {
-    const next = new Set(done);
-    if (next.has(id)) next.delete(id);
-    else next.add(id);
-    update({ prepDone: [...next] });
-  };
+  const toggle = (id: string) => update({ prepDone: toggleId(progress.prepDone, id) });
   const groups = GROUPS.map((g) => ({ ...g, items: recipe.prep.filter((p) => p.kind === g.kind) })).filter((g) => g.items.length > 0);
   const readyCount = recipe.prep.filter((p) => done.has(p.id)).length;
 
@@ -71,12 +66,17 @@ export function PrepView({ recipe }: { recipe: Recipe }) {
                     .filter(Boolean);
                   return (
                     <li key={p.id} className={cn(i > 0 && "border-t border-border")}>
-                      <label className="flex min-h-14 cursor-pointer items-start gap-3 px-4 py-3">
-                        <input type="checkbox" checked={on} onChange={() => toggle(p.id)} className="peer sr-only" />
+                      <button
+                        type="button"
+                        role="checkbox"
+                        aria-checked={on}
+                        onClick={() => toggle(p.id)}
+                        className="group flex min-h-14 w-full cursor-pointer touch-manipulation items-start gap-3 px-4 py-3 text-left focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-ring"
+                      >
                         <span
                           aria-hidden
                           className={cn(
-                            "mt-0.5 grid size-7 shrink-0 place-items-center rounded-chip border-2 transition-colors peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring",
+                            "mt-0.5 grid size-7 shrink-0 place-items-center rounded-chip border-2 transition-colors ",
                             on ? "border-success bg-success text-surface" : "border-border bg-surface",
                           )}
                         >
@@ -88,7 +88,7 @@ export function PrepView({ recipe }: { recipe: Recipe }) {
                             <span className="block text-small text-muted-foreground tabular-nums">{amounts.join(" · ")}</span>
                           )}
                         </span>
-                      </label>
+                      </button>
                     </li>
                   );
                 })}

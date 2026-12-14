@@ -14,6 +14,12 @@ export interface Progress {
   rating?: "great" | "okay" | "not_great";
 }
 
+/** Add the id if missing, remove it if present. Pure, so a tap always flips exactly once. */
+export function toggleId(list: readonly string[] | undefined, id: string): string[] {
+  const cur = list ?? [];
+  return cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id];
+}
+
 const key = (id: string) => `tadka:progress:${id}`;
 const listeners = new Set<() => void>();
 const memory = new Map<string, string>();
