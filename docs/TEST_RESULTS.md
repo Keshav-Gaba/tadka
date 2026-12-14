@@ -8,7 +8,7 @@ Tested on an iPhone (Chrome) against the live site, 14 Dec 2026. Each video was 
 | 2 | Chocolate chip cookies, youtu.be/f-M3JN_7LGU (6 min) | Long video, timestamps | 3.8 Flash | Works, 23 to 35 s, $0.018 |
 | 3 | Aloo paratha Short, Hindi, youtu.be/TxqzbPd1v5Q | Hindi voiceover, short clip | Flash-Lite | Works |
 | 4 | Ranveer Brar, youtu.be/j3pDXY9fqSo | Vague amounts, never measured | 3.8 Flash | Works; unstated amounts tagged "estimated" |
-| 5 | Cheesecake, youtu.be/Mfig-pIyh-g (3:31) | Phone hang on the last stage | 3.8 Flash | Hung on iPhone until fixed (D-21: the full recipe now travels with the result); works now |
+| 5 | Cheesecake, youtu.be/Mfig-pIyh-g (3:31) | Phone hang on the last stage | 3.8 Flash | At first it hung on iPhone. I fixed it by sending the full recipe to the phone with the result. Works now |
 | 6 | 3 chutneys, youtu.be/i18ahV3fn-Y | Several dishes in one video | 3.8 Flash | Works: makes the first dish and shows "Also in this video" chips |
 | 7 | Cookies Short, youtu.be/q5ZLGWm4Ylo | Recipe on a blog | Flash-Lite | Works; "Before you start" note |
 | 8 | Samosa Short, youtu.be/SyB3VALcAc8 | Recipe on a blog | Flash-Lite | Works; "Before you start" note |
@@ -17,9 +17,9 @@ Tested on an iPhone (Chrome) against the live site, 14 Dec 2026. Each video was 
 | extra | "Me at the zoo" | Not a recipe | Text check only | Turned away in about 2 s |
 | extra | Instagram reel link | Unsupported input | None | "We only support YouTube links for now" |
 
-**Quality check (prompt v3, 4 videos with hand-checked ground truth):** 100% of the ingredients were found, and every amount the source didn't state was tagged "estimated". Clip sync on an 8:53 video was 88% on 3.8 Flash against 38% on Flash-Lite, which is why long videos are routed to Flash.
+**Quality check (4 videos, checked by hand against the video):** the app found 100% of the ingredients, and every amount the source didn't state was tagged "estimated". Clip sync on an 8:53 video was 88% on 3.8 Flash against 38% on Flash-Lite, which is why long videos are routed to Flash.
 
-**Summary:** the core loop works on every test video. It broke in two places: a phone-only hang, because the server kept recipes in memory and the phone's next request reached a different instance, and an invented "other recipes" list. Both were fixed and logged in DECISIONS.md and BUILD_LOG.md.
+**Summary:** the core loop works on every test video. It broke in two places: a phone-only hang, because the server kept recipes in memory and the phone's next request reached a different instance, and an invented "other recipes" list. I fixed both and logged them in DECISIONS.md and BUILD_LOG.md.
 
 ## Costs (measured on OpenRouter)
 | Call | Cost | Time |

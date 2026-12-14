@@ -10,9 +10,9 @@ Built for the Circle Health "Recipe Video to Cook Mode" case.
 - [docs/WRITEUP.md](docs/WRITEUP.md): the one-page write-up
 - [docs/PRODUCT_THINKING.md](docs/PRODUCT_THINKING.md): personas, journey, pain points and how the MVP was chosen
 - [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md): test videos, results and costs
-- [docs/DECISIONS.md](docs/DECISIONS.md): every product and technical decision, D-01 to D-23
+- [docs/DECISIONS.md](docs/DECISIONS.md): every product and technical decision, with the reason for each
 - [docs/BUILD_LOG_SUMMARY.md](docs/BUILD_LOG_SUMMARY.md): tools, time and the AI moment (full log in docs/BUILD_LOG.md)
-- [ai-logs/](ai-logs/): the Claude Code session logs
+- [ai-logs/](ai-logs/): the AI coding session logs (Claude Code)
 
 ## How it works
 1. **Text check:** YouTube metadata and the description are checked first. Non-recipes are turned away in about 2 s.

@@ -11,7 +11,7 @@ Paste a YouTube recipe link and cook step by step. Each step has its own clip on
 - **Route by length.** Videos of 3 minutes or less use Flash-Lite. Longer ones use 3.8 Flash, which got clip sync right on 88% of steps against Flash-Lite's 38%.
 - **YouTube only.** From a server, the Instagram video was reachable for 1 reel in 5. The app says so plainly.
 
-## What we didn't build
+## What I didn't build
 - **Voice:** partial iPhone support, loud kitchens, and competitors already have it. A looping clip with big buttons covers most of the need.
 - **Kitchen profile:** it would multiply checkpoint errors. The app assumes a gas stove.
 - **Accounts, save my version, compare versions, grocery:** these happen away from the stove.
@@ -27,7 +27,7 @@ Paste a YouTube recipe link and cook step by step. Each step has its own clip on
 | Slow model | Retries on Flash-Lite at 90 s; shows a designed error at 150 s |
 | Wrong checkpoint | Each checkpoint sits under the matching clip, so the cook can compare. A photo in Ask never says meat or egg is "done" |
 
-**AI mistakes we caught:** the model wrote 8:08 as "808", and it invented extra dishes from links in the video description. Both are fixed.
+**AI mistakes I caught:** the model wrote 8:08 as "808", and it invented extra dishes from links in the video description. Both are fixed.
 
 ## Cost per recipe (measured)
 - **Short:** $0.008
