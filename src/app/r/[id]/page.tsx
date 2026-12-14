@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SearchX } from "lucide-react";
 import { ErrorState } from "@/components/error-state";
 import { RecipeSkeleton } from "@/components/recipe/recipe-skeleton";
+import { LocalRecipe } from "@/components/cook/local-recipe";
 import { RecipeView } from "@/components/recipe/recipe-view";
 import { SiteBar } from "@/components/site-bar";
 import { getRecipe } from "@/lib/recipe/get";
@@ -43,22 +44,13 @@ async function RecipeLoader({ params }: { params: PageProps<"/r/[id]">["params"]
   const recipe = id ? await getRecipe(id) : null;
   if (recipe) return <RecipeView recipe={recipe} />;
 
-  const [platform, videoId] = id ? [id.slice(0, id.indexOf(":")), id.slice(id.indexOf(":") + 1)] : [null, null];
-  const url =
-    platform === "youtube"
-      ? `https://www.youtube.com/watch?v=${videoId}`
-      : platform === "instagram"
-        ? `https://www.instagram.com/reel/${videoId}/`
-        : null;
+  return id ? <LocalRecipe id={id} screen="overview" /> : <BadLink />;
+}
+
+function BadLink() {
   return (
     <main className="mx-auto w-full max-w-reading flex-1 px-4 py-10 sm:px-6">
-      <ErrorState
-        icon={SearchX}
-        title={url ? "We haven't made this recipe yet." : "This recipe link doesn't look right."}
-        body={url ? "It takes about half a minute the first time. After that it opens instantly for everyone." : "Check the link, or start from a video."}
-        primary={url ? { label: "Make this recipe", href: `/new?url=${encodeURIComponent(url)}` } : { label: "Paste a video link", href: "/" }}
-        secondary={url ? { label: "Try another link", href: "/" } : undefined}
-      />
+      <ErrorState icon={SearchX} title="This recipe link doesn't look right." body="Check the link, or start from a video." primary={{ label: "Paste a video link", href: "/" }} />
     </main>
   );
 }

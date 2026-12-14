@@ -71,7 +71,7 @@ export async function runPipeline(rawUrl: string, emit: Emit): Promise<void> {
   const hit = await cachedRecipe(id);
   if (hit) {
     if ("refused" in hit) return emit({ type: "error", code: "not_recipe" });
-    return emit({ type: "done", id, cached: true });
+    return emit({ type: "done", id, cached: true, recipe: hit });
   }
 
   // Someone else is already making this recipe: wait for their result instead of paying twice.
@@ -194,9 +194,10 @@ export async function runPipeline(rawUrl: string, emit: Emit): Promise<void> {
     }
 
     // Stage 6: cache forever and log.
-    await kvSet(recipeKey(id), Recipe.parse(pp.recipe));
+    const final = Recipe.parse(pp.recipe);
+    await kvSet(recipeKey(id), final);
     log.outcome = "recipe";
-    emit({ type: "done", id, cached: false });
+    emit({ type: "done", id, cached: false, recipe: final });
   } catch (e) {
     const code: PipelineErrorCode = e instanceof Stop ? e.code : deadline.signal.aborted || Date.now() - t0 > TOTAL_BUDGET_MS - 5_000 ? "too_slow" : "model_failed";
     if (!(e instanceof Stop)) console.error("[pipeline] failed", id, (e as Error).message);
@@ -322,7 +323,7 @@ async function waitForOther(id: string, emit: Emit) {
     const v = await cachedRecipe(id);
     if (v) {
       if ("refused" in v) return emit({ type: "error", code: "not_recipe" });
-      return emit({ type: "done", id, cached: false });
+      return emit({ type: "done", id, cached: false, recipe: v });
     }
     if (!(await kvGet(`lock:${id}`))) break; // the other run failed
   }

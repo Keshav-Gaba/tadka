@@ -66,5 +66,5 @@ export type StageId = (typeof STAGES)[number]["id"];
 export type PipelineEvent =
   | { type: "stage"; stage: StageId }
   | { type: "meta"; title: string | null; author: string | null; thumbnailUrl: string | null; durationSec: number | null }
-  | { type: "done"; id: string; cached: boolean }
+  | { type: "done"; id: string; cached: boolean; recipe?: unknown } // recipe: the full validated Recipe (D-21); absent for bundled samples
   | { type: "error"; code: PipelineErrorCode; detail?: string };

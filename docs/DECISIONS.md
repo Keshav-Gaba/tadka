@@ -68,3 +68,11 @@ Context: Spike 2 read video from 1 of 5 reels on a server; the rest were caption
 - **Measured (cookie video, 6:00):** 3.8-flash default 35 s, 823 reasoning tokens; `low` 25 s; `minimal` 22.7 s, 0 reasoning tokens, $0.018. Lite `low` 15.9 s. 3.8-flash stays the model for videos over 180 s (D-17); the 60 s target is met without rerouting or widening clip padding.
 - **Alternatives:** Route everything to lite (faster, weaker clip sync on long videos); not needed.
 - **Reversible:** Yes, constants in `src/lib/pipeline/run.ts`.
+
+## D-21: The finished recipe travels in the done event and lives in sessionStorage (P0, 14 Dec 2026)
+- **Context:** On a phone the stream finished but the recipe page hung. The store is per-instance memory (D-13); the page request could land on an instance that never saw the recipe. Desktop worked because it hit the same warm instance.
+- **Decision:** The `done` event carries the full Zod-validated Recipe (12 KB for a 3.5-min video; samples send none). The client validates it again, saves it to `sessionStorage` (`tadka:recipe:<id>`) before navigating. `/r/[id]`, prep, cook and done use the server copy or bundled sample when there is one, else this tab's copy, else a designed state: "This recipe isn't on this device yet." with Make it again (re-runs the link kept in the id) and See a sample recipe. Removed the speculative 4 s hard-navigation fallback; kept the resume-after-background re-ask.
+- **Why:** No new service. Correct on every instance. Never an endless spinner.
+- **Cost:** A recipe opened on another device or tab (shared link) must be made again (about 30 s, about $0.03) until a real shared store exists.
+- **Alternatives:** Upstash via the Marketplace (the production answer, same one-file swap in `store.ts`).
+- **Reversible:** Yes.

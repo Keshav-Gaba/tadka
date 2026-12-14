@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { SearchX } from "lucide-react";
 import { CookView } from "./cook-view";
 import { DoneView } from "./done-view";
+import { LocalRecipe } from "./local-recipe";
 import { PrepView } from "./prep-view";
 import { ErrorState } from "@/components/error-state";
 import { RecipeSkeleton } from "@/components/recipe/recipe-skeleton";
@@ -24,22 +25,19 @@ async function Body({ params, view }: { params: Promise<{ id: string }>; view: V
   const { id: slug } = await params;
   const id = idFromSlug(slug);
   const recipe = id ? await getRecipe(id) : null;
-  if (!recipe) {
-    return (
-      <>
-        <SiteBar />
-        <main className="mx-auto w-full max-w-reading flex-1 px-4 py-10 sm:px-6">
-          <ErrorState
-            icon={SearchX}
-            title="We can't find this recipe."
-            body="It may have been cleared since you made it. Paste the video link again to get it back."
-            primary={{ label: "Paste a video link", href: "/" }}
-          />
-        </main>
-      </>
-    );
-  }
+  if (!recipe) return id ? <LocalRecipe id={id} screen={view} /> : <BadLink />;
   if (view === "prep") return <><SiteBar /><PrepView recipe={recipe} /></>;
   if (view === "done") return <><SiteBar /><DoneView recipe={recipe} /></>;
   return <CookView recipe={recipe} />;
+}
+
+function BadLink() {
+  return (
+    <>
+      <SiteBar />
+      <main className="mx-auto w-full max-w-reading flex-1 px-4 py-10 sm:px-6">
+        <ErrorState icon={SearchX} title="This recipe link doesn't look right." body="Check the link, or start from a video." primary={{ label: "Paste a video link", href: "/" }} />
+      </main>
+    </>
+  );
 }

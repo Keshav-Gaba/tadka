@@ -11,6 +11,7 @@ import { ProcessingSteps } from "./processing-steps";
 import { PIPELINE_ERRORS, type PipelineErrorCode, type PipelineEvent, type StageId } from "@/lib/pipeline/errors";
 import { createEventParser, StreamParseError } from "@/lib/pipeline/ndjson";
 import { recipeSlug } from "@/lib/recipe/slug";
+import { saveLocalRecipe } from "@/lib/recipe/local";
 import { fmtClock } from "@/lib/recipe/format";
 
 type Meta = Extract<PipelineEvent, { type: "meta" }>;
@@ -47,15 +48,10 @@ export function ProcessingClient() {
   const finishedRef = useRef(false);
   const resumes = useRef(0);
 
-  /** Soft navigation first; if the phone's router stalls, a hard navigation always lands. */
   const openRecipe = useCallback(
-    (id: string) => {
-      const path = `/r/${recipeSlug(id)}`;
-      router.replace(path);
-      window.setTimeout(() => {
-        // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- deliberate hard-nav fallback
-        if (!window.location.pathname.startsWith("/r/")) window.location.assign(path);
-      }, 4000);
+    (id: string, recipe: unknown) => {
+      if (recipe) saveLocalRecipe(id, recipe); // before navigating: the next page may land on another server instance
+      router.replace(`/r/${recipeSlug(id)}`);
     },
     [router],
   );
@@ -84,7 +80,7 @@ export function ProcessingClient() {
           } else if (e.type === "meta") setMeta(e);
           else if (e.type === "done") {
             finished = finishedRef.current = true;
-            openRecipe(e.id);
+            openRecipe(e.id, e.recipe);
           } else if (e.type === "error") {
             finished = finishedRef.current = true;
             setError(e.code);
