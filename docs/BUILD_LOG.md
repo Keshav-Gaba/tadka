@@ -37,3 +37,6 @@ _(Pick the best one at the end. Make it specific: what was asked, what the AI di
 - Ask: `/api/ask` streams from gemini-3.5-flash-lite with a slimmed recipe plus previous, current and next step, the checkpoint, the fixed safety line and the mode. Photo check folded in (D-19): client resizes to 1024 px JPEG, model answers with one of three labels, and is told to refuse doneness calls on meat, egg and pressure-cooker steps.
 - AI moment: the first scaling test I wrote expected 7½ katori for 5 cups; the code said 8 and was right (5 cups = 1200 ml = 8 katori). Checking the arithmetic before touching the code saved a wrong "fix".
 - Not verified on a real phone: camera capture (headless used a file upload). The phone-check results in the prompt were left as placeholders, so none were fixed this session.
+
+## 2026-12-14: P0 fix, extraction stall on a 6-min video (~1 h)
+Reported 400+ s on the last stage on iPhone. Could not reproduce (35 s local, 29 s live), so I fixed the failure mode instead of one cause: minimal reasoning, 16k output cap, 90 s then lite, 150 s hard stop with a designed error, 170 s client watchdog (D-20). Lesson: the stage list can't prove where a stall is; "check" is emitted only after the model returns, so the report and the code disagree and the exact cause is unproven. Live: cookie video 33 s, Short 9 s.
