@@ -9,6 +9,7 @@ import type { LucideIcon } from "lucide-react";
 import { ErrorState, type ErrorAction } from "@/components/error-state";
 import { ProcessingSteps } from "./processing-steps";
 import { PIPELINE_ERRORS, type PipelineErrorCode, type PipelineEvent, type StageId } from "@/lib/pipeline/errors";
+import { createEventParser, StreamParseError } from "@/lib/pipeline/ndjson";
 import { recipeSlug } from "@/lib/recipe/slug";
 import { fmtClock } from "@/lib/recipe/format";
 
@@ -43,9 +44,25 @@ export function ProcessingClient() {
   const [stageAt, setStageAt] = useState<number>(0);
   const started = useRef<string | null>(null);
   const ctrlRef = useRef<AbortController | null>(null);
+  const finishedRef = useRef(false);
+  const resumes = useRef(0);
+
+  /** Soft navigation first; if the phone's router stalls, a hard navigation always lands. */
+  const openRecipe = useCallback(
+    (id: string) => {
+      const path = `/r/${recipeSlug(id)}`;
+      router.replace(path);
+      window.setTimeout(() => {
+        // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- deliberate hard-nav fallback
+        if (!window.location.pathname.startsWith("/r/")) window.location.assign(path);
+      }, 4000);
+    },
+    [router],
+  );
 
   const run = useCallback(
     async (signal: AbortSignal) => {
+      finishedRef.current = false;
       setStage("find");
       setError(null);
       setStartedAt(Date.now());
@@ -58,38 +75,40 @@ export function ProcessingClient() {
         });
         if (!res.body) throw new Error("no body");
         const reader = res.body.getReader();
-        const decoder = new TextDecoder();
-        let buf = "";
+        let finished = false;
+        const parser = createEventParser((e) => {
+          if (finished) return;
+          if (e.type === "stage") {
+            setStage(e.stage);
+            setStageAt(Date.now());
+          } else if (e.type === "meta") setMeta(e);
+          else if (e.type === "done") {
+            finished = finishedRef.current = true;
+            openRecipe(e.id);
+          } else if (e.type === "error") {
+            finished = finishedRef.current = true;
+            setError(e.code);
+          }
+        });
         for (;;) {
           const { value, done } = await reader.read();
           if (done) break;
-          buf += decoder.decode(value, { stream: true });
-          let nl: number;
-          while ((nl = buf.indexOf("\n")) >= 0) {
-            const line = buf.slice(0, nl).trim();
-            buf = buf.slice(nl + 1);
-            if (!line) continue;
-            const e = JSON.parse(line) as PipelineEvent;
-            if (e.type === "stage") {
-              setStage(e.stage);
-              setStageAt(Date.now());
-            }
-            else if (e.type === "meta") setMeta(e);
-            else if (e.type === "done") {
-              router.replace(`/r/${recipeSlug(e.id)}`);
-              return;
-            } else if (e.type === "error") {
-              setError(e.code);
-              return;
-            }
+          parser.push(value);
+          if (finished) {
+            void reader.cancel().catch(() => {});
+            return;
           }
         }
+        parser.end();
+        if (finished) return;
         setError("model_failed");
       } catch (err) {
-        if ((err as Error).name !== "AbortError") setError("model_failed");
+        if ((err as Error).name === "AbortError") return;
+        if (err instanceof StreamParseError) console.error("[processing]", err.message);
+        setError("model_failed");
       }
     },
-    [url, router],
+    [url, openRecipe],
   );
 
   useEffect(() => {
@@ -101,6 +120,26 @@ export function ProcessingClient() {
     ctrlRef.current = ctrl;
     void run(ctrl.signal);
   }, [url, attempt, run]);
+
+  // iOS suspends or kills a streaming fetch when the screen locks or the user switches apps mid-wait.
+  // The server keeps going and caches the result, so on return we ask again: a cache hit or the in-flight run answers.
+  useEffect(() => {
+    let hiddenAt = 0;
+    const onVisibility = () => {
+      if (document.hidden) {
+        hiddenAt = Date.now();
+        return;
+      }
+      if (hiddenAt && Date.now() - hiddenAt > 3000 && !finishedRef.current && !error && resumes.current < 3) {
+        resumes.current++;
+        ctrlRef.current?.abort();
+        setAttempt((n) => n + 1);
+      }
+      hiddenAt = 0;
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [error]);
 
   useEffect(() => {
     if (!startedAt || error) return;

@@ -1,0 +1,10 @@
+{"type":"stage","stage":"find"}
+{"type":"meta","title":"Classic Cheesecake Recipe | Light and Creamy Cheesecake","author":"The Cooking Foodie","thumbnailUrl":"https://i.ytimg.com/vi/Mfig-pIyh-g/maxresdefault.jpg","durationSec":211}
+{"type":"stage","stage":"read"}
+{"type":"stage","stage":"watch"}
+{"type":"stage","stage":"ingredients"}
+
+{"type":"stage","stage":"steps"}
+
+{"type":"stage","stage":"check"}
+{"type":"done","id":"youtube:Mfig-pIyh-g","cached":false}
